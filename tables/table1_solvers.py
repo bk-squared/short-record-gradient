@@ -57,6 +57,30 @@ def main():
             got=f'{min(times):g}--{max(times):g}' if key!='actual_tau_multiple' else f'{min(round(x,3) for x in times):g}--{max(round(x,3) for x in times):g}'
             check.equal(label+' counted',got,counted)
         print(f'{label} | {h} ({y}) | '+check.cell(label+' floor',value,printed,'sci')+f' | {counted} | {reference} [reference rule transcription]')
+    tm110 = load('table1/cavity_tm110_floor.json')['B2']
+    q_of = lambda f, tau: math.pi*f*tau
+    tau_of = lambda r: float(r['T_s'])/float(r.get('T_over_tau') or r['requested_tau_multiple'])
+    feature = []
+    for board, printed_f, printed_q in (('board_2','6.08','5025'), ('board_1','6.08','2607')):
+        b = tm110[board]
+        feature.append(('rfx cavity TM110 '+board, b['frequency_hz'], printed_f, q_of(b['frequency_hz'], b['tau_s']), printed_q))
+    for mode, printed_f in (('TM210','9.49'), ('TM120','9.74')):
+        for r in [r for r in other if r['mode']==mode and r['observable']=='s11' and r['requested_tau_multiple']=='1']:
+            f = float(r['frequency_hz'])
+            feature.append((f"rfx {mode} {r['board']}", f, printed_f, math.pi*f/float(r['alpha_per_s']), None))
+    q_other = [x[3] for x in feature if x[4] is None]
+    check.equal('rfx TM210/TM120 Q range', f'{min(q_other):.0f}--{max(q_other):.0f}', '2471--7133')
+    f = float(cavity[0]['frequency_hz'])
+    feature.append(('openEMS cavity', f, '6.08', q_of(f, tau_of(cavity[0])), '582'))
+    for label, group, printed_q in (('Meep Q2827', m3000, '2827'), ('Meep Q942', m1000, '942'), ('Meep Q283', m300, '283')):
+        f = float(group[0]['frequency_hz'])
+        feature.append((label, f, '5.73', q_of(f, float(group[0]['tau_s'])), printed_q))
+    for label, group, printed_f, printed_q in (('rfx patch', patch, '2.46', '20'), ('openEMS patch', opatch, '2.42', '20'), ('rfx notch', notch, '3.69', '4')):
+        f = float(group[0]['frequency_hz'])
+        feature.append((label, f, printed_f, q_of(f, tau_of(group[0])), printed_q))
+    print('Solver, structure | f (GHz) | Q')
+    for label, f, printed_f, q, printed_q in feature:
+        print(f'{label} | '+check.cell(label+' f', f/1e9, printed_f)+' | '+(check.cell(label+' Q', q, printed_q) if printed_q else f'{q:.0f}'))
     return check.finish()
 
 if __name__ == '__main__':

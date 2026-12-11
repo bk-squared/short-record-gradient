@@ -2,13 +2,14 @@
 import csv, json, os
 import numpy as np
 import matplotlib.pyplot as plt
-from ieee_style import use_pubstyle, COL_W
+from ieee_style import use_pubstyle, COL_W, SOLVER_MARK, LEGEND_FS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 TAU2_NS = 262.9
+EXTRAPOLATION = "#1f77b4"
 
 
 def main():
@@ -22,17 +23,19 @@ def main():
         i = int(np.argmin(r))
         T.append(rc["T_s"] * 1e9)
         e.append(re_["H_e"]["per_bin_gradient_error"][0][i])
-    ax[0].loglog(T, e, "k^-", ms=4, label="direct DFT")
+    m = SOLVER_MARK["rfx"]
+    ax[0].loglog(T, e, "-", marker=m, color="k", mfc="white", ms=3.6, mew=0.8, lw=1.0, label="direct DFT")
     rows = [r for r in csv.DictReader(open(os.path.join(DATA, "d1_tm110_gradients.csv")))
             if r["board"] == "2" and r["parameter"] == "ln_eps_r"]
-    for m, mk, c, lab in [("P", "o--", "C1", "extrapolation, port signals"), ("P+F", "s-", "C0", "extrapolation, port + 3 probes")]:
-        rr = sorted([r for r in rows if r["method"] == m], key=lambda r: float(r["T_ns"]))
-        ax[0].loglog([float(r["T_ns"]) for r in rr], [float(r["relative_error"]) for r in rr], mk, color=c, ms=4, label=lab)
+    for method, ls, lab in [("P+F", "-", "extrapolation, port and probes"), ("P", "--", "extrapolation, port alone")]:
+        rr = sorted([r for r in rows if r["method"] == method], key=lambda r: float(r["T_ns"]))
+        ax[0].loglog([float(r["T_ns"]) for r in rr], [float(r["relative_error"]) for r in rr], ls, marker=m, color=EXTRAPOLATION,
+                     mfc="white", ms=3.6, mew=0.8, lw=1.0, label=lab)
     ax[0].axhline(1e-2, color="0.45", lw=0.6, ls="-.")
     ax[0].set_ylim(1.2e-3, 40)
     ax[0].set_xlabel("Simulation time (ns)")
     ax[0].set_ylabel(r"Sensitivity error $\epsilon_g$ at TM$_{110}$", labelpad=3.44)
-    ax[0].legend(loc="upper center", bbox_to_anchor=(0.37, 1.0), fontsize=7)
+    ax[0].legend(loc="upper center", bbox_to_anchor=(0.37, 1.0), fontsize=LEGEND_FS)
     sec = ax[0].secondary_xaxis("top", functions=(lambda x: x / TAU2_NS, lambda y: y * TAU2_NS))
     sec.set_xlabel(r"$\alpha T$")
     for ext in ("pdf", "png"):

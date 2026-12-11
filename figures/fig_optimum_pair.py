@@ -4,14 +4,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.interpolate import CubicSpline
 from scipy.optimize import minimize_scalar
-from ieee_style import use_pubstyle, DCOL_W, panel_label
+from ieee_style import (use_pubstyle, DCOL_W, panel_label, ALPHA_T, ALPHA_T_COLOR, SOLVER_MARK, LEGEND_FS, time_strip,
+                        solver_handles, color_handles)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
-KS = (1.0, 1.5, 2.0, 3.0, 6.6)
-KCOL = {1.0: "#b2182b", 1.5: "#ef8a62", 2.0: "#7fbf7b", 3.0: "#67a9cf", 6.6: "#253494"}
+KS = ALPHA_T
+KCOL = ALPHA_T_COLOR
+ONE_POLE = "#c62828"
 FT, HW = 6.091415157384745e9, 1.220626795775488e6
 DB = 10 / np.log(10)
 
@@ -70,29 +72,29 @@ def main():
     curves(ax[1], tp, r"Split $\delta/\bar\alpha$", (0.7, 3.2)); ax[1].set_ylabel("")
     a = ax[2]
     kk = np.linspace(1.0, 6.6, 113)
-    a.plot(kk, [ideal_shift(k) for k in kk], "-", color="0.6", lw=1.0, label="two poles, model")
+    a.plot(kk, [ideal_shift(k) for k in kk], "-", color="0.6", lw=1.0)
     opt = rows("two_pole_circ_optimum.csv"); o46 = json.load(open(os.path.join(DATA, "two_pole_circ_optimum_4p6tau.json")))
-    marks = {"rfx": ("o", "rfx"), "openems": ("s", "openEMS"), "meep": ("D", "Meep")}
-    for s, (mk, lab) in marks.items():
+    for s, name in (("rfx", "rfx"), ("openems", "openEMS"), ("meep", "Meep")):
         r = [z for z in opt if z["solver"] == s and float(z["k"]) < 6.6]
         T = [float(z["k"]) for z in r] + [4.6]; y = [float(z["delta_star_minus_delta_star_6p6"]) for z in r] + [o46[s]["J_T"]["4.6"]["shift"]]
-        a.plot(T, y, mk, color="k", mfc="none", ms=3.4, mew=0.7, label=f"two poles, {lab}")
+        a.plot(T, y, SOLVER_MARK[name], color="k", mfc="none", ms=3.4, mew=0.7)
     sq = rows("two_pole_square_loop.csv")
-    a.plot([float(z["k"]) for z in sq], [float(z["measured_shift"]) for z in sq], "x", color="k", ms=4, mew=0.8,
-           label="two poles, optimizer")
+    a.plot([float(z["k"]) for z in sq], [float(z["measured_shift"]) for z in sq], "x", color="k", ms=4, mew=0.8)
     x66 = op[6.6][2]
-    a.plot([1.0, 1.5, 2.0, 3.0, 4.6], [op[k][2] - x66 for k in (1.0, 1.5, 2.0, 3.0, 4.6)], "s", color="#c62828", ms=2.6,
-           label="one pole, rfx")
+    a.plot([1.0, 1.5, 2.0, 3.0, 4.6], [op[k][2] - x66 for k in (1.0, 1.5, 2.0, 3.0, 4.6)], SOLVER_MARK["rfx"], color=ONE_POLE,
+           mfc="none", ms=3.4, mew=0.7)
     fd = {z["label"]: float(z["f_minus_target_linewidths"]) for z in rows("dl2_final_designs.csv")}
-    a.plot([2.0], [2 * (fd["A_final"] - fd["B_final"])], "+", color="#c62828", ms=8, mew=1.2, zorder=6, label="one pole, optimizer")
+    a.plot([2.0], [2 * (fd["A_final"] - fd["B_final"])], "x", color=ONE_POLE, ms=4, mew=0.8, zorder=6)
     a.axhline(0, color="0.8", lw=0.5, zorder=0)
     a.set_xlabel(r"Simulation time $\alpha T$ ($\bar\alpha T$ for two poles)"); a.set_ylabel(r"Optimum shift / $\Delta f_{1/2}$")
     a.set_xlim(0.8, 6.8); a.set_ylim(-0.08, 1.35)
-    a.legend(loc="upper right", fontsize=6.2)
+    handles = ([plt.Line2D([], [], color="0.6", lw=1.0, label="model")] + solver_handles(ms=3.4)
+               + [plt.Line2D([], [], marker="x", ls="", color="k", ms=4, mew=0.8, label="rfx, optimizer")]
+               + color_handles([("k", "two poles"), (ONE_POLE, "one pole")]))
+    a.legend(handles=handles, loc="upper right", fontsize=LEGEND_FS, ncol=2, columnspacing=1.0)
     for axx, t in zip(ax, "abc"):
         panel_label(axx, t)
-    hk = [plt.Line2D([], [], color=KCOL[k], lw=1.2) for k in KS]
-    fig.legend(hk, [rf"$\alpha T={k:g}$" for k in KS], loc="outside upper center", ncol=5, fontsize=7)
+    time_strip(fig)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(OUT, f"fig_optimum_pair.{ext}"))
 

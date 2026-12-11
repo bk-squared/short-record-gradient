@@ -52,3 +52,27 @@ def panel_label(ax, tag):
     plain '(a)' just above the top-left corner of the axes, at the axis-label size."""
     ax.text(0.0, 1.015, f"({tag.strip('()')})", transform=ax.transAxes, ha="left", va="bottom",
             fontsize=plt.rcParams["axes.labelsize"], fontweight="normal")
+
+
+ALPHA_T = (1.0, 1.5, 2.0, 3.0, 6.6)
+ALPHA_T_COLOR = {1.0: "#b2182b", 1.5: "#ef8a62", 2.0: "#7fbf7b", 3.0: "#67a9cf", 6.6: "#253494"}
+SOLVER_MARK = {"rfx": "o", "openEMS": "s", "Meep": "D"}
+CRITERION_COLOR = {"signal": "#1f77b4", "energy": "#d95f02", "dft": "#2a9d55"}
+SENSITIVITY_COLOR = "#c62828"
+RESPONSE_COLOR = "0.35"
+LEGEND_FS = 7
+
+
+def time_strip(fig, symbol=r"\alpha T"):
+    handles = [plt.Line2D([], [], color=ALPHA_T_COLOR[k], lw=1.2) for k in ALPHA_T]
+    fig.legend(handles, [rf"${symbol}={k:g}$" for k in ALPHA_T], loc="outside upper center", ncol=len(ALPHA_T),
+               fontsize=LEGEND_FS)
+
+
+def solver_handles(solvers=("rfx", "openEMS", "Meep"), color="k", ms=3.6):
+    return [plt.Line2D([], [], marker=SOLVER_MARK[s], ls="", ms=ms, mew=0.8, mec=color, mfc="white", label=s)
+            for s in solvers]
+
+
+def color_handles(pairs):
+    return [plt.Line2D([], [], color=c, lw=2.0, label=label) for c, label in pairs]

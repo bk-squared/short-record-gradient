@@ -2,7 +2,7 @@
 import csv, json, os
 import numpy as np
 import matplotlib.pyplot as plt
-from ieee_style import use_pubstyle, COL_W, panel_label
+from ieee_style import use_pubstyle, COL_W, panel_label, SOLVER_MARK, LEGEND_FS, solver_handles, color_handles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
@@ -10,6 +10,7 @@ OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 bound = lambda x: (1 + x) * np.exp(-x)
 OPENEMS_PATCH_EXCITATION_END_S = 2.86489511e-9
+HIGH_Q, LOW_Q_CAVITY, PATCH, NOTCH = "k", "C2", "C1", "C3"
 
 
 def cavity_tm110():
@@ -47,40 +48,41 @@ def main():
     fig, (ax, axd) = plt.subplots(2, 1, figsize=(COL_W, COL_W * 1.45), constrained_layout=True,
                                   gridspec_kw={"height_ratios": [1.35, 1]})
     x = np.linspace(0.8, 8.3, 200)
-    ax.semilogy(x, bound(x), "k-", lw=1.0, label=r"estimate (3), $(1+\alpha T)e^{-\alpha T}$")
+    ax.semilogy(x, bound(x), "k-", lw=1.0)
     tmT, tme = cavity_tm110()
-    hi = [
-        ((tmT, tme), "s", "cavity, rfx ($Q$ 2500–7100)"),
-        (rows("cavity_other_modes.csv", lambda r: r["counts"] == "True" and r["board"] in ("H1", "H2")), "s", None),
-        (rows("meep_law_round6_q3000.csv", lambda r: True), "D", "2-D cavity, Meep ($Q$ 940, 2830)"),
-        (rows("meep_law_round5.csv", lambda r: r["q_d"] == "1000"), "D", None),
-        (rows("openems_law.csv", lambda r: r["structure"] == "cavity_q1000" and r["counts"] == "True"), "o", "cavity, openEMS ($Q$ 580)"),
+    points = [
+        ((tmT, tme), "rfx", HIGH_Q),
+        (rows("cavity_other_modes.csv", lambda r: r["counts"] == "True" and r["board"] in ("H1", "H2")), "rfx", HIGH_Q),
+        (rows("meep_law_round6_q3000.csv", lambda r: True), "Meep", HIGH_Q),
+        (rows("meep_law_round5.csv", lambda r: r["q_d"] == "1000"), "Meep", HIGH_Q),
+        (rows("openems_law.csv", lambda r: r["structure"] == "cavity_q1000" and r["counts"] == "True"), "openEMS", HIGH_Q),
+        (rows("meep_law_round5.csv", lambda r: r["q_d"] == "300"), "Meep", LOW_Q_CAVITY),
+        (rows("patch_law.csv", lambda r: float(r["offset_halfwidths"]) == 0), "rfx", PATCH),
+        (rows("openems_law.csv", lambda r: r["structure"] != "cavity_q1000" and r["counts"] == "True" and float(r["T_s"]) >= OPENEMS_PATCH_EXCITATION_END_S), "openEMS", PATCH),
+        (rows("notch_law.csv", lambda r: float(r["offset_halfwidths"]) == 0), "rfx", NOTCH),
     ]
-    lo = [
-        (rows("meep_law_round5.csv", lambda r: r["q_d"] == "300"), "D", "C2", "2-D cavity, Meep ($Q$ 280)"),
-        (rows("patch_law.csv", lambda r: float(r["offset_halfwidths"]) == 0), "^", "C1", "patch, rfx ($Q$ 20)"),
-        (rows("openems_law.csv", lambda r: r["structure"] != "cavity_q1000" and r["counts"] == "True" and float(r["T_s"]) >= OPENEMS_PATCH_EXCITATION_END_S), "v", "C5", "patch, openEMS ($Q$ 20)"),
-        (rows("notch_law.csv", lambda r: float(r["offset_halfwidths"]) == 0), "x", "C3", "notch filter, rfx ($Q$ 4)"),
-    ]
-    for (T, e), m, lab in hi:
-        ax.semilogy(T, e, m, color="k", mfc="k", ms=2.8, mew=0.6, label=lab)
-    for (T, e), m, c, lab in lo:
-        ax.semilogy(T, e, m, color=c, mfc="none", ms=3.2, mew=0.8, label=lab)
+    for (T, e), solver, c in points:
+        ax.semilogy(T, e, SOLVER_MARK[solver], color=c, mfc="white", ms=3.4, mew=0.8)
     ax.set_xlabel(r"Simulation time $\alpha T$")
     ax.set_ylabel(r"Sensitivity error $\epsilon_g$ at resonance or notch", labelpad=3.44)
-    ax.legend(loc="lower left", fontsize=6.3)
+    first = ax.legend(handles=color_handles([(HIGH_Q, r"cavity, $Q\geq580$"), (LOW_Q_CAVITY, r"2-D cavity, $Q=283$"),
+                                             (PATCH, r"patch, $Q\approx20$"), (NOTCH, r"notch filter, $Q\approx4$")]),
+                      loc="lower left", fontsize=LEGEND_FS)
+    ax.add_artist(first)
+    ax.legend(handles=[plt.Line2D([], [], color="k", lw=1.0, label="estimate (3)")] + solver_handles(ms=3.4),
+              loc="upper right", fontsize=LEGEND_FS)
 
     r = list(csv.DictReader(open(os.path.join(DATA, "detuning_per_bin.csv"))))
     g = lambda k: np.array([float(z[k]) for z in r])
     d, meas = 2 * g("dw_over_linewidth"), g("r")
     xx = np.linspace(-120, 120, 2401)
     est = lambda a: np.exp(-a) * np.abs(1 + a * (1 + 1j * xx))
-    axd.fill_between(xx, est(2.0), est(2.14), color="0.8", lw=0, label=r"estimate (3), $\alpha T=2.0$–$2.14$")
-    axd.semilogy(d, meas, "s", color="k", mfc="k", ms=2.8, mew=0.6, label="cavity filter, rfx ($Q$ 2500)")
+    axd.fill_between(xx, est(2.0), est(2.14), color="0.8", lw=0, label="estimate (3)")
+    axd.semilogy(d, meas, SOLVER_MARK["rfx"], color=HIGH_Q, mfc="white", ms=3.4, mew=0.8, label="rfx")
     axd.set_xlim(-70, 110); axd.set_ylim(0.2, 60)
     axd.set_xlabel(r"Detuning $(f-f_{110})/\Delta f_{1/2}$")
     axd.set_ylabel(r"Sensitivity error $\epsilon_g$", labelpad=3.44)
-    axd.legend(loc="upper center", fontsize=6.3)
+    axd.legend(loc="upper center", fontsize=LEGEND_FS)
     panel_label(ax, "a"); panel_label(axd, "b")
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(OUT, f"fig_floor.{ext}"))

@@ -19,15 +19,15 @@ post-processing scripts. The frozen data suffice for plotting and table calculat
 | Fig. 7 | `figures/fig_extrapolation.py` | `H_board2_h_tables.json`, `d1_tm110_gradients.csv` | `sim/cavity_rfx/`, `sim/extrapolation/` |
 | Fig. 8 | `figures/fig_optimum_pair.py` | `onepole_scan_round39.csv`, `two_pole_circ_scan.csv`, `two_pole_circ_optimum.csv`, `two_pole_circ_optimum_4p6tau.json`, `two_pole_square_loop.csv`, `dl2_final_designs.csv` | `sim/filter_one_pole/`, `sim/two_pole_circular/`, `sim/two_pole_square/` |
 | Fig. 9 | `figures/fig_synthesis.py` | `twopole_model/synthesis_designs.csv` | `sim/twopole_model/synthesis_designs.py` |
-| Table I | `tables/table1_solvers.py` | `table1/cavity_tm110_floor.json` and Fig. 4 inputs | `sim/table1/` and Fig. 4 simulation inputs |
+| Table I, with the pole shift of each step, the simulation times counted and the reference of each case | `tables/table1_solvers.py` | `table1/cavity_tm110_floor.json` and Fig. 4 inputs | `sim/table1/` and Fig. 4 simulation inputs |
 | Table II | `tables/table2_stops.py` | `energy_stop_cavity_{stops,extra,energy,s11_gradient}.csv`, `stop_summary.csv`, `dft_stop_cavity.json` | `sim/end_criteria/` |
 | Table III | `tables/table3_cost.py` | `table1/cavity_tm110_floor.json`, `d1_tm110_gradients.csv`, `coupling/n11_cells.csv`, `table3/*completion*.csv` | `sim/cavity_rfx/`, `sim/extrapolation/`, `sim/meep_2d/`, `sim/patch_notch_rfx/` |
-| Run-parameter table (Section III, Runs and data; not printed) | `tables/run_parameters.py` | `run_parameters.csv` | repository record; no per-value source-location mapping |
+| Run-parameter table (not printed) | `tables/run_parameters.py` | `run_parameters.csv` | repository record; no per-value source-location mapping |
 | Extra table: stops by record; not printed | `tables/stops_by_record.py` | `table2/{combined.csv,case2_samecount.json,samecount.json}` | `sim/native_stops/` |
 | Extra energy-stop table | `tables/energy_stops_extra.py` | `energy_stop_cavity_{stops,extra,energy}.csv` | `sim/end_criteria/` |
-| Extra port-coupling table (Section VI; not printed) | `tables/coupling_five_wires.py` | `coupling/n11_cells.csv`, `table2/combined.csv` | `sim/extrapolation/`, `sim/native_stops/n8_run.py` |
+| Extra port-coupling table (Section VI-D; not printed) | `tables/coupling_five_wires.py` | `coupling/n11_cells.csv`, `table2/combined.csv` | `sim/extrapolation/`, `sim/native_stops/n8_run.py` |
 
-The end-time rule is in Section V-B; Section VIII states the scope and limitations.
+The end-time rule is in Section V-C; Section VIII states the scope and limitations.
 
 ## Data without a distributed generator
 
@@ -41,10 +41,10 @@ The large closed-form output of `sim/twopole_model/n4c_chebyshev.py` is not dist
 
 | Additional values quoted in the paper | Data, relative to `data/` | Generating input |
 |---|---|---|
-| Section II-C: adjoint derivation; Section IV, Derivative route: Meep adjoint comparison | `meep_fd_adjoint_bars*.json`, `meep_fd_adjoint_ladder.csv` | `sim/meep_fd_adjoint/meep_fdadjoint.py` |
-| Section VII: equal-pole model and alternative optimizer starts | `twopole_model/n4b_shift.csv`, `twopole_square/n5_*.csv` | `sim/twopole_model/n4b_mechanism.py`, `sim/twopole_square/` |
-| Section VI and Table III: patch completion | `table3/patch_completed_{1,2}.json` | `sim/patch_notch_rfx/g8_run.py` |
-| Section III, Runs and data: circular Meep reference | `meep_circ_formC_points/` | `sim/two_pole_circular/r32_meep.py` |
+| Section IV-D and Appendix: Meep adjoint comparison | `meep_fd_adjoint_bars*.json`, `meep_fd_adjoint_ladder.csv` | `sim/meep_fd_adjoint/meep_fdadjoint.py` |
+| Section VII-B: equal-pole model and alternative optimizer starts | `twopole_model/n4b_shift.csv`, `twopole_square/n5_*.csv` | `sim/twopole_model/n4b_mechanism.py`, `sim/twopole_square/` |
+| Section VI-E and Table III: patch completion | `table3/patch_completed_{1,2}.json` | `sim/patch_notch_rfx/g8_run.py` |
+| Section III-B: circular Meep reference | `meep_circ_formC_points/` | `sim/two_pole_circular/r32_meep.py` |
 
 ## Figures and tables
 
@@ -74,7 +74,19 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=figures/out f
 `tables/figure_values.py` checks the stop and synthesis values quoted in Figs. 6 and 9.
 Table scripts compare calculated values with the manuscript's transcription at the printed precision. They print every
 mismatch and exit nonzero. A mismatch does not change a frozen data file. A text-only input is identified as `typed`.
-The run-parameter table preserves its LaTeX cell notation in CSV and output, with the single-pole mesh reference written as Section V-B. The coupling, stops-by-record and run-parameter tables are kept in this repository and are not printed in the paper.
+The run-parameter table preserves its LaTeX cell notation in CSV and output, with the single-pole mesh reference written as Section V-C. The coupling, stops-by-record and run-parameter tables are kept in this repository and are not printed in the paper.
+
+## Settings of the late-time extrapolation
+
+The same settings are used for every structure (Section VI).
+
+| Setting | Value | Varied in Section VI-C |
+|---|---|---|
+| Window | [T/2, T); every source waveform below 1e-6 of its peak | start at 0.4 to 0.6 of the record |
+| Decimation | toward four samples per period of the highest excited frequency | none |
+| Pencil parameter | one third of the decimated length | 0.25 to 0.40 |
+| Model order | number of singular values above 1e-6 of the largest | 1e-5 to 1e-7 |
+| Poles discarded | non-finite eigenvalues; growth above 1e-6 per decimated step; beyond 0.9 of the decimated Nyquist frequency | none |
 
 ## Derived data
 
@@ -97,7 +109,7 @@ Generated figures and table output directories are excluded from the distributio
 
 ## Solver and Python versions
 
-Section III, Runs and data, names rfx commits `fdcbad7` (cavity), `7ae9716` (patch/notch), and `4c7bbf2` (design rows,
+The paper's rfx reference names commits `fdcbad7` (cavity), `7ae9716` (patch/notch), and `4c7bbf2` (design rows,
 including the square and circular two-pole inputs). The extra cavity implementation used by the acquisition scripts
 is included in `sim/cavity_rfx/`.
 Install rfx from its [public repository](https://github.com/bk-squared/rfx), selecting the commit for the structure.
@@ -114,4 +126,4 @@ remain in their own installations and retain their own licenses.
 
 For the Q_L 2607 cost row, Table III takes the union of the board-1 P+F d1 grid and the n11 frozen-with-probes grid.
 The last one-percent failure is 1.1887% at 27.2821 ns; the first tested time after which every later point passes is
-52.5795 ns, giving a shortening of 17.1225. The table prints the corresponding bounds and its measured footnote.
+52.5795 ns, giving a shortening of 17.1225. The table prints the corresponding bounds.

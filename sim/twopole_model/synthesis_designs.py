@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import n4c_chebyshev as n4c
 
 OUT = Path(__file__).resolve().parents[2] / "data" / "twopole_model" / "synthesis_designs.csv"
-TIMES = (None, 1.0, 1.5, 2.0)
+TIMES = (None,) + tuple(sorted({round(1.0 + 0.25 * i, 2) for i in range(29)} | {6.6}))
 
 
 def design(alpha_t, g_reference):

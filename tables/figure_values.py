@@ -38,7 +38,8 @@ def main():
         for side, value, target in zip(('min', 'max'), (min(values), max(values)), targets):
             print('Fig. 6 ' + label + ' ' + side + ': ' + c.cell(label + side, value, target))
     designs = {r['alpha_T']: r for r in rows('twopole_model/synthesis_designs.csv')}
-    c.equal('synthesis durations', set(designs), {'inf', '1.0', '1.5', '2.0'})
+    scan = {'inf', '6.6'} | {repr(round(1.0 + 0.25 * i, 2)) for i in range(29)}
+    c.equal('synthesis durations', set(designs), scan)
     for time, expected in [
         ('1.0', {'kQe_change': '0.1555', 'Qe_change': '-0.5196', 'delta_k_QL': '1.5538',
                  'return_loss_db': '12.39', 'reflection_zero': '2.4823'}),
@@ -49,6 +50,9 @@ def main():
         for field, target in expected.items():
             label = 'Fig. 9 ' + time + ' ' + field
             print(label + ': ' + c.cell(label, float(designs[time][field]), target))
+    ordered = sorted((float(k), r) for k, r in designs.items() if k != 'inf')
+    settled = lambda r: abs(float(r['kQe_change'])) < 0.01 and abs(float(r['return_loss_db']) - 20) < 0.1
+    c.equal('Fig. 9 design within 1 % and 0.1 dB from', min(t for t, _ in ordered if all(settled(r) for u, r in ordered if u >= t)), 6.0)
     for field, expected in [('m', math.sqrt(11)/2), ('g', 1.5)]:
         c.equal('untruncated ' + field, abs(float(designs['inf'][field]) - expected) < 1e-6, True)
     return c.finish()
