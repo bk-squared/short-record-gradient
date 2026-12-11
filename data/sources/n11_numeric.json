@@ -1,0 +1,1282 @@
+{
+  "cells": [
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.9845205531000464,
+      "pencil_error": 0.03762171987109906,
+      "e_lin": 1.0214398762600287,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 2.480319699363973,
+      "pencil_error": 0.007506910312685362,
+      "e_lin": 2.4823107111341995,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.811080020694893,
+      "pencil_error": 0.01703038391447164,
+      "e_lin": 0.8111683472981076,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.035363684842864646,
+      "pencil_error": 0.011936092683343145,
+      "e_lin": 0.04619111989428643,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.16201809969572378,
+      "pencil_error": 0.009837544615296179,
+      "e_lin": 0.154148675415735,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.2015614027343706,
+      "pencil_error": 0.013104310732452069,
+      "e_lin": 0.19718001620844666,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.024589059096868666,
+      "pencil_error": 0.002750435162322669,
+      "e_lin": 0.02590448804239233,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.08496819820661844,
+      "pencil_error": 0.0026771337685050044,
+      "e_lin": 0.08369457452064245,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.04147316644147472,
+      "pencil_error": 0.0026018907578306285,
+      "e_lin": 0.0421881103862335,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.25824336054115615,
+      "pencil_error": 0.0924420566020238,
+      "e_lin": 0.19790885796694552,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.022368334073595328,
+      "pencil_error": 0.033759884113421616,
+      "e_lin": 0.01439195587445053,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.006585666934791078,
+      "pencil_error": 0.007989774124718447,
+      "e_lin": 0.0040073714211992266,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.005684053823096998,
+      "pencil_error": 0.005470210598454655,
+      "e_lin": 0.0021478602845675034,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.020288741928102486,
+      "pencil_error": 0.013741478614811245,
+      "e_lin": 0.0175333897028103,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.01563593920811638,
+      "pencil_error": 0.012915206556477573,
+      "e_lin": 0.003191288152866447,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.00326169996048342,
+      "pencil_error": 0.003380158869667045,
+      "e_lin": 0.004609053204616225,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.007472180148167159,
+      "pencil_error": 0.002812227778542185,
+      "e_lin": 0.004925741770871741,
+      "table_judged": false
+    },
+    {
+      "record": "board1",
+      "channels": "P+F",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.0026407263565177068,
+      "pencil_error": 0.002601736379850846,
+      "e_lin": 0.001124531243150316,
+      "table_judged": false
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 2.651565903695231,
+      "pencil_error": 0.06942109668166004,
+      "e_lin": 2.7200412713626143,
+      "table_judged": false
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.5611928260547399,
+      "pencil_error": 0.02799284239498085,
+      "e_lin": 0.5738424077745474,
+      "table_judged": false
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.768190802112967,
+      "pencil_error": 0.04686594051194826,
+      "e_lin": 0.7535028024414899,
+      "table_judged": false
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.1107769968372582,
+      "pencil_error": 0.01590552397184178,
+      "e_lin": 0.1218046066078013,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.4156836068035584,
+      "pencil_error": 0.0036928107156101978,
+      "e_lin": 0.41453474014651115,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.20729039278015182,
+      "pencil_error": 0.010685225796189126,
+      "e_lin": null,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.23734128330264537,
+      "pencil_error": 0.0027425764145540448,
+      "e_lin": 0.23460795418169575,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.16548140103881395,
+      "pencil_error": 0.0035096782679933302,
+      "e_lin": 0.16197230315761893,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.0965541015062861,
+      "pencil_error": 0.0035480287662936964,
+      "e_lin": 0.09853119556788711,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.22131336952714373,
+      "pencil_error": 0.0600202546713447,
+      "e_lin": 0.2688743378107716,
+      "table_judged": false
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.084806977432217,
+      "pencil_error": 0.036173358122111754,
+      "e_lin": 0.05024047423780118,
+      "table_judged": false
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.019819288216147767,
+      "pencil_error": 0.011338091798901844,
+      "e_lin": 0.009013169736765789,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.02565975933248302,
+      "pencil_error": 0.007866765440069291,
+      "e_lin": 0.018218196625158573,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.025817725731409672,
+      "pencil_error": 0.008741420389125785,
+      "e_lin": 0.019656256614250214,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.011277849038849218,
+      "pencil_error": 0.012306582144654363,
+      "e_lin": 0.0022799427610935303,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.015935280094228146,
+      "pencil_error": 0.0032553852755351532,
+      "e_lin": 0.013171172533524605,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.00510265276918828,
+      "pencil_error": 0.003503787828467097,
+      "e_lin": 0.0032038707142414604,
+      "table_judged": true
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.0020856614520196365,
+      "pencil_error": 0.0034989394932667677,
+      "e_lin": 0.004545590626893118,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 2.7430382309940837,
+      "pencil_error": 0.1356967515150569,
+      "e_lin": 2.6311617226147326,
+      "table_judged": false
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 2.5105860069364123,
+      "pencil_error": 0.009055090288046169,
+      "e_lin": 2.5110716379851703,
+      "table_judged": false
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.7049044781929773,
+      "pencil_error": 0.016584748627126417,
+      "e_lin": 0.7104775472558467,
+      "table_judged": false
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.120861884318308,
+      "pencil_error": 0.021216280286153164,
+      "e_lin": 0.12515073726443818,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.16428221424959408,
+      "pencil_error": 0.009696665767442597,
+      "e_lin": 0.15618490751225877,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.19487343808094992,
+      "pencil_error": 0.012554655492555663,
+      "e_lin": 0.1924598281430186,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.023693441287075026,
+      "pencil_error": 0.0025285090067912433,
+      "e_lin": 0.024708077541355816,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.09539047112269139,
+      "pencil_error": 0.002918193225459997,
+      "e_lin": 0.09419036229578537,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.044096769749221686,
+      "pencil_error": 0.002668156941029759,
+      "e_lin": 0.04484016197729274,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.25937379910854574,
+      "pencil_error": 0.09184162702810876,
+      "e_lin": 0.1953154543714505,
+      "table_judged": false
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.02391966615033033,
+      "pencil_error": 0.032481333509043676,
+      "e_lin": 0.012858483182604054,
+      "table_judged": false
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.007685956298988398,
+      "pencil_error": 0.006951981507633965,
+      "e_lin": 0.0038227461716458275,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.004914867054865328,
+      "pencil_error": 0.005045722212511205,
+      "e_lin": 0.0016083921424377406,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.02240546618998084,
+      "pencil_error": 0.01211764949700513,
+      "e_lin": 0.019781320746486194,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.015823980925500906,
+      "pencil_error": 0.012488043343949139,
+      "e_lin": 0.0038557050071335195,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.0029704756174567604,
+      "pencil_error": 0.003009522579871239,
+      "e_lin": 0.004607959514165248,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.008016633318716368,
+      "pencil_error": 0.0027973527156047047,
+      "e_lin": 0.005359285594869125,
+      "table_judged": true
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.002808431328515289,
+      "pencil_error": 0.002671261687814748,
+      "e_lin": 0.001237835208571695,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 2.0635460365000666,
+      "pencil_error": 0.05105766228744403,
+      "e_lin": 2.0988905011942243,
+      "table_judged": false
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.5808854613188079,
+      "pencil_error": 0.034683079411608655,
+      "e_lin": 0.5803418807663829,
+      "table_judged": false
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.27252690001947477,
+      "pencil_error": 0.005331498364937368,
+      "e_lin": 0.26802806545759666,
+      "table_judged": false
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.024618930836680424,
+      "pencil_error": 0.008662827016807786,
+      "e_lin": 0.01641120155700972,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.09697952417010648,
+      "pencil_error": 0.0018941018580530442,
+      "e_lin": null,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.0681997692894329,
+      "pencil_error": 0.0036725491619102484,
+      "e_lin": 0.06587438243051787,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.016955475264905078,
+      "pencil_error": 0.001080949025128813,
+      "e_lin": 0.01763971899357338,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.019890905299545045,
+      "pencil_error": 0.0005691542619079221,
+      "e_lin": 0.019938592562214672,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.003966947827232373,
+      "pencil_error": 0.0002952885803119947,
+      "e_lin": 0.004107442028869181,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.051985131498049376,
+      "pencil_error": 0.0648053831853653,
+      "e_lin": 0.016329678870634183,
+      "table_judged": false
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.05251819036451921,
+      "pencil_error": 0.03078964934310519,
+      "e_lin": 0.03084250762919479,
+      "table_judged": false
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.016849633240458736,
+      "pencil_error": 0.008366655418305481,
+      "e_lin": 0.017478730780109593,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.007736534976553344,
+      "pencil_error": 0.014291373889412498,
+      "e_lin": 0.006890253142337397,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.0019353938067758372,
+      "pencil_error": 0.003790258299838286,
+      "e_lin": 0.0056149655211040535,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.003895737018941741,
+      "pencil_error": 0.00344993444942375,
+      "e_lin": 0.002709355557598416,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.0008051875487765991,
+      "pencil_error": 0.0011410895708251518,
+      "e_lin": 0.001305590536348241,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.0007644735817037128,
+      "pencil_error": 0.0004170675673019211,
+      "e_lin": 0.000345123023263624,
+      "table_judged": true
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.00016542333319230192,
+      "pencil_error": 0.00029663983655205985,
+      "e_lin": 0.00027879820019873706,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.4592245127461407,
+      "pencil_error": 0.02402866824974911,
+      "e_lin": 0.4812988468398963,
+      "table_judged": false
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.14711256419208918,
+      "pencil_error": 0.01552454110741324,
+      "e_lin": 0.1331653070670463,
+      "table_judged": false
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.04570536116424698,
+      "pencil_error": 0.010154792638097753,
+      "e_lin": 0.05213194676743674,
+      "table_judged": false
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.10446155867184473,
+      "pencil_error": 0.005075115344127325,
+      "e_lin": 0.10139114589442401,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.050473916255637276,
+      "pencil_error": 0.0016132125009023074,
+      "e_lin": 0.04891660461436439,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.020757883354350935,
+      "pencil_error": 0.004188867393941873,
+      "e_lin": 0.02428188520363121,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.011424320979812911,
+      "pencil_error": 0.0009166640085535893,
+      "e_lin": 0.01163105413120268,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.006795409709380928,
+      "pencil_error": 0.0001421539451381908,
+      "e_lin": 0.006728631021995611,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.0025626564022796163,
+      "pencil_error": 0.00047653496542386447,
+      "e_lin": 0.0030186050337827307,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.12283330923457719,
+      "pencil_error": 0.05931215947639494,
+      "e_lin": 0.06542433450130677,
+      "table_judged": false
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.03366835929792147,
+      "pencil_error": 0.010573475068914245,
+      "e_lin": 0.02527291646881941,
+      "table_judged": false
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.007174824084278462,
+      "pencil_error": 0.0058056699055251135,
+      "e_lin": 0.005023066391686981,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.008150514705929916,
+      "pencil_error": 0.006323201161378982,
+      "e_lin": 0.006480935089977623,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.0034069127054142637,
+      "pencil_error": 0.0017372338490085717,
+      "e_lin": 0.0040284690277235915,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.0002825832321833056,
+      "pencil_error": 0.0015228050750223333,
+      "e_lin": 0.0017886586244395197,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.0037255070925204907,
+      "pencil_error": 0.004898632691097218,
+      "e_lin": 0.0031094354786122395,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.001250530806216816,
+      "pencil_error": 0.00011284116967155967,
+      "e_lin": 0.0012896655799577062,
+      "table_judged": true
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.0005543746373853387,
+      "pencil_error": 0.0004760775754450082,
+      "e_lin": 0.00027596519670039965,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.13190184576424788,
+      "pencil_error": 0.011298953420609596,
+      "e_lin": 0.13039173773576496,
+      "table_judged": false
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.02675041442368119,
+      "pencil_error": 0.008779771275933105,
+      "e_lin": 0.033602434498987865,
+      "table_judged": false
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.09844292115463596,
+      "pencil_error": 0.0019286272325627408,
+      "e_lin": 0.09975983998569102,
+      "table_judged": false
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.07154205837366075,
+      "pencil_error": 0.01181435970382556,
+      "e_lin": 0.08314966597153493,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.0544669945479189,
+      "pencil_error": 0.01481445079324752,
+      "e_lin": 0.052597013324777966,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.0049188301557110065,
+      "pencil_error": 0.00035116620613702003,
+      "e_lin": 0.005246574910072413,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.004718595724102539,
+      "pencil_error": 0.0009158528811223763,
+      "e_lin": 0.00550743627101894,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.0031749653565712336,
+      "pencil_error": 0.0004354956599470663,
+      "e_lin": 0.002748529491690357,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.001332085244897081,
+      "pencil_error": 0.00034105736764241296,
+      "e_lin": 0.0015930716297340758,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 5246,
+      "T_ns": 5.00094588277972,
+      "frozen_error": 0.0277913402193633,
+      "pencil_error": 0.021302452376451887,
+      "e_lin": 0.04721607088591078,
+      "table_judged": false
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 7868,
+      "T_ns": 7.500465536734815,
+      "frozen_error": 0.0275243137944264,
+      "pencil_error": 0.006194014594212587,
+      "e_lin": 0.02823165670730091,
+      "table_judged": false
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 10491,
+      "T_ns": 10.000938478124674,
+      "frozen_error": 0.001581591687534547,
+      "pencil_error": 0.0024096272793555757,
+      "e_lin": 0.003941114127301101,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 13113,
+      "T_ns": 12.50045813207977,
+      "frozen_error": 0.002718986607978827,
+      "pencil_error": 0.0021131139442021178,
+      "e_lin": 0.0042405749793755065,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 15736,
+      "T_ns": 15.00093107346963,
+      "frozen_error": 0.004062730877423143,
+      "pencil_error": 0.002204368259487657,
+      "e_lin": 0.006144653991182467,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 20981,
+      "T_ns": 20.000923668814586,
+      "frozen_error": 0.0006388353755468208,
+      "pencil_error": null,
+      "e_lin": 0.0007574476303162826,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 26226,
+      "T_ns": 25.00091626415954,
+      "frozen_error": 0.004121800276547975,
+      "pencil_error": 0.0006585147388382372,
+      "e_lin": 0.004656157449181228,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 27578,
+      "T_ns": 26.289760875962468,
+      "frozen_error": 0.0007187919596122518,
+      "pencil_error": 0.0003359420207055083,
+      "e_lin": 0.00094400009485385,
+      "table_judged": true
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "steps": 55156,
+      "T_ns": 52.579521751924936,
+      "frozen_error": 0.00022956204372651747,
+      "pencil_error": 0.0003540319486494191,
+      "e_lin": 0.0004415482321471385,
+      "table_judged": true
+    }
+  ],
+  "crossing_endpoints": [
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.725480103666909,
+      "e_lin": 0.05024047423780118,
+      "T_ns": 7.500465536734815
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.6289894069527003,
+      "e_lin": 0.009013169736765789,
+      "T_ns": 10.000938478124674
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.6289894069527003,
+      "e_lin": 0.009013169736765789,
+      "T_ns": 10.000938478124674
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.5948857777063274,
+      "e_lin": 0.018218196625158573,
+      "T_ns": 12.50045813207977
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.6187494997447385,
+      "e_lin": 0.019656256614250214,
+      "T_ns": 15.00093107346963
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.5622829257790425,
+      "e_lin": 0.0022799427610935303,
+      "T_ns": 20.000923668814586
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.5622829257790425,
+      "e_lin": 0.0022799427610935303,
+      "T_ns": 20.000923668814586
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.5446142735245902,
+      "e_lin": 0.013171172533524605,
+      "T_ns": 25.00091626415954
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.5446142735245902,
+      "e_lin": 0.013171172533524605,
+      "T_ns": 25.00091626415954
+    },
+    {
+      "record": "d0.5",
+      "channels": "P+F",
+      "q": 0.5200760607443218,
+      "e_lin": 0.0032038707142414604,
+      "T_ns": 26.289760875962468
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "q": 0.7803420658506138,
+      "e_lin": 0.012858483182604054,
+      "T_ns": 7.500465536734815
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "q": 0.658167488086055,
+      "e_lin": 0.0038227461716458275,
+      "T_ns": 10.000938478124674
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "q": 0.6668646558184746,
+      "e_lin": 0.0016083921424377406,
+      "T_ns": 12.50045813207977
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "q": 0.49312079150594523,
+      "e_lin": 0.019781320746486194,
+      "T_ns": 15.00093107346963
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "q": 0.49312079150594523,
+      "e_lin": 0.019781320746486194,
+      "T_ns": 15.00093107346963
+    },
+    {
+      "record": "d1.0",
+      "channels": "P+F",
+      "q": 0.4532282562952536,
+      "e_lin": 0.0038557050071335195,
+      "T_ns": 20.000923668814586
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "q": 0.5637730928880956,
+      "e_lin": 0.019938592562214672,
+      "T_ns": 26.289760875962468
+    },
+    {
+      "record": "d1.5",
+      "channels": "P",
+      "q": 0.13120178261441598,
+      "e_lin": 0.004107442028869181,
+      "T_ns": 52.579521751924936
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "q": 0.37059549230040234,
+      "e_lin": 0.017478730780109593,
+      "T_ns": 10.000938478124674
+    },
+    {
+      "record": "d1.5",
+      "channels": "P+F",
+      "q": 0.2844588596592523,
+      "e_lin": 0.006890253142337397,
+      "T_ns": 12.50045813207977
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "q": 0.24095632942578454,
+      "e_lin": 0.01163105413120268,
+      "T_ns": 25.00091626415954
+    },
+    {
+      "record": "d2.0",
+      "channels": "P",
+      "q": 0.22450712367609774,
+      "e_lin": 0.006728631021995611,
+      "T_ns": 26.289760875962468
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "q": 0.27289403455733013,
+      "e_lin": 0.02527291646881941,
+      "T_ns": 7.500465536734815
+    },
+    {
+      "record": "d2.0",
+      "channels": "P+F",
+      "q": 0.17652605563730364,
+      "e_lin": 0.005023066391686981,
+      "T_ns": 10.000938478124674
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "q": 0.374233522747889,
+      "e_lin": 0.052597013324777966,
+      "T_ns": 15.00093107346963
+    },
+    {
+      "record": "d2.5",
+      "channels": "P",
+      "q": 0.2702544954847178,
+      "e_lin": 0.005246574910072413,
+      "T_ns": 20.000923668814586
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "q": 0.16943283660359706,
+      "e_lin": 0.02823165670730091,
+      "T_ns": 7.500465536734815
+    },
+    {
+      "record": "d2.5",
+      "channels": "P+F",
+      "q": 0.12109516147333228,
+      "e_lin": 0.003941114127301101,
+      "T_ns": 10.000938478124674
+    }
+  ]
+}

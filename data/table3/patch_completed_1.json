@@ -1,0 +1,420 @@
+{
+  "rfx_main_commit": "7ae97163611ea50390c6941cf79aea53903d9fda",
+  "label": "completed_1",
+  "n_steps": 2177,
+  "dt": 1.2097536354668212e-12,
+  "T_s": 2.6336336644112697e-09,
+  "cpml": 8,
+  "completion": true,
+  "source_end_s": 7.234315595086152e-10,
+  "wall_s": 30.691423724405468,
+  "shape": [
+    2177,
+    13
+  ],
+  "finite": true,
+  "peak_host_bytes": 2241789952,
+  "device_memory": {
+    "num_allocs": 106576,
+    "bytes_in_use": 39812096,
+    "peak_bytes_in_use": 844787968,
+    "largest_alloc_size": 318685952,
+    "bytes_limit": 19079888896,
+    "bytes_reserved": 0,
+    "peak_bytes_reserved": 0,
+    "largest_free_block_bytes": 0,
+    "pool_bytes": 1075838976,
+    "peak_pool_bytes": 1075838976
+  },
+  "geometry": {
+    "tutorial": "examples/tutorials/patch_antenna_demo.py",
+    "tutorial_constants": {
+      "DX": 0.002,
+      "NUM_PERIODS": 125.0,
+      "PATCH_W": 0.032,
+      "PATCH_L": 0.04,
+      "SUB_THICK": 0.001524,
+      "SUB_EPS_R": 3.38,
+      "TAN_DELTA": 0.001,
+      "GP_SIZE": 0.06,
+      "FEED_OFFSET_X": -0.006,
+      "MARGIN_XY": 0.085,
+      "AIR_BELOW": 0.03,
+      "AIR_ABOVE": 0.084,
+      "N_CPML": 8,
+      "N_SUB": 4,
+      "F_DESIGN": 2200000000.0
+    },
+    "tutorial_build_stdout": "",
+    "removed": {
+      "ntff_box": true,
+      "soft_source_position_m": [
+        0.109,
+        0.115,
+        0.03585699192644667
+      ],
+      "soft_source_component": "ez",
+      "tutorial_probe": {
+        "position_m": [
+          0.113,
+          0.11900000000000001,
+          0.03585699192644667
+        ],
+        "component": "ez"
+      }
+    },
+    "waveform": {
+      "type": "GaussianPulse",
+      "f0_hz": 2200000000.0,
+      "bandwidth": 1.2,
+      "amplitude": 1.0,
+      "cutoff": 3.0,
+      "tau_s": 1.205719265847692e-10,
+      "t0_s": 3.617157797543076e-10
+    },
+    "freq_max_hz": 4000000000.0,
+    "z_gnd_m": 0.03528549192644668,
+    "z_patch_m": 0.036809491926446676,
+    "z_wall_node_indices": [
+      29,
+      33
+    ],
+    "domain_xy_m": 0.23,
+    "centre_xy_m": 0.115,
+    "port": {
+      "position_m": [
+        0.109,
+        0.115,
+        0.03528549192644668
+      ],
+      "extent_m": 0.0015239999999999976,
+      "component": "ez",
+      "impedance_ohm": 50.0,
+      "position_index": [
+        63,
+        66,
+        29
+      ],
+      "predicted_cells": [
+        [
+          63,
+          66,
+          29
+        ],
+        [
+          63,
+          66,
+          30
+        ],
+        [
+          63,
+          66,
+          31
+        ],
+        [
+          63,
+          66,
+          32
+        ]
+      ],
+      "predicted_mid": [
+        63,
+        66,
+        31
+      ],
+      "node_x_m_at_mid": 0.10899999999999997,
+      "node_y_m_at_mid": 0.11499999999999992
+    },
+    "grid": {
+      "shape_padded": [
+        133,
+        133,
+        90
+      ],
+      "cells_padded": 1592010,
+      "pads": {
+        "pad_x_lo": 8,
+        "pad_x_hi": 8,
+        "pad_y_lo": 8,
+        "pad_y_hi": 8,
+        "pad_z_lo": 8,
+        "pad_z_hi": 8
+      },
+      "dt_s": 1.2097536354668212e-12,
+      "dx_boundary_m": 0.002,
+      "dy_boundary_m": 0.002,
+      "dz_min_m": 0.0003809999907389283,
+      "dz_max_m": 0.0020000000949949026,
+      "x_interior_span_m": [
+        0.0,
+        0.22999999999999987
+      ],
+      "z_interior_span_m": [
+        0.0,
+        0.12712755358544675
+      ]
+    },
+    "channels": [
+      {
+        "name": "ez_sub_edge",
+        "kind": "field_probe",
+        "component": "ez",
+        "declared_position_m": [
+          0.128,
+          0.12200000000000001,
+          0.03604749192644668
+        ],
+        "realized_index": [
+          73,
+          70,
+          31
+        ],
+        "realized_location_m": [
+          0.1283777777777777,
+          0.12282499999999995,
+          0.03623799192644668
+        ]
+      },
+      {
+        "name": "ex_above_centre",
+        "kind": "field_probe",
+        "component": "ex",
+        "declared_position_m": [
+          0.116,
+          0.116,
+          0.041809491926446674
+        ],
+        "realized_index": [
+          67,
+          66,
+          38
+        ],
+        "realized_location_m": [
+          0.11780555555555551,
+          0.11499999999999992,
+          0.04128853935644668
+        ]
+      },
+      {
+        "name": "ez_gnd_edge",
+        "kind": "field_probe",
+        "component": "ez",
+        "declared_position_m": [
+          0.14600000000000002,
+          0.12200000000000001,
+          0.03528549192644668
+        ],
+        "realized_index": [
+          82,
+          70,
+          29
+        ],
+        "realized_location_m": [
+          0.14629999999999993,
+          0.12282499999999995,
+          0.03547599192644668
+        ]
+      },
+      {
+        "name": "ez_near_cpml",
+        "kind": "field_probe",
+        "component": "ez",
+        "declared_position_m": [
+          0.22,
+          0.12200000000000001,
+          0.041809491926446674
+        ],
+        "realized_index": [
+          119,
+          70,
+          38
+        ],
+        "realized_location_m": [
+          0.21999999999999986,
+          0.12282499999999995,
+          0.04220804647094668
+        ]
+      },
+      {
+        "name": "hy_sub_centre",
+        "kind": "field_probe",
+        "component": "hy",
+        "declared_position_m": [
+          0.116,
+          0.12200000000000001,
+          0.03604749192644668
+        ],
+        "realized_index": [
+          67,
+          70,
+          31
+        ],
+        "realized_location_m": [
+          0.11780555555555551,
+          0.12282499999999995,
+          0.03623799192644668
+        ]
+      },
+      {
+        "name": "port_ez_cell0",
+        "kind": "port_channel_probe",
+        "component": "ez",
+        "declared_position_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03528549192644668
+        ],
+        "realized_index": [
+          63,
+          66,
+          29
+        ],
+        "realized_location_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03547599192644668
+        ]
+      },
+      {
+        "name": "port_ez_cell1",
+        "kind": "port_channel_probe",
+        "component": "ez",
+        "declared_position_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03566649192644668
+        ],
+        "realized_index": [
+          63,
+          66,
+          30
+        ],
+        "realized_location_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.035856991926446674
+        ]
+      },
+      {
+        "name": "port_ez_cell2",
+        "kind": "port_channel_probe",
+        "component": "ez",
+        "declared_position_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03604749192644668
+        ],
+        "realized_index": [
+          63,
+          66,
+          31
+        ],
+        "realized_location_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03623799192644668
+        ]
+      },
+      {
+        "name": "port_ez_cell3",
+        "kind": "port_channel_probe",
+        "component": "ez",
+        "declared_position_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03642849192644668
+        ],
+        "realized_index": [
+          63,
+          66,
+          32
+        ],
+        "realized_location_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03661899192644667
+        ]
+      },
+      {
+        "name": "port_hy_m",
+        "kind": "port_channel_probe",
+        "component": "hy",
+        "declared_position_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03604749192644668
+        ],
+        "realized_index": [
+          63,
+          66,
+          31
+        ],
+        "realized_location_m": [
+          0.10999999999999997,
+          0.11499999999999992,
+          0.03623799192644668
+        ]
+      },
+      {
+        "name": "port_hy_m_minus_x",
+        "kind": "port_channel_probe",
+        "component": "hy",
+        "declared_position_m": [
+          0.10713999999999997,
+          0.11499999999999992,
+          0.03604749192644668
+        ],
+        "realized_index": [
+          62,
+          66,
+          31
+        ],
+        "realized_location_m": [
+          0.10806999999999997,
+          0.11499999999999992,
+          0.03623799192644668
+        ]
+      },
+      {
+        "name": "port_hx_m",
+        "kind": "port_channel_probe",
+        "component": "hx",
+        "declared_position_m": [
+          0.10899999999999997,
+          0.11499999999999992,
+          0.03604749192644668
+        ],
+        "realized_index": [
+          63,
+          66,
+          31
+        ],
+        "realized_location_m": [
+          0.10899999999999997,
+          0.11599999999999992,
+          0.03623799192644668
+        ]
+      },
+      {
+        "name": "port_hx_m_minus_y",
+        "kind": "port_channel_probe",
+        "component": "hx",
+        "declared_position_m": [
+          0.10899999999999997,
+          0.11306999999999993,
+          0.03604749192644668
+        ],
+        "realized_index": [
+          63,
+          65,
+          31
+        ],
+        "realized_location_m": [
+          0.10899999999999997,
+          0.11403499999999993,
+          0.03623799192644668
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+ "rfx": {
+  "n": 18,
+  "reproduce_max_rel": 1.9143392810054367e-15,
+  "J_T": {
+   "1.0": {
+    "delta_star": 2.5727497019269627,
+    "bracketed": true,
+    "shift": 1.238477196289424
+   },
+   "1.5": {
+    "delta_star": 1.8348492311902977,
+    "bracketed": true,
+    "shift": 0.5005767255527591
+   },
+   "2.0": {
+    "delta_star": 1.5070801018022528,
+    "bracketed": true,
+    "shift": 0.1728075961647142
+   },
+   "3.0": {
+    "delta_star": 1.3600008121925566,
+    "bracketed": true,
+    "shift": 0.02572830655501801
+   },
+   "4.6": {
+    "delta_star": 1.3348974908719387,
+    "bracketed": true,
+    "shift": 0.0006249852344000217
+   },
+   "6.6": {
+    "delta_star": 1.3342725056375386,
+    "bracketed": true,
+    "shift": 0.0
+   }
+  },
+  "equal_ripple": {
+   "1.0": {
+    "delta_star": 2.5770237405639707,
+    "bracketed": true,
+    "shift": 1.3173363052203622
+   },
+   "1.5": {
+    "delta_star": 1.8574483413765739,
+    "bracketed": true,
+    "shift": 0.5977609060329654
+   },
+   "2.0": {
+    "delta_star": 1.5595859494011197,
+    "bracketed": true,
+    "shift": 0.2998985140575112
+   },
+   "3.0": {
+    "delta_star": 1.4428093424258743,
+    "bracketed": true,
+    "shift": 0.18312190708226583
+   },
+   "4.6": {
+    "delta_star": 1.2534368964114426,
+    "bracketed": true,
+    "shift": -0.006250538932165872
+   },
+   "6.6": {
+    "delta_star": 1.2596874353436085,
+    "bracketed": true,
+    "shift": 0.0
+   }
+  }
+ },
+ "openems": {
+  "n": 18,
+  "reproduce_max_rel": 8.013306231533127e-15,
+  "J_T": {
+   "1.0": {
+    "delta_star": 2.5932079416357685,
+    "bracketed": true,
+    "shift": 1.26098807285937
+   },
+   "1.5": {
+    "delta_star": 1.8349322509510249,
+    "bracketed": true,
+    "shift": 0.5027123821746264
+   },
+   "2.0": {
+    "delta_star": 1.5166210483532458,
+    "bracketed": true,
+    "shift": 0.18440117957684743
+   },
+   "3.0": {
+    "delta_star": 1.356727301876475,
+    "bracketed": true,
+    "shift": 0.024507433100076526
+   },
+   "4.6": {
+    "delta_star": 1.3324243754601892,
+    "bracketed": true,
+    "shift": 0.00020450668379079495
+   },
+   "6.6": {
+    "delta_star": 1.3322198687763984,
+    "bracketed": true,
+    "shift": 0.0
+   }
+  },
+  "equal_ripple": {
+   "1.0": {
+    "delta_star": 2.6010899367825506,
+    "bracketed": true,
+    "shift": 1.341753136646281
+   },
+   "1.5": {
+    "delta_star": 1.8542096392213017,
+    "bracketed": true,
+    "shift": 0.594872839085032
+   },
+   "2.0": {
+    "delta_star": 1.5623938990406385,
+    "bracketed": true,
+    "shift": 0.3030570989043688
+   },
+   "3.0": {
+    "delta_star": 1.4447821283262567,
+    "bracketed": true,
+    "shift": 0.18544532818998705
+   },
+   "4.6": {
+    "delta_star": 1.253681483947524,
+    "bracketed": true,
+    "shift": -0.005655316188745596
+   },
+   "6.6": {
+    "delta_star": 1.2593368001362697,
+    "bracketed": true,
+    "shift": 0.0
+   }
+  }
+ },
+ "meep": {
+  "n": 18,
+  "reproduce_max_rel": 0.0,
+  "J_T": {
+   "1.0": {
+    "delta_star": 2.571458519640227,
+    "bracketed": true,
+    "shift": 1.238234316466052
+   },
+   "1.5": {
+    "delta_star": 1.8340566998404513,
+    "bracketed": true,
+    "shift": 0.5008324966662763
+   },
+   "2.0": {
+    "delta_star": 1.506140095806908,
+    "bracketed": true,
+    "shift": 0.172915892632733
+   },
+   "3.0": {
+    "delta_star": 1.3588491343848097,
+    "bracketed": true,
+    "shift": 0.025624931210634694
+   },
+   "4.6": {
+    "delta_star": 1.333849201487335,
+    "bracketed": true,
+    "shift": 0.0006249983131600967
+   },
+   "6.6": {
+    "delta_star": 1.333224203174175,
+    "bracketed": true,
+    "shift": 0.0
+   }
+  },
+  "equal_ripple": {
+   "1.0": {
+    "delta_star": 2.5761460849566205,
+    "bracketed": true,
+    "shift": 1.3208382799697054
+   },
+   "1.5": {
+    "delta_star": 1.8518692476089194,
+    "bracketed": true,
+    "shift": 0.5965614426220043
+   },
+   "2.0": {
+    "delta_star": 1.5532231512171457,
+    "bracketed": true,
+    "shift": 0.29791534623023064
+   },
+   "3.0": {
+    "delta_star": 1.4408279982623664,
+    "bracketed": true,
+    "shift": 0.18552019327545133
+   },
+   "4.6": {
+    "delta_star": 1.2492661657890527,
+    "bracketed": true,
+    "shift": -0.006041639197862381
+   },
+   "6.6": {
+    "delta_star": 1.255307804986915,
+    "bracketed": true,
+    "shift": 0.0
+   }
+  }
+ }
+}

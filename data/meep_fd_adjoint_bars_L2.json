@@ -1,0 +1,45 @@
+{
+  "boards": {
+    "L2": {
+      "per_frequency": [
+        {
+          "freq_label": "peak",
+          "law": 4.211993128395998e-06,
+          "plain": 0.049948445892174204,
+          "inv_a_minus_1": 0.04994425803896585,
+          "law_within_1pct": true,
+          "plain_ge_3pct": true,
+          "inv_a_minus_1_within_10pct_of_0.05": true
+        },
+        {
+          "freq_label": "off",
+          "law": 1.2347331573841084e-05,
+          "plain": 0.04903057734442433,
+          "inv_a_minus_1": 0.04904168672350486,
+          "law_within_1pct": true,
+          "plain_ge_3pct": true,
+          "inv_a_minus_1_within_10pct_of_0.05": true
+        }
+      ],
+      "pass": true,
+      "law_falsified_by_L2": false,
+      "noise_checks_within_1pct": {
+        "peak": true,
+        "off": true
+      },
+      "h_rule_satisfied": true,
+      "pass_with_checks": true
+    }
+  },
+  "falsifier_sec_ix": {
+    "eps_adj_follows_fd_law_on_a_board": false,
+    "B_fails_on_both_boards": false,
+    "falsified": false,
+    "boards_evaluated": [],
+    "note": "evaluated over the lossless boards that reached the ladder"
+  },
+  "falsifier_lossy_law": {
+    "L1_peak_outside_5pct": null,
+    "L2_ratio_within_1pct_of_1": false
+  }
+}

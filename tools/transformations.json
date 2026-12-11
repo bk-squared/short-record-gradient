@@ -1,0 +1,283 @@
+[
+  {
+    "path": "data/cavity_other_modes.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/meep_law_round5.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/meep_law_round6_q3000.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/patch_law.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/notch_law.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/openems_law.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/energy_stop_cavity_stops.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "drop_column_indices": [
+      9,
+      10
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/stop_summary.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/dl2_final_designs.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/dft_stop_cavity.json",
+    "drop_fields": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/table3/meep_completion_round6.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/table3/meep_completion_round6_new.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/table3/patch_completion.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/table3/patch_completed_1.json",
+    "drop_fields": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/table3/patch_completed_2.json",
+    "drop_fields": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/sources/circ_scan.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/sources/circ_optimum.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/sources/square_predictions.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/H_board1_h_tables.json",
+    "drop_fields": [
+      "interpretation"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/H_board2_h_tables.json",
+    "drop_fields": [
+      "interpretation"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/table2/combined.csv",
+    "drop_columns": [
+      "metadata_source",
+      "verdict",
+      "stored_verdict",
+      "source"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/meep_fd_adjoint_ladder.csv",
+    "drop_columns": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/meep_fd_adjoint_bars.json",
+    "drop_fields": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/meep_fd_adjoint_bars_L2.json",
+    "drop_fields": [
+      "verdict"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/table2/samecount.json",
+    "drop_fields": [
+      "inputs"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.008728/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.010568/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.012409/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.014249/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.016089/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.017929/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.019769/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.021610/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.023450/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.025290/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.027130/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.028971/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.030811/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.032651/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.034491/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.036331/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.038172/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/meep_circ_formC_points/u0.040012/point.json",
+    "sanitize_metadata": true,
+    "describe_rules": true
+  },
+  {
+    "path": "data/table1/cavity_tm110_floor.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/table2/case2_samecount.json",
+    "sanitize_metadata": true
+  }
+]

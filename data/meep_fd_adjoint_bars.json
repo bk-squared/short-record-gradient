@@ -1,0 +1,104 @@
+{
+  "boards": {
+    "q1000": {
+      "G0": {
+        "adjoint_vs_fd_full_record": 6.283845513978682e-05,
+        "fd_noise_h_vs_h3": 5.5838179564305465e-05,
+        "adjoint_within_1pct": true,
+        "noise_within_1pct": true,
+        "pass": true
+      },
+      "A": {
+        "pass": true,
+        "counting_rungs": 9,
+        "rule": "eps_FD/pred_FD in [0.9,1.1] on every counting rung"
+      },
+      "B": {
+        "pass": true,
+        "value_type_pass": true,
+        "value_type_rungs": 6,
+        "vs_fd_pass": true,
+        "vs_fd_rungs": 4,
+        "rule": "eps_adj/pred_adj in [0.5,2] on counting rungs T/tau>=2 and eps_adj/eps_FD<=0.5 on counting rungs T/tau>=4 (counting = count_adj)"
+      },
+      "C": {
+        "pass": true,
+        "counting_rungs": 7,
+        "rule": "d/pred_d in [0.5,2] on counting rungs T/tau>=2"
+      },
+      "fd_law": {
+        "followed": false,
+        "counting_rungs": 5
+      }
+    },
+    "L1": {
+      "peak_measured_ratio": 3.8874318711094142,
+      "peak_predicted_ratio": 3.887373410338431,
+      "peak_rel_dev": 1.5038630152730548e-05,
+      "peak_within_5pct": true,
+      "peak_pred_differs_from_1_by_gt_50pct": true,
+      "off_measured_ratio": 0.9989359784048262,
+      "off_predicted_ratio": 0.9989373765070272,
+      "off_abs_dev": 1.3981022010112198e-06,
+      "off_rel_dev": 1.3995894376783724e-06,
+      "off_within_2e-3_abs": true,
+      "pass": true,
+      "law_falsified_by_L1": false,
+      "note": "off-peak \"within 2e-3 of the predicted\" read as absolute difference of ratios; relative also recorded",
+      "noise_checks_within_1pct": {
+        "peak": true,
+        "off": true
+      },
+      "h_rule_satisfied": true,
+      "pass_with_checks": true
+    },
+    "L2": {
+      "error": "RuntimeError('Harminv found no passive pole (board L2, theta 0.5): []')"
+    },
+    "q3000": {
+      "G0": {
+        "adjoint_vs_fd_full_record": 5.08980652056158e-05,
+        "fd_noise_h_vs_h3": 4.522846024223554e-05,
+        "adjoint_within_1pct": true,
+        "noise_within_1pct": true,
+        "pass": true
+      },
+      "A": {
+        "pass": true,
+        "counting_rungs": 9,
+        "rule": "eps_FD/pred_FD in [0.9,1.1] on every counting rung"
+      },
+      "B": {
+        "pass": true,
+        "value_type_pass": true,
+        "value_type_rungs": 7,
+        "vs_fd_pass": true,
+        "vs_fd_rungs": 5,
+        "rule": "eps_adj/pred_adj in [0.5,2] on counting rungs T/tau>=2 and eps_adj/eps_FD<=0.5 on counting rungs T/tau>=4 (counting = count_adj)"
+      },
+      "C": {
+        "pass": true,
+        "counting_rungs": 7,
+        "rule": "d/pred_d in [0.5,2] on counting rungs T/tau>=2"
+      },
+      "fd_law": {
+        "followed": false,
+        "counting_rungs": 6
+      }
+    }
+  },
+  "falsifier_sec_ix": {
+    "eps_adj_follows_fd_law_on_a_board": false,
+    "B_fails_on_both_boards": false,
+    "falsified": false,
+    "boards_evaluated": [
+      "q1000",
+      "q3000"
+    ],
+    "note": "evaluated over the lossless boards that reached the ladder"
+  },
+  "falsifier_lossy_law": {
+    "L1_peak_outside_5pct": false,
+    "L2_ratio_within_1pct_of_1": null
+  }
+}

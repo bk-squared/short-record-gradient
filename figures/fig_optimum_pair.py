@@ -1,0 +1,101 @@
+"""Reproduction figure script."""
+import csv, json, os
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.interpolate import CubicSpline
+from scipy.optimize import minimize_scalar
+from ieee_style import use_pubstyle, DCOL_W, panel_label
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "..", "data")
+OUT = os.path.join(HERE, "out")
+os.makedirs(OUT, exist_ok=True)
+KS = (1.0, 1.5, 2.0, 3.0, 6.6)
+KCOL = {1.0: "#b2182b", 1.5: "#ef8a62", 2.0: "#7fbf7b", 3.0: "#67a9cf", 6.6: "#253494"}
+FT, HW = 6.091415157384745e9, 1.220626795775488e6
+DB = 10 / np.log(10)
+
+
+def rows(f):
+    return list(csv.DictReader(open(os.path.join(DATA, f))))
+
+
+def onepole():
+    r = sorted(rows("onepole_scan_round39.csv"), key=lambda z: float(z["f110_hz"]))
+    x = np.array([(float(z["f110_hz"]) - FT) / HW for z in r])
+    xs = np.linspace(x[0], x[-1], 2401)
+    out = {}
+    for k in KS + (4.6,):
+        g = CubicSpline(x, [float(z[f"J_T_{k}"]) for z in r])(xs)
+        out[k] = (xs, 10 * np.log10(g / g.max()), xs[int(np.argmax(g))])
+    return out
+
+
+def twopole_rfx():
+    r = sorted((z for z in rows("two_pole_circ_scan.csv") if z["solver"] == "rfx"), key=lambda z: float(z["u"]))
+    u = np.array([float(z["u"]) for z in r]); d = np.array([float(z["delta_over_alpha"]) for z in r])
+    ug = np.linspace(u[0], u[-1], 2401); dg = CubicSpline(u, d)(ug)
+    out = {}
+    for k in KS:
+        J = CubicSpline(u, [float(z[f"J_k{k}"]) for z in r])(ug)
+        out[k] = (dg, -DB * (J - J.min()) / 3, dg[int(np.argmin(J))])   # dB of the geometric-mean transmission
+    return out
+
+
+def ideal_shift(k):
+    def S(w, d, T):
+        out = 0
+        for rr, s in ((1, -1), (-1, 1)):
+            den = 1 + 1j * (w - s * d); out = out + rr * (1 - np.exp(-den * T)) / den
+        return out
+    J = lambda d, T: -np.sum(np.log(np.abs(S(np.array([-1., 0., 1.]), d, T)) ** 2))
+    opt = lambda T: minimize_scalar(lambda d: J(d, T), bounds=(.3, 5), method="bounded", options=dict(xatol=1e-10)).x
+    return opt(k) - opt(6.6)
+
+
+def curves(ax, data, xlabel, xlim):
+    for k in KS:
+        xs, y, xm = data[k]
+        ax.plot(xs, y, "-", color=KCOL[k], lw=1.0)
+        ax.plot(xm, 0, "o", color=KCOL[k], ms=3.2, zorder=5)
+    ax.set_xlim(*xlim); ax.set_ylim(-6, 0.5)
+    ax.set_xlabel(xlabel); ax.set_ylabel("Objective re. optimum (dB)")
+
+
+def main():
+    use_pubstyle()
+    fig, ax = plt.subplots(1, 3, figsize=(DCOL_W, DCOL_W * 0.30), constrained_layout=True)
+    op = onepole(); tp = twopole_rfx()
+    curves(ax[0], op, r"$(f_{110}-f_t)/\Delta f_{1/2}$", (-4, 4))
+    curves(ax[1], tp, r"Split $\delta/\bar\alpha$", (0.7, 3.2)); ax[1].set_ylabel("")
+    a = ax[2]
+    kk = np.linspace(1.0, 6.6, 113)
+    a.plot(kk, [ideal_shift(k) for k in kk], "-", color="0.6", lw=1.0, label="two poles, model")
+    opt = rows("two_pole_circ_optimum.csv"); o46 = json.load(open(os.path.join(DATA, "two_pole_circ_optimum_4p6tau.json")))
+    marks = {"rfx": ("o", "rfx"), "openems": ("s", "openEMS"), "meep": ("D", "Meep")}
+    for s, (mk, lab) in marks.items():
+        r = [z for z in opt if z["solver"] == s and float(z["k"]) < 6.6]
+        T = [float(z["k"]) for z in r] + [4.6]; y = [float(z["delta_star_minus_delta_star_6p6"]) for z in r] + [o46[s]["J_T"]["4.6"]["shift"]]
+        a.plot(T, y, mk, color="k", mfc="none", ms=3.4, mew=0.7, label=f"two poles, {lab}")
+    sq = rows("two_pole_square_loop.csv")
+    a.plot([float(z["k"]) for z in sq], [float(z["measured_shift"]) for z in sq], "x", color="k", ms=4, mew=0.8,
+           label="two poles, optimizer")
+    x66 = op[6.6][2]
+    a.plot([1.0, 1.5, 2.0, 3.0, 4.6], [op[k][2] - x66 for k in (1.0, 1.5, 2.0, 3.0, 4.6)], "s", color="#c62828", ms=2.6,
+           label="one pole, rfx")
+    fd = {z["label"]: float(z["f_minus_target_linewidths"]) for z in rows("dl2_final_designs.csv")}
+    a.plot([2.0], [2 * (fd["A_final"] - fd["B_final"])], "+", color="#c62828", ms=8, mew=1.2, zorder=6, label="one pole, optimizer")
+    a.axhline(0, color="0.8", lw=0.5, zorder=0)
+    a.set_xlabel(r"Simulation time $\alpha T$ ($\bar\alpha T$ for two poles)"); a.set_ylabel(r"Optimum shift / $\Delta f_{1/2}$")
+    a.set_xlim(0.8, 6.8); a.set_ylim(-0.08, 1.35)
+    a.legend(loc="upper right", fontsize=6.2)
+    for axx, t in zip(ax, "abc"):
+        panel_label(axx, t)
+    hk = [plt.Line2D([], [], color=KCOL[k], lw=1.2) for k in KS]
+    fig.legend(hk, [rf"$\alpha T={k:g}$" for k in KS], loc="outside upper center", ncol=5, fontsize=7)
+    for ext in ("pdf", "png"):
+        fig.savefig(os.path.join(OUT, f"fig_optimum_pair.{ext}"))
+
+
+if __name__ == "__main__":
+    main()
