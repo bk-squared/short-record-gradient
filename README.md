@@ -41,7 +41,7 @@ The large closed-form output of `sim/twopole_model/n4c_chebyshev.py` is not dist
 
 | Additional result requiring external inputs | Distributed data and missing input |
 |---|---|
-| Section VI pencil derivative | `round36_pencilad/arm_a.csv` and `round35_extrapfd/arm_{m_check,x}.csv`; the numerical entry points are included, but the original diagnosis module, raw records and full input manifest are external inputs. |
+| Section VI-D pencil derivative, earlier implementation | `round36_pencilad/arm_a.csv` and `round35_extrapfd/arm_{m_check,x}.csv` hold the values of an earlier implementation whose pairing of perturbed and nominal poles was wrong in six cells. They are superseded by `coupling/n11_cells.csv` and are kept only because `sim/extrapolation/` loads that implementation's functions and compares against its output. Its raw records are external inputs. |
 | Section VIII-C mesh summary | `n9_three_mesh/fig_n9_three_mesh_tm110.json` and `fig_n9_step3_two_mesh.json`; acquisition, analysis and summary scripts are included. The original analyses contain nonportable metadata and are not distributed. |
 | Section VIII-D ring | `n7_ring/curves.csv` and `n7_ring/composite/`; acquisition and reduction scripts are included. The full original analysis exceeds the small-file limit; reference-check metadata is not distributed. |
 | Reference and band recomputations | `numbers_recompute/fig_b1pf_band.json`; the A1–A11 modules and B/B1 post-processors require external raw records. The original diagnosis module used by the pencil comparison is not distributed. |
@@ -60,7 +60,7 @@ The large closed-form output of `sim/twopole_model/n4c_chebyshev.py` is not dist
 | Section II-C (record-identified decay) | `n12_alpha_from_record/n12_table.csv`, `n12_alpha_from_record/outputs/alpha_rows.json`, `n12_alpha_from_record/outputs/comparator.json` | `sim/n12_alpha_from_record/` |
 | Section III (AD against differences) | `n13_ad_differences/results/n13a_analysis_A.csv`, `n13_ad_differences/sweep.csv` | `sim/n13_ad_differences/` |
 | Section III and IV finite differences (step checks) | No clean small result file identified; see generator inputs | `sim/n13_differences/` |
-| Section VI pencil derivative routes (port/probe comparison) | `round36_pencilad/arm_a.csv`, `round35_extrapfd/arm_m_check.csv`, `round35_extrapfd/arm_x.csv` | `sim/round36_pencilad/` |
+| Section VI-D and Table III: derivative through the matrix pencil against the frozen derivative, port signals alone and with probes | `coupling/n11_cells.csv` (rows with `route` `pencil`), `sources/n11_numeric.json` | `sim/extrapolation/` (`n11_routes.py`, `n11_study.py`, `n11_fd_check.py`) |
 | Sections III, IV, VI, VIII reference and band values | `numbers_recompute/fig_b1pf_band.json` | `sim/numbers_recompute/` |
 | Sections IV-A and VIII-C (TM110 on three meshes; higher modes on two admitted meshes) | `n9_three_mesh/diag_rank/fig_centre2_poles.json`, `n9_three_mesh/fig_n9_step3_two_mesh.json`, `n9_three_mesh/fig_n9_three_mesh_tm110.json`, `n9_three_mesh/dx0p125/mesh.json`, `n9_three_mesh/noport/dx{0.5,0.25,0.125}/coeff.json` | `sim/n9_three_mesh/` |
 
