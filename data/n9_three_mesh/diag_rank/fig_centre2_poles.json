@@ -1,0 +1,708 @@
+{
+  "frequencies_hz": [
+    9493042434.695662,
+    9738657631.567696
+  ],
+  "decays_per_s": [
+    4886848.500165073,
+    4289239.120692586
+  ],
+  "HW_hz": 777766.0949424864,
+  "band_hz": [
+    9489153604.22095,
+    9742546462.042408
+  ],
+  "x_limits_hz": [
+    9463814318.438803,
+    9767885747.824554
+  ],
+  "y_limits_per_s": [
+    0,
+    51311909.25173327
+  ],
+  "decay_threshold_per_s": 48868485.001650736,
+  "annotation_interval_hz": [
+    9654500000.0,
+    9654800000.0
+  ],
+  "panels": [
+    {
+      "window": 1,
+      "bounds_alpha0": [
+        2,
+        8
+      ],
+      "orders": [
+        {
+          "requested_order": 20,
+          "drawn_count": 2,
+          "extra_count": 0,
+          "out_of_box_count": 18,
+          "drawn_poles": [
+            {
+              "index": 0,
+              "frequency_hz": 9493042437.062014,
+              "shifted_frequency_hz": -122807596.0696657,
+              "real_s_per_s": -4886841.0701905545,
+              "imag_s_per_s": -771622883.234969,
+              "alpha_per_s": 4886841.0701905545,
+              "in_band": true,
+              "excluded_by": [
+                "TM210"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 1,
+              "frequency_hz": 9738657626.912752,
+              "shifted_frequency_hz": 122807593.78107321,
+              "real_s_per_s": -4289213.238950252,
+              "imag_s_per_s": 771622868.8553183,
+              "alpha_per_s": 4289213.238950252,
+              "in_band": true,
+              "excluded_by": [
+                "TM120"
+              ],
+              "decay_test": true,
+              "extra": false
+            }
+          ],
+          "annotated_poles": []
+        },
+        {
+          "requested_order": 40,
+          "drawn_count": 8,
+          "extra_count": 5,
+          "out_of_box_count": 32,
+          "drawn_poles": [
+            {
+              "index": 0,
+              "frequency_hz": 9738657626.778578,
+              "shifted_frequency_hz": 122807593.64689915,
+              "real_s_per_s": -4289212.618123854,
+              "imag_s_per_s": 771622868.0122778,
+              "alpha_per_s": 4289212.618123854,
+              "in_band": true,
+              "excluded_by": [
+                "TM120"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 1,
+              "frequency_hz": 9654673853.350273,
+              "shifted_frequency_hz": 38823820.21859296,
+              "real_s_per_s": -4175590.951302103,
+              "imag_s_per_s": 243937256.76604503,
+              "alpha_per_s": 4175590.951302103,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 2,
+              "frequency_hz": 9620096464.618574,
+              "shifted_frequency_hz": 4246431.48689544,
+              "real_s_per_s": -6002614.396475439,
+              "imag_s_per_s": 26681115.926406194,
+              "alpha_per_s": 6002614.396475439,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 3,
+              "frequency_hz": 9493042437.028984,
+              "shifted_frequency_hz": -122807596.10269456,
+              "real_s_per_s": -4886835.00960644,
+              "imag_s_per_s": -771622883.4424955,
+              "alpha_per_s": 4886835.00960644,
+              "in_band": true,
+              "excluded_by": [
+                "TM210"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 4,
+              "frequency_hz": 9483078872.952942,
+              "shifted_frequency_hz": -132771160.1787378,
+              "real_s_per_s": -10910086.414746711,
+              "imag_s_per_s": -834225802.8522327,
+              "alpha_per_s": 10910086.414746711,
+              "in_band": false,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 5,
+              "frequency_hz": 9546745119.586342,
+              "shifted_frequency_hz": -69104913.54533732,
+              "real_s_per_s": -20516942.462989017,
+              "imag_s_per_s": -434198977.441979,
+              "alpha_per_s": 20516942.462989017,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 6,
+              "frequency_hz": 9536073060.175688,
+              "shifted_frequency_hz": -79776972.95599255,
+              "real_s_per_s": -15148969.63113565,
+              "imag_s_per_s": -501253504.32835555,
+              "alpha_per_s": 15148969.63113565,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 7,
+              "frequency_hz": 9539649970.13596,
+              "shifted_frequency_hz": -76200062.99571988,
+              "real_s_per_s": -7551625.7402498685,
+              "imag_s_per_s": -478779116.220866,
+              "alpha_per_s": 7551625.7402498685,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            }
+          ],
+          "annotated_poles": [
+            {
+              "index": 1,
+              "frequency_hz": 9654673853.350273,
+              "shifted_frequency_hz": 38823820.21859296,
+              "real_s_per_s": -4175590.951302103,
+              "imag_s_per_s": 243937256.76604503,
+              "alpha_per_s": 4175590.951302103,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            }
+          ]
+        },
+        {
+          "requested_order": 80,
+          "drawn_count": 12,
+          "extra_count": 9,
+          "out_of_box_count": 68,
+          "drawn_poles": [
+            {
+              "index": 43,
+              "frequency_hz": 9482519848.637476,
+              "shifted_frequency_hz": -133330184.49420406,
+              "real_s_per_s": -4669103.25865628,
+              "imag_s_per_s": -837738256.2175264,
+              "alpha_per_s": 4669103.25865628,
+              "in_band": false,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 44,
+              "frequency_hz": 9493042436.49101,
+              "shifted_frequency_hz": -122807596.6406682,
+              "real_s_per_s": -4886840.788725005,
+              "imag_s_per_s": -771622886.8226836,
+              "alpha_per_s": 4886840.788725005,
+              "in_band": true,
+              "excluded_by": [
+                "TM210"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 45,
+              "frequency_hz": 9738657625.451073,
+              "shifted_frequency_hz": 122807592.31939389,
+              "real_s_per_s": -4289211.00786322,
+              "imag_s_per_s": 771622859.6713163,
+              "alpha_per_s": 4289211.00786322,
+              "in_band": true,
+              "excluded_by": [
+                "TM120"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 46,
+              "frequency_hz": 9654721886.37832,
+              "shifted_frequency_hz": 38871853.24664116,
+              "real_s_per_s": -4300126.593107851,
+              "imag_s_per_s": 244239057.18213683,
+              "alpha_per_s": 4300126.593107851,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 47,
+              "frequency_hz": 9499797815.844076,
+              "shifted_frequency_hz": -116052217.28760412,
+              "real_s_per_s": -20486176.918397844,
+              "imag_s_per_s": -729177586.527087,
+              "alpha_per_s": 20486176.918397844,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 49,
+              "frequency_hz": 9631077910.1211,
+              "shifted_frequency_hz": 15227876.989420487,
+              "real_s_per_s": -7468743.522987972,
+              "imag_s_per_s": 95679572.95946491,
+              "alpha_per_s": 7468743.522987972,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 50,
+              "frequency_hz": 9620621986.611105,
+              "shifted_frequency_hz": 4771953.479424695,
+              "real_s_per_s": -3847358.0548728015,
+              "imag_s_per_s": 29983067.988465745,
+              "alpha_per_s": 3847358.0548728015,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 51,
+              "frequency_hz": 9600486274.451775,
+              "shifted_frequency_hz": -15363758.67990562,
+              "real_s_per_s": -39428990.00677948,
+              "imag_s_per_s": -96533342.80063583,
+              "alpha_per_s": 39428990.00677948,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 56,
+              "frequency_hz": 9524636008.28633,
+              "shifted_frequency_hz": -91214024.84534945,
+              "real_s_per_s": -18059374.71858599,
+              "imag_s_per_s": -573114620.7170134,
+              "alpha_per_s": 18059374.71858599,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 61,
+              "frequency_hz": 9550010965.19582,
+              "shifted_frequency_hz": -65839067.935859255,
+              "real_s_per_s": -12310461.500250328,
+              "imag_s_per_s": -413679064.2929895,
+              "alpha_per_s": 12310461.500250328,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 76,
+              "frequency_hz": 9536121701.29596,
+              "shifted_frequency_hz": -79728331.83571917,
+              "real_s_per_s": -9302862.851846673,
+              "imag_s_per_s": -500947883.1561291,
+              "alpha_per_s": 9302862.851846673,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 78,
+              "frequency_hz": 9539954972.343721,
+              "shifted_frequency_hz": -75895060.78795724,
+              "real_s_per_s": -5270635.510113033,
+              "imag_s_per_s": -476862730.83039445,
+              "alpha_per_s": 5270635.510113033,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            }
+          ],
+          "annotated_poles": [
+            {
+              "index": 46,
+              "frequency_hz": 9654721886.37832,
+              "shifted_frequency_hz": 38871853.24664116,
+              "real_s_per_s": -4300126.593107851,
+              "imag_s_per_s": 244239057.18213683,
+              "alpha_per_s": 4300126.593107851,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            }
+          ]
+        }
+      ],
+      "annotation_status": "present"
+    },
+    {
+      "window": 2,
+      "bounds_alpha0": [
+        3,
+        10
+      ],
+      "orders": [
+        {
+          "requested_order": 20,
+          "drawn_count": 2,
+          "extra_count": 0,
+          "out_of_box_count": 18,
+          "drawn_poles": [
+            {
+              "index": 0,
+              "frequency_hz": 9493042438.892727,
+              "shifted_frequency_hz": -122807594.2389517,
+              "real_s_per_s": -4886838.96915264,
+              "imag_s_per_s": -771622871.7322537,
+              "alpha_per_s": 4886838.96915264,
+              "in_band": true,
+              "excluded_by": [
+                "TM210"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 1,
+              "frequency_hz": 9738657629.21252,
+              "shifted_frequency_hz": 122807596.08084059,
+              "real_s_per_s": -4289229.360907548,
+              "imag_s_per_s": 771622883.3051829,
+              "alpha_per_s": 4289229.360907548,
+              "in_band": true,
+              "excluded_by": [
+                "TM120"
+              ],
+              "decay_test": true,
+              "extra": false
+            }
+          ],
+          "annotated_poles": []
+        },
+        {
+          "requested_order": 40,
+          "drawn_count": 8,
+          "extra_count": 4,
+          "out_of_box_count": 32,
+          "drawn_poles": [
+            {
+              "index": 0,
+              "frequency_hz": 9738657629.51026,
+              "shifted_frequency_hz": 122807596.37858011,
+              "real_s_per_s": -4289229.132033032,
+              "imag_s_per_s": 771622885.1759355,
+              "alpha_per_s": 4289229.132033032,
+              "in_band": true,
+              "excluded_by": [
+                "TM120"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 2,
+              "frequency_hz": 9654625899.147593,
+              "shifted_frequency_hz": 38775866.01591393,
+              "real_s_per_s": -4023995.3739445396,
+              "imag_s_per_s": 243635951.62435466,
+              "alpha_per_s": 4023995.3739445396,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 3,
+              "frequency_hz": 9620027546.942291,
+              "shifted_frequency_hz": 4177513.8106109435,
+              "real_s_per_s": -12686996.13220718,
+              "imag_s_per_s": 26248093.395370483,
+              "alpha_per_s": 12686996.13220718,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 5,
+              "frequency_hz": 9540314676.772799,
+              "shifted_frequency_hz": -75535356.35888055,
+              "real_s_per_s": -11128904.678011905,
+              "imag_s_per_s": -474602641.24669236,
+              "alpha_per_s": 11128904.678011905,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 6,
+              "frequency_hz": 9529834974.470495,
+              "shifted_frequency_hz": -86015058.66118379,
+              "real_s_per_s": -21613853.38757214,
+              "imag_s_per_s": -540448552.7761402,
+              "alpha_per_s": 21613853.38757214,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 7,
+              "frequency_hz": 9493042437.250214,
+              "shifted_frequency_hz": -122807595.88146529,
+              "real_s_per_s": -4886836.354825901,
+              "imag_s_per_s": -771622882.0524709,
+              "alpha_per_s": 4886836.354825901,
+              "in_band": true,
+              "excluded_by": [
+                "TM210"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 8,
+              "frequency_hz": 9482535582.93509,
+              "shifted_frequency_hz": -133314450.19658956,
+              "real_s_per_s": -26268886.77589111,
+              "imag_s_per_s": -837639394.7099363,
+              "alpha_per_s": 26268886.77589111,
+              "in_band": false,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 9,
+              "frequency_hz": 9469142145.465687,
+              "shifted_frequency_hz": -146707887.66599268,
+              "real_s_per_s": -11134597.272831526,
+              "imag_s_per_s": -921792844.2303184,
+              "alpha_per_s": 11134597.272831526,
+              "in_band": false,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": false
+            }
+          ],
+          "annotated_poles": [
+            {
+              "index": 2,
+              "frequency_hz": 9654625899.147593,
+              "shifted_frequency_hz": 38775866.01591393,
+              "real_s_per_s": -4023995.3739445396,
+              "imag_s_per_s": 243635951.62435466,
+              "alpha_per_s": 4023995.3739445396,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            }
+          ]
+        },
+        {
+          "requested_order": 80,
+          "drawn_count": 12,
+          "extra_count": 7,
+          "out_of_box_count": 68,
+          "drawn_poles": [
+            {
+              "index": 0,
+              "frequency_hz": 9738657629.211948,
+              "shifted_frequency_hz": 122807596.08026803,
+              "real_s_per_s": -4289220.327035736,
+              "imag_s_per_s": 771622883.3015854,
+              "alpha_per_s": 4289220.327035736,
+              "in_band": true,
+              "excluded_by": [
+                "TM120"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 1,
+              "frequency_hz": 9756845601.758001,
+              "shifted_frequency_hz": 140995568.6263216,
+              "real_s_per_s": -19109751.8934457,
+              "imag_s_per_s": 885901285.1703349,
+              "alpha_per_s": 19109751.8934457,
+              "in_band": false,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 4,
+              "frequency_hz": 9718942601.987577,
+              "shifted_frequency_hz": 103092568.85589764,
+              "real_s_per_s": -10727624.591441067,
+              "imag_s_per_s": 647749713.9147758,
+              "alpha_per_s": 10727624.591441067,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 9,
+              "frequency_hz": 9654582570.010735,
+              "shifted_frequency_hz": 38732536.87905579,
+              "real_s_per_s": -3794517.011687096,
+              "imag_s_per_s": 243363706.6282748,
+              "alpha_per_s": 3794517.011687096,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 12,
+              "frequency_hz": 9621203074.772558,
+              "shifted_frequency_hz": 5353041.640878373,
+              "real_s_per_s": -15705949.671318872,
+              "imag_s_per_s": 33634152.5866875,
+              "alpha_per_s": 15705949.671318872,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 18,
+              "frequency_hz": 9555269608.043528,
+              "shifted_frequency_hz": -60580425.088151425,
+              "real_s_per_s": -7929248.700774171,
+              "imag_s_per_s": -380638036.81656665,
+              "alpha_per_s": 7929248.700774171,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 21,
+              "frequency_hz": 9539707989.078094,
+              "shifted_frequency_hz": -76142044.05358468,
+              "real_s_per_s": -5982818.099089319,
+              "imag_s_per_s": -478414572.45610404,
+              "alpha_per_s": 5982818.099089319,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 22,
+              "frequency_hz": 9537249504.586878,
+              "shifted_frequency_hz": -78600528.54480118,
+              "real_s_per_s": -10727721.496433651,
+              "imag_s_per_s": -493861686.0892444,
+              "alpha_per_s": 10727721.496433651,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 24,
+              "frequency_hz": 9528416097.513962,
+              "shifted_frequency_hz": -87433935.61771823,
+              "real_s_per_s": -25594379.762380064,
+              "imag_s_per_s": -549363619.6221331,
+              "alpha_per_s": 25594379.762380064,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            },
+            {
+              "index": 33,
+              "frequency_hz": 9493042434.861412,
+              "shifted_frequency_hz": -122807598.27026752,
+              "real_s_per_s": -4886841.516588285,
+              "imag_s_per_s": -771622897.061758,
+              "alpha_per_s": 4886841.516588285,
+              "in_band": true,
+              "excluded_by": [
+                "TM210"
+              ],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 36,
+              "frequency_hz": 9484633574.931852,
+              "shifted_frequency_hz": -131216458.19982648,
+              "real_s_per_s": -30390509.295828406,
+              "imag_s_per_s": -824457322.221294,
+              "alpha_per_s": 30390509.295828406,
+              "in_band": false,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": false
+            },
+            {
+              "index": 40,
+              "frequency_hz": 9467779812.03004,
+              "shifted_frequency_hz": -148070221.1016393,
+              "real_s_per_s": -9658929.23439605,
+              "imag_s_per_s": -930352637.6566527,
+              "alpha_per_s": 9658929.23439605,
+              "in_band": false,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": false
+            }
+          ],
+          "annotated_poles": [
+            {
+              "index": 9,
+              "frequency_hz": 9654582570.010735,
+              "shifted_frequency_hz": 38732536.87905579,
+              "real_s_per_s": -3794517.011687096,
+              "imag_s_per_s": 243363706.6282748,
+              "alpha_per_s": 3794517.011687096,
+              "in_band": true,
+              "excluded_by": [],
+              "decay_test": true,
+              "extra": true
+            }
+          ]
+        }
+      ],
+      "annotation_status": "present"
+    }
+  ]
+}

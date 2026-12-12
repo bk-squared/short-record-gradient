@@ -247,6 +247,8 @@ def transform(content, spec):
     if 'drop_column_indices' in spec:
         columns = next(csv.reader(io.StringIO(content.decode())))
         content = drop_csv_columns(content, [columns[i] for i in spec['drop_column_indices']])
+    if 'drop_paths' in spec:
+        content = drop_json_fields(content, paths=spec['drop_paths'])
     if 'drop_fields' in spec:
         content = drop_json_fields(content, set(spec['drop_fields']))
     if spec.get('sanitize_metadata'):
@@ -408,9 +410,9 @@ def main():
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(content)
             print('WROTE data/' + name)
-    spec_path = ROOT/'tools/transformations.json'
-    if spec_path.exists():
-        for spec in json.loads(spec_path.read_text()):
+    spec_paths = [ROOT/'tools/transformations.json', ROOT/'tools/study_projections.json']
+    if any(path.exists() for path in spec_paths):
+        for spec in [spec for path in spec_paths if path.exists() for spec in json.loads(path.read_text())]:
             name = spec['path']
             if args.source_dir is None:
                 print('NOT CHECKED ' + name + ': original source requires --source-dir')

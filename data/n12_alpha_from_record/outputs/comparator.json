@@ -1,0 +1,1251 @@
+{
+  "structures": {
+    "rfx_board1": {
+      "passed": true,
+      "tolerance": 0.001,
+      "rows": [
+        {
+          "T_s": 1.3640875890289716e-07,
+          "x": 1.0000044117436229,
+          "steps": 143093,
+          "frequency_hz": 6083152166.672137,
+          "epsilon_g": 0.7406192844705585,
+          "floor": 0.0,
+          "actual_T_s": 1.3640875890289716e-07,
+          "gradient": [
+            24.989428562371195,
+            173.72006639323422
+          ],
+          "gradient_reference": [
+            97.70412205508575,
+            669.550174356967
+          ],
+          "recomputed_epsilon_g": 0.7406192797924193,
+          "ratio_ref": 1.0066081854817008,
+          "manuscript_ratio": 1.0066081918399652,
+          "difference": -6.358264359462851e-09,
+          "passed": true
+        },
+        {
+          "T_s": 2.7281656451835955e-07,
+          "x": 2.0000018349943653,
+          "steps": 286185,
+          "frequency_hz": 6083152166.672137,
+          "epsilon_g": 0.40959115326853407,
+          "floor": 0.0,
+          "actual_T_s": 2.7281656451835955e-07,
+          "gradient": [
+            57.144289960123565,
+            395.3878565408031
+          ],
+          "gradient_reference": [
+            97.70412205508575,
+            669.550174356967
+          ],
+          "recomputed_epsilon_g": 0.40959114352088344,
+          "ratio_ref": 1.0088318798336315,
+          "manuscript_ratio": 1.0088319038423068,
+          "difference": -2.400867527008188e-08,
+          "passed": true
+        },
+        {
+          "T_s": 4.092253234212567e-07,
+          "x": 3.000006246737988,
+          "steps": 429278,
+          "frequency_hz": 6083152166.672137,
+          "epsilon_g": 0.20096457153839012,
+          "floor": 0.0,
+          "actual_T_s": 4.092253234212567e-07,
+          "gradient": [
+            77.75365323166345,
+            535.0407156618267
+          ],
+          "gradient_reference": [
+            97.70412205508575,
+            669.550174356967
+          ],
+          "recomputed_epsilon_g": 0.20096456781165659,
+          "ratio_ref": 1.0091250395533151,
+          "manuscript_ratio": 1.009125058266764,
+          "difference": -1.8713448790563803e-08,
+          "passed": true
+        },
+        {
+          "T_s": 5.456331290367191e-07,
+          "x": 4.000003669988731,
+          "steps": 572370,
+          "frequency_hz": 6083152166.672137,
+          "epsilon_g": 0.09237640892965161,
+          "floor": 0.0,
+          "actual_T_s": 5.456331290367191e-07,
+          "gradient": [
+            88.57755156787971,
+            607.7143383104864
+          ],
+          "gradient_reference": [
+            97.70412205508575,
+            669.550174356967
+          ],
+          "recomputed_epsilon_g": 0.0923764384003658,
+          "ratio_ref": 1.0087194902493892,
+          "manuscript_ratio": 1.0087191684391494,
+          "difference": 3.218102397894995e-07,
+          "passed": true
+        },
+        {
+          "T_s": 6.820409346521814e-07,
+          "x": 5.000001093239472,
+          "steps": 715462,
+          "frequency_hz": 6083152166.672137,
+          "epsilon_g": 0.04070622082534919,
+          "floor": 0.0,
+          "actual_T_s": 6.820409346521814e-07,
+          "gradient": [
+            93.70378386818194,
+            642.2987147006558
+          ],
+          "gradient_reference": [
+            97.70412205508575,
+            669.550174356967
+          ],
+          "recomputed_epsilon_g": 0.04070621195273268,
+          "ratio_ref": 1.0068905024773203,
+          "manuscript_ratio": 1.0068907219463612,
+          "difference": -2.1946904094072295e-07,
+          "passed": true
+        },
+        {
+          "T_s": 8.184496935550786e-07,
+          "x": 6.000005504983095,
+          "steps": 858555,
+          "frequency_hz": 6083152166.672137,
+          "epsilon_g": 0.017454812918985534,
+          "floor": 0.0,
+          "actual_T_s": 8.184496935550786e-07,
+          "gradient": [
+            95.97928655570776,
+            657.8661669239884
+          ],
+          "gradient_reference": [
+            97.70412205508575,
+            669.550174356967
+          ],
+          "recomputed_epsilon_g": 0.017454792414625473,
+          "ratio_ref": 1.005971295936022,
+          "manuscript_ratio": 1.0059724776629182,
+          "difference": -1.1817268961156202e-06,
+          "passed": true
+        },
+        {
+          "T_s": 9.54857499170541e-07,
+          "x": 7.0000029282338385,
+          "steps": 1001647,
+          "frequency_hz": 6083152166.672137,
+          "epsilon_g": 0.007336908433869359,
+          "floor": 0.0,
+          "actual_T_s": 9.54857499170541e-07,
+          "gradient": [
+            96.98011002439272,
+            664.6388137348679
+          ],
+          "gradient_reference": [
+            97.70412205508575,
+            669.550174356967
+          ],
+          "recomputed_epsilon_g": 0.007336884037854899,
+          "ratio_ref": 1.0057363663311392,
+          "manuscript_ratio": 1.0057397105245065,
+          "difference": -3.3441933673383772e-06,
+          "passed": true
+        },
+        {
+          "T_s": 1.0912653047860033e-06,
+          "x": 8.00000035148458,
+          "steps": 1144739,
+          "frequency_hz": 6083152166.672137,
+          "epsilon_g": 0.0030341721970620684,
+          "floor": 0.0,
+          "actual_T_s": 1.0912653047860033e-06,
+          "gradient": [
+            97.40534509493324,
+            667.5189986511065
+          ],
+          "gradient_reference": [
+            97.70412205508575,
+            669.550174356967
+          ],
+          "recomputed_epsilon_g": 0.003034151637652116,
+          "ratio_ref": 1.0049645982212065,
+          "manuscript_ratio": 1.0049714078608125,
+          "difference": -6.8096396059758035e-06,
+          "passed": true
+        }
+      ],
+      "fingerprints": {
+        "0:reference.npz": "4cb99d08c3a77e848fd13cc1f31801b69cded1020def6e6eeecde42494d408a8",
+        "1:reference.json": "d85d7d4501cca2232959997ef9567a9e3c3109eb7e2f26987f5921546321aafe",
+        "2:plan.json": "1f159d8b91031a854bbaf6ce29ec0d00ef3bb43d8d6c6e64be812be2adcad0d3",
+        "3:bins_hz.txt": "9ffe337cdd98e0105effa8f5df36cb55a77a0a86779376773d58fb424deb43a9",
+        "4:H_board1_h_tables.json": "46b4b9fdeeed6d1ae5021afc09c695aa57f79e7c9fac0b78ce2d65c9a1201730",
+        "5:record_1001647.npz": "bfa7604a5fd913e6b97ce8ac04f979783bed06d4c3ae58025bae7d5047aaeab2",
+        "6:record_10491.npz": "93028f19479ede1f06bf63ac20a117d8305ef89c204be68f3c3f64d11c71e404",
+        "7:record_1144739.npz": "22fa59969a476758d4151a5ae11d428936edccef8bf36352924b34c5275bec5e",
+        "8:record_13113.npz": "43b18c83fc83adeb4420915fcf685a7677786ad953dcea54048fef18d793f4bf",
+        "9:record_143093.npz": "0199018647abd4d08c62e7dcbbdce010a5f4df0ebc7e26d9d485b169bb9dbd2f",
+        "10:record_14310.npz": "1efcea365301be34d661a48f6497a2827260b4152269cd6c6a4cd3f0dcacb3e7",
+        "11:record_15736.npz": "976e2d1c9b341b8d80f33c5ae6f47a320fd57eeb10f07be1ccbeeeed8076c634",
+        "12:record_20981.npz": "ea7387a36ef19d5fe8137b14fceb6b1d6d41af967f3a80de4ba7345e83104f9a",
+        "13:record_26226.npz": "5f4525d699d56c58ac405ebcdcb469d8e9e94696c06b6f66126436e829bbb5ca",
+        "14:record_286185.npz": "c148a5af1db52722a7773ce7dad420d9c11f0b69a4ea128adea654078cf476ba",
+        "15:record_28619.npz": "ca39d51356ffdf26a710faaef3391e49b451691aa779f932862490286282aff2",
+        "16:record_429278.npz": "7d63d328da5501861e1b1c32d569accd9c280a8bb3b03e1c12088ffc9d92512c",
+        "17:record_5246.npz": "a78dd6290305791c4c7d9d4a8bf4b0c28b2f999c2f7288c2c21bed1d09a151c6",
+        "18:record_572370.npz": "bbc209b3997f6a82798adf15c29a91b0bd410a7f6d9369b8743cb4387b8f098a",
+        "19:record_715462.npz": "f6887c42b77db82fe030495eb705ef33850edd993cc4bd5662ff0fea4c025fe4",
+        "20:record_71547.npz": "ea9c3ca48f6282008b919d975483c7229c031a3434d24342fb4f6c44eb5e12b0",
+        "21:record_7868.npz": "7f2df09773c9a7c326360c05d5d5c3757aabb4b1fc0cda2439ff7c9a2e493f64",
+        "22:record_858555.npz": "aa824ca5d94fe2531b0e1f5ea9c0868637816256c524111111b08242011975d8"
+      },
+      "channels": [
+        "V_port",
+        "I",
+        "ez_far_antinode",
+        "ez_mid_centre",
+        "hy_corner"
+      ],
+      "convention": "float64 rectangular DFT; E/H half-step; driven wire quotient; dy0=ln_eps_r",
+      "time_origin_s": 0.0,
+      "source_end_s": 2.532139639191861e-10,
+      "reference_frequency_hz": 6083152166.672137,
+      "alpha_ref_per_s": 7330939.888218453,
+      "floor": 0.0
+    },
+    "rfx_board2": {
+      "passed": true,
+      "tolerance": 0.001,
+      "rows": [
+        {
+          "T_s": 2.628947488973204e-07,
+          "x": 1.0000008625723873,
+          "steps": 275777,
+          "frequency_hz": 6084571923.519347,
+          "epsilon_g": 0.7357661544077416,
+          "floor": 0.0,
+          "actual_T_s": 2.628947488973204e-07,
+          "gradient": [
+            27.124239482143345,
+            187.67162146148036
+          ],
+          "gradient_reference": [
+            103.3833204321948,
+            710.1416524013148
+          ],
+          "recomputed_epsilon_g": 0.7357661423350441,
+          "ratio_ref": 1.0000102986430164,
+          "manuscript_ratio": 1.0000103150515205,
+          "difference": -1.640850411099848e-08,
+          "passed": true
+        },
+        {
+          "T_s": 5.257894977946408e-07,
+          "x": 2.0000017251447746,
+          "steps": 551554,
+          "frequency_hz": 6084571923.519347,
+          "epsilon_g": 0.4064606170090773,
+          "floor": 0.0,
+          "actual_T_s": 5.257894977946408e-07,
+          "gradient": [
+            61.270810621272034,
+            421.5103517950196
+          ],
+          "gradient_reference": [
+            103.3833204321948,
+            710.1416524013148
+          ],
+          "recomputed_epsilon_g": 0.40646059924942285,
+          "ratio_ref": 1.0011212080051688,
+          "manuscript_ratio": 1.0011212517475803,
+          "difference": -4.3742411470759635e-08,
+          "passed": true
+        },
+        {
+          "T_s": 7.886842466919612e-07,
+          "x": 3.000002587717162,
+          "steps": 827331,
+          "frequency_hz": 6084571923.519347,
+          "epsilon_g": 0.19920246791397292,
+          "floor": 0.0,
+          "actual_T_s": 7.886842466919612e-07,
+          "gradient": [
+            82.63335113169684,
+            568.7024615399718
+          ],
+          "gradient_reference": [
+            103.3833204321948,
+            710.1416524013148
+          ],
+          "recomputed_epsilon_g": 0.1992024458208214,
+          "ratio_ref": 1.0002739614987477,
+          "manuscript_ratio": 1.0002740724371657,
+          "difference": -1.1093841800757787e-07,
+          "passed": true
+        },
+        {
+          "T_s": 1.0515789955892816e-06,
+          "x": 4.000003450289549,
+          "steps": 1103108,
+          "frequency_hz": 6084571923.519347,
+          "epsilon_g": 0.09159001858380691,
+          "floor": 0.0,
+          "actual_T_s": 1.0515789955892816e-06,
+          "gradient": [
+            93.90677319432292,
+            645.1009166064326
+          ],
+          "gradient_reference": [
+            103.3833204321948,
+            710.1416524013148
+          ],
+          "recomputed_epsilon_g": 0.09158997071744461,
+          "ratio_ref": 1.0001313531430984,
+          "manuscript_ratio": 1.0001318758275073,
+          "difference": -5.226844088657145e-07,
+          "passed": true
+        },
+        {
+          "T_s": 1.3144727911991673e-06,
+          "x": 5.000000686740604,
+          "steps": 1378884,
+          "frequency_hz": 6084571923.519347,
+          "epsilon_g": 0.040462040532950466,
+          "floor": 0.0,
+          "actual_T_s": 1.3144727911991673e-06,
+          "gradient": [
+            99.19257442107775,
+            681.4090189847262
+          ],
+          "gradient_reference": [
+            103.3833204321948,
+            710.1416524013148
+          ],
+          "recomputed_epsilon_g": 0.040461995350853236,
+          "ratio_ref": 1.0008493317053875,
+          "manuscript_ratio": 1.0008504493089911,
+          "difference": -1.1176036036619763e-06,
+          "passed": true
+        },
+        {
+          "T_s": 1.5773675400964876e-06,
+          "x": 6.000001549312991,
+          "steps": 1654661,
+          "frequency_hz": 6084571923.519347,
+          "epsilon_g": 0.017358840620005356,
+          "floor": 0.0,
+          "actual_T_s": 1.5773675400964876e-06,
+          "gradient": [
+            101.5860137983424,
+            697.8148146329057
+          ],
+          "gradient_reference": [
+            103.3833204321948,
+            710.1416524013148
+          ],
+          "recomputed_epsilon_g": 0.017358832648896316,
+          "ratio_ref": 1.000437458846435,
+          "manuscript_ratio": 1.0004379182434597,
+          "difference": -4.59397024643593e-07,
+          "passed": true
+        },
+        {
+          "T_s": 1.840262288993808e-06,
+          "x": 7.0000024118853785,
+          "steps": 1930438,
+          "frequency_hz": 6084571923.519347,
+          "epsilon_g": 0.007299385305784937,
+          "floor": 0.0,
+          "actual_T_s": 1.840262288993808e-06,
+          "gradient": [
+            102.62950235790838,
+            704.9579611585175
+          ],
+          "gradient_reference": [
+            103.3833204321948,
+            710.1416524013148
+          ],
+          "recomputed_epsilon_g": 0.007299350668617533,
+          "ratio_ref": 1.0005908589198376,
+          "manuscript_ratio": 1.000595606963144,
+          "difference": -4.748043306523897e-06,
+          "passed": true
+        },
+        {
+          "T_s": 2.1031570378911286e-06,
+          "x": 8.000003274457766,
+          "steps": 2206215,
+          "frequency_hz": 6084571923.519347,
+          "epsilon_g": 0.003019340779271643,
+          "floor": 0.0,
+          "actual_T_s": 2.1031570378911286e-06,
+          "gradient": [
+            103.07037201694187,
+            707.9976304506891
+          ],
+          "gradient_reference": [
+            103.3833204321948,
+            710.1416524013148
+          ],
+          "recomputed_epsilon_g": 0.003019311496459982,
+          "ratio_ref": 1.0000518797469913,
+          "manuscript_ratio": 1.0000615787564775,
+          "difference": -9.699009486219268e-06,
+          "passed": true
+        }
+      ],
+      "fingerprints": {
+        "0:reference.npz": "52397c35baeb50e79c99a1a4c5e69e7bc082b2c391455249ff585bfd88628719",
+        "1:reference.json": "24a49d4ced4c35010b77403d6f4cd84cf856631444c2a5c24c4a4a9af20829ed",
+        "2:plan.json": "8a32fd5fb92d3c2620960d2796c9be0b1a43400de4b2e376e4755cf83a3cd3cf",
+        "3:bins_hz.txt": "1b84b708c980bd6191ad34307e3870607fe1ec7c6d02ebed130ab39fe75f2509",
+        "4:H_board2_h_tables.json": "4b5f67e0f4e5d6a516580fbc7572dd337cd6cd39a4231e166cbe2953eb37e789",
+        "5:record_275777.npz": "2c233c64e26c27b99061959cc9c4c88bc8a1f4bf7333629ccaf90008a34e5152"
+      },
+      "channels": [
+        "V_port",
+        "I",
+        "ez_far_antinode",
+        "ez_mid_centre",
+        "hy_corner"
+      ],
+      "convention": "float64 rectangular DFT; E/H half-step; driven wire quotient; dy0=ln_eps_r",
+      "time_origin_s": 0.0,
+      "source_end_s": 2.532139639191861e-10,
+      "reference_frequency_hz": 6084571923.519347,
+      "alpha_ref_per_s": 3803806.9104338046,
+      "floor": 0.0
+    },
+    "openems_cavity": {
+      "passed": true,
+      "tolerance": 0.02,
+      "rows": [
+        {
+          "T_s": 3.044425844225393e-08,
+          "x": 1.0,
+          "epsilon_g": 0.7386464354959194,
+          "floor": 0.0032916716840492586,
+          "frequency_hz": 6080761327.915797,
+          "h": 1.719438986730111e-05,
+          "actual_T_s": 3.044425844225393e-08,
+          "gradient": [
+            5.641380957257627,
+            27.313846368873293
+          ],
+          "gradient_reference": [
+            21.2063553563344,
+            104.66738404710347
+          ],
+          "recomputed_epsilon_g": 0.7388424281651128,
+          "ratio_ref": 1.0041909732878918,
+          "manuscript_ratio": 1.0039245916323019,
+          "difference": 0.0002663816555898979,
+          "passed": true
+        },
+        {
+          "T_s": 4.566638766338089e-08,
+          "x": 1.5,
+          "epsilon_g": 0.561598380803982,
+          "floor": 0.0032916716840492586,
+          "frequency_hz": 6080761327.915797,
+          "h": 1.719438986730111e-05,
+          "actual_T_s": 4.566638766338089e-08,
+          "gradient": [
+            9.410932814493545,
+            45.827544597870165
+          ],
+          "gradient_reference": [
+            21.2063553563344,
+            104.66738404710347
+          ],
+          "recomputed_epsilon_g": 0.5619272219461795,
+          "ratio_ref": 1.0073532355686499,
+          "manuscript_ratio": 1.0067637300675043,
+          "difference": 0.0005895055011455597,
+          "passed": true
+        },
+        {
+          "T_s": 6.088851688450786e-08,
+          "x": 2.0,
+          "epsilon_g": 0.4094612271058642,
+          "floor": 0.0032916716840492586,
+          "frequency_hz": 6080761327.915797,
+          "h": 1.719438986730111e-05,
+          "actual_T_s": 6.088851688450786e-08,
+          "gradient": [
+            12.613814585602872,
+            61.74361698052684
+          ],
+          "gradient_reference": [
+            21.2063553563344,
+            104.66738404710347
+          ],
+          "recomputed_epsilon_g": 0.4099043893465385,
+          "ratio_ref": 1.0096021760264946,
+          "manuscript_ratio": 1.0085106591407378,
+          "difference": 0.0010915168857568158,
+          "passed": true
+        },
+        {
+          "T_s": 9.133277532676179e-08,
+          "x": 3.0,
+          "epsilon_g": 0.1993895098883196,
+          "floor": 0.0032916716840492586,
+          "frequency_hz": 6080761327.915797,
+          "h": 1.719438986730111e-05,
+          "actual_T_s": 9.133277532676179e-08,
+          "gradient": [
+            17.04367411200034,
+            83.71928324262429
+          ],
+          "gradient_reference": [
+            21.2063553563344,
+            104.66738404710347
+          ],
+          "recomputed_epsilon_g": 0.19998948036848319,
+          "ratio_ref": 1.004224023047571,
+          "manuscript_ratio": 1.001211340739534,
+          "difference": 0.0030126823080369736,
+          "passed": true
+        },
+        {
+          "T_s": 1.2177703376901571e-07,
+          "x": 4.0,
+          "epsilon_g": 0.09177044131755985,
+          "floor": 0.0032916716840492586,
+          "frequency_hz": 6080761327.915797,
+          "h": 1.719438986730111e-05,
+          "actual_T_s": 1.2177703376901571e-07,
+          "gradient": [
+            19.243928988318363,
+            94.99095988785221
+          ],
+          "gradient_reference": [
+            21.2063553563344,
+            104.66738404710347
+          ],
+          "recomputed_epsilon_g": 0.0924528394660193,
+          "ratio_ref": 1.0095508000311841,
+          "manuscript_ratio": 1.0020992647327984,
+          "difference": 0.007451535298385714,
+          "passed": true
+        },
+        {
+          "T_s": 1.5222129221126966e-07,
+          "x": 5.0,
+          "epsilon_g": 0.040111158727922175,
+          "floor": 0.0032916716840492586,
+          "frequency_hz": 6080761327.915797,
+          "h": 1.719438986730111e-05,
+          "actual_T_s": 1.5222129221126966e-07,
+          "gradient": [
+            20.34493766353618,
+            100.39306765724488
+          ],
+          "gradient_reference": [
+            21.2063553563344,
+            104.66738404710347
+          ],
+          "recomputed_epsilon_g": 0.04082862649151375,
+          "ratio_ref": 1.0099175732374508,
+          "manuscript_ratio": 0.9921706303459698,
+          "difference": 0.017746942891481043,
+          "passed": true
+        }
+      ],
+      "fingerprints": {
+        "0:openems_law.csv": "f9f4f6dc4502f8178f84f8c30ac1c1e2dc696d1b175c55111db47895050da364",
+        "1:meta.json": "36a700d40b608a2383ee8dba46f238a7993fb9dc6c7758722ed25f60dfc48e8b",
+        "2:port_record.npz": "b9ba05c925e0ae4b953202da5c568ba5919275926f4dd3d4d97c5c2cf4c27a8a",
+        "3:record.json": "a9dce5d0edfd9f9dc0884a3940fd0aca7f5dbec8014f41446015208b21c64241",
+        "4:port_record.npz": "7562e18fb265fb6d9f532450fe242c27a4cf980b02a9ed3f9bf8f8567a07e024",
+        "5:record.json": "8765f23bf004cd57ec182049cab89c3d666ec6f4d844f8393067459a416aade3",
+        "6:port_record.npz": "4f3973bb36b1cf0553cfef21f828326d41da18d1f80b20ba95cfdb06e45446a9",
+        "7:record.json": "02b5914c885e706a9ff06ace72a6c2b548e28253fe99efdf587022c7e2950d8c"
+      },
+      "channels": [
+        "voltage",
+        "current interpolated to voltage clock for identification only"
+      ],
+      "convention": "negative-sign rectangular DFT on separate u_time/i_time; 50-ohm quotient",
+      "time_origin_s": 0.0,
+      "source_end_s": 1e-09,
+      "reference_frequency_hz": 6080761327.915797,
+      "alpha_ref_per_s": 32846916.00870425,
+      "floor": 0.0032916716840492586
+    },
+    "meep_q300": {
+      "passed": true,
+      "tolerance": 0.02,
+      "rows": [
+        {
+          "T_s": 1.56909758186925e-08,
+          "x": 1.0,
+          "epsilon_g": 0.7995599539673602,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 1.56909758186925e-08,
+          "gradient": [
+            -1399.3238166260605,
+            300.7843792781747
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.7996153097074671,
+          "ratio_ref": 1.0867898830677296,
+          "manuscript_ratio": 1.086714646816513,
+          "difference": 7.523625121663713e-05,
+          "passed": true
+        },
+        {
+          "T_s": 2.3536463728038746e-08,
+          "x": 1.5,
+          "epsilon_g": 0.6177132534185741,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 2.3536463728038746e-08,
+          "gradient": [
+            -2635.4887015487334,
+            681.2518185322366
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.6177679795990787,
+          "ratio_ref": 1.107457600869608,
+          "manuscript_ratio": 1.1073594945795964,
+          "difference": 9.810629001161253e-05,
+          "passed": true
+        },
+        {
+          "T_s": 3.1381951637385e-08,
+          "x": 2.0,
+          "epsilon_g": 0.4551716565881289,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 3.1381951637385e-08,
+          "gradient": [
+            -3735.32246440794,
+            1037.0505307834558
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.4552180174049484,
+          "ratio_ref": 1.1212104892830508,
+          "manuscript_ratio": 1.1210963017242936,
+          "difference": 0.00011418755875713948,
+          "passed": true
+        },
+        {
+          "T_s": 4.707292745607749e-08,
+          "x": 3.0,
+          "epsilon_g": 0.2266579824042733,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 4.707292745607749e-08,
+          "gradient": [
+            -5276.848778546999,
+            1551.5045776175405
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.22668475964744836,
+          "ratio_ref": 1.1382712774556865,
+          "manuscript_ratio": 1.138136818629063,
+          "difference": 0.00013445882662344033,
+          "passed": true
+        },
+        {
+          "T_s": 6.276390327477e-08,
+          "x": 4.0,
+          "epsilon_g": 0.1051445212084875,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 6.276390327477e-08,
+          "gradient": [
+            -6094.804770551979,
+            1830.3191507628708
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.10515774118288951,
+          "ratio_ref": 1.1482836260499905,
+          "manuscript_ratio": 1.1481392688208234,
+          "difference": 0.00014435722916705807,
+          "passed": true
+        },
+        {
+          "T_s": 7.845487909346248e-08,
+          "x": 4.999999999999999,
+          "epsilon_g": 0.046675353075265005,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 7.845487909346248e-08,
+          "gradient": [
+            -6487.929756324947,
+            1965.816213830441
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.04668128931583985,
+          "ratio_ref": 1.1546862697241906,
+          "manuscript_ratio": 1.1545394336880397,
+          "difference": 0.00014683603615095464,
+          "passed": true
+        },
+        {
+          "T_s": 9.414585491215499e-08,
+          "x": 6.0,
+          "epsilon_g": 0.020106738411657214,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 9.414585491215499e-08,
+          "gradient": [
+            -6666.435873394784,
+            2027.7688385906602
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.02010922839517886,
+          "ratio_ref": 1.1589488213624084,
+          "manuscript_ratio": 1.1588053169269863,
+          "difference": 0.00014350443542210378,
+          "passed": true
+        },
+        {
+          "T_s": 1.0983683073084749e-07,
+          "x": 7.0,
+          "epsilon_g": 0.008474419719892039,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 1.0983683073084749e-07,
+          "gradient": [
+            -6744.552426858353,
+            2055.0141148555667
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.008474756970622332,
+          "ratio_ref": 1.1617124379508954,
+          "manuscript_ratio": 1.1616662079092024,
+          "difference": 4.6230041693018364e-05,
+          "passed": true
+        },
+        {
+          "T_s": 1.2552780654954e-07,
+          "x": 8.0,
+          "epsilon_g": 0.0035128662214465294,
+          "floor": 1.63512924456572e-07,
+          "frequency_hz": 5734678944.400889,
+          "h": 0.0003,
+          "actual_T_s": 1.2552780654954e-07,
+          "gradient": [
+            -6777.854092304002,
+            2066.6698161371264
+          ],
+          "gradient_reference": [
+            -6801.4204518979805,
+            2074.9556546288045
+          ],
+          "recomputed_epsilon_g": 0.003513000454434677,
+          "ratio_ref": 1.1635674181253635,
+          "manuscript_ratio": 1.1635229578033475,
+          "difference": 4.446032201599337e-05,
+          "passed": true
+        }
+      ],
+      "fingerprints": {
+        "0:meep_law_round5.csv": "b2105480fcdc55e4b3d980df1f70a7636d57f62aab3be5ce7f733a2d69c354cc",
+        "1:nominal.npz": "a95ed78e71627578ef37be1f3578da6f1f8d3c3278ed932e1a8c865df632383b",
+        "2:nominal.json": "0a3a3df8ef2103bccc3a0e92433a4807ccb2e98143c9607d76a7b285a5745682",
+        "3:plus.npz": "4b690342cda761e6171c3dae98ea7879fa8e2ee8e2cf3e326b54b385e5f077b6",
+        "4:plus.json": "7963b613a1472393d2539a6fdfe6b544fa5bf64700dda004661199f2edb31457",
+        "5:minus.npz": "e888372594448a0b2bbfc3c9e81e4f6facbd1b0bb787610ec17735495868d690",
+        "6:minus.json": "0dabf48b870f27daedff9421966d50f4d6726e70b8d7eb56fb2dd33d805ec304"
+      },
+      "channels": [
+        "Ez"
+      ],
+      "convention": "signed real Ez; positive-sign native-time DFT; per-run full-native FourierFields calibration",
+      "time_origin_s": 0.0,
+      "source_end_s": 5.4771839277464e-09,
+      "reference_frequency_hz": 5734678944.400889,
+      "alpha_ref_per_s": 63730899.31148261,
+      "floor": 1.63512924456572e-07
+    },
+    "meep_q1000": {
+      "passed": true,
+      "tolerance": 0.02,
+      "rows": [
+        {
+          "T_s": 5.230325285380594e-08,
+          "x": 1.0,
+          "epsilon_g": 0.7540926463081542,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 5.230325285380594e-08,
+          "gradient": [
+            -18628.06870218099,
+            5282.080505467804
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.7541102730856022,
+          "ratio_ref": 1.0249421259914402,
+          "manuscript_ratio": 1.0249181687170248,
+          "difference": 2.395727441539819e-05,
+          "passed": true
+        },
+        {
+          "T_s": 7.845487928070891e-08,
+          "x": 1.5,
+          "epsilon_g": 0.5740599329829588,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 7.845487928070891e-08,
+          "gradient": [
+            -32170.157331680875,
+            9463.002097648712
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.5740754238449487,
+          "ratio_ref": 1.0291310210382396,
+          "manuscript_ratio": 1.0291032509474913,
+          "difference": 2.7770090748280296e-05,
+          "passed": true
+        },
+        {
+          "T_s": 1.0460650570761188e-07,
+          "x": 2.0,
+          "epsilon_g": 0.4186126688553309,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 1.0460650570761188e-07,
+          "gradient": [
+            -43850.179336485955,
+            13114.25549947264
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.418623814434409,
+          "ratio_ref": 1.0310782830680607,
+          "manuscript_ratio": 1.031050831298373,
+          "difference": 2.745176968765861e-05,
+          "passed": true
+        },
+        {
+          "T_s": 1.5690975856141782e-07,
+          "x": 3.0,
+          "epsilon_g": 0.20532321851302945,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 1.5690975856141782e-07,
+          "gradient": [
+            -59864.09812533232,
+            18164.037290861
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.20532443434558253,
+          "ratio_ref": 1.031012876820205,
+          "manuscript_ratio": 1.0310067716577958,
+          "difference": 6.105162409175691e-06,
+          "passed": true
+        },
+        {
+          "T_s": 2.0921301141522375e-07,
+          "x": 4.0,
+          "epsilon_g": 0.09410184693652766,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 2.0921301141522375e-07,
+          "gradient": [
+            -68209.30277105553,
+            20813.145761741038
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.09410204648983096,
+          "ratio_ref": 1.0275595305355412,
+          "manuscript_ratio": 1.0275573514873024,
+          "difference": 2.17904823873738e-06,
+          "passed": true
+        },
+        {
+          "T_s": 2.615162642690297e-07,
+          "x": 5.0,
+          "epsilon_g": 0.04130391190381335,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 2.615162642690297e-07,
+          "gradient": [
+            -72169.3161932993,
+            22075.468571670266
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.04130392512011818,
+          "ratio_ref": 1.021674335068835,
+          "manuscript_ratio": 1.0216740081565765,
+          "difference": 3.269122585969342e-07,
+          "passed": true
+        },
+        {
+          "T_s": 3.1381951712283564e-07,
+          "x": 6.0,
+          "epsilon_g": 0.01759169520465507,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 3.1381951712283564e-07,
+          "gradient": [
+            -73947.35000973022,
+            22643.808186137638
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.01759169923001849,
+          "ratio_ref": 1.0138568565504908,
+          "manuscript_ratio": 1.0138566245579899,
+          "difference": 2.3199250098748792e-07,
+          "passed": true
+        },
+        {
+          "T_s": 3.6612276997664157e-07,
+          "x": 7.0,
+          "epsilon_g": 0.0073273192095768234,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 3.6612276997664157e-07,
+          "gradient": [
+            -74716.90090533704,
+            22890.199901984262
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.0073272274574278234,
+          "ratio_ref": 1.0044100736453498,
+          "manuscript_ratio": 1.0044226509514687,
+          "difference": -1.2577306118810583e-05,
+          "passed": true
+        },
+        {
+          "T_s": 4.184260228304475e-07,
+          "x": 8.0,
+          "epsilon_g": 0.0029997339790213567,
+          "floor": 1.6887298662917272e-07,
+          "frequency_hz": 5734687104.822865,
+          "h": 0.0003,
+          "actual_T_s": 4.184260228304475e-07,
+          "gradient": [
+            -75041.32358447943,
+            22994.158076351807
+          ],
+          "gradient_reference": [
+            -75266.19131315582,
+            23066.23665293368
+          ],
+          "recomputed_epsilon_g": 0.0029996600112002143,
+          "ratio_ref": 0.9935400520885509,
+          "manuscript_ratio": 0.993564551529353,
+          "difference": -2.449944080207267e-05,
+          "passed": true
+        }
+      ],
+      "fingerprints": {
+        "0:meep_law_round5.csv": "b2105480fcdc55e4b3d980df1f70a7636d57f62aab3be5ce7f733a2d69c354cc",
+        "1:nominal.npz": "f45def75953739e9ed2e877b4e590aae52280efac959c1e891e3941296eaf6e6",
+        "2:nominal.json": "bbbecb4a8374997a4866e0f27bd349a6c0f42f60e0e229ea85c42e458df6d8d3",
+        "3:plus.npz": "e8e62e8fb00607a68777f4d2db70f2e297223496413d5e09e4049600a949731a",
+        "4:plus.json": "adf48e50a3df292261d9e8ac428f2a8ed7df4023a7b88d63e566d63cda3e8cb9",
+        "5:minus.npz": "165395e554e701e83c4e25d734598f528f4d50ef5c62930d2e091eeb46a0d0b2",
+        "6:minus.json": "2ba67f481de5107fcda5580836ed52f0c64982402a6916f7e36edd3a2468441d"
+      },
+      "channels": [
+        "Ez"
+      ],
+      "convention": "signed real Ez; positive-sign native-time DFT; per-run full-native FourierFields calibration",
+      "time_origin_s": 0.0,
+      "source_end_s": 5.4771839277464e-09,
+      "reference_frequency_hz": 5734687104.822865,
+      "alpha_ref_per_s": 19119269.74781327,
+      "floor": 1.6887298662917272e-07
+    },
+    "meep_q3000": {
+      "passed": true,
+      "tolerance": 0.02,
+      "rows": [
+        {
+          "T_s": 1.5689625495170883e-07,
+          "x": 1.0,
+          "epsilon_g": 0.7419998798810243,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 1.5689625495170883e-07,
+          "gradient": [
+            -175668.05199741301,
+            52586.18521594561
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.7421430583472363,
+          "ratio_ref": 1.0086769948111567,
+          "manuscript_ratio": 1.0084823950996913,
+          "difference": 0.0001945997114654041,
+          "passed": true
+        },
+        {
+          "T_s": 2.353443824275632e-07,
+          "x": 1.4999999999999998,
+          "epsilon_g": 0.5637411630238928,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 2.353443824275632e-07,
+          "gradient": [
+            -297032.12059187604,
+            89952.96065559729
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.5635680531428,
+          "ratio_ref": 1.0102947136647153,
+          "manuscript_ratio": 1.0106050435295397,
+          "difference": -0.00031032986482437686,
+          "passed": true
+        },
+        {
+          "T_s": 3.1379250990341766e-07,
+          "x": 2.0,
+          "epsilon_g": 0.41082935311169266,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 3.1379250990341766e-07,
+          "gradient": [
+            -400936.16617331904,
+            122097.24576138305
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.41061995834434384,
+          "ratio_ref": 1.0113646358489743,
+          "manuscript_ratio": 1.011880379076562,
+          "difference": -0.0005157432275877394,
+          "passed": true
+        },
+        {
+          "T_s": 4.706887648551264e-07,
+          "x": 2.9999999999999996,
+          "epsilon_g": 0.20160450692735368,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 4.706887648551264e-07,
+          "gradient": [
+            -542876.4869321801,
+            166076.5246025335
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.2016537240896161,
+          "ratio_ref": 1.0125808302250703,
+          "manuscript_ratio": 1.0123336919426014,
+          "difference": 0.0002471382824689172,
+          "passed": true
+        },
+        {
+          "T_s": 6.275850198068353e-07,
+          "x": 4.0,
+          "epsilon_g": 0.09281937084943288,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 6.275850198068353e-07,
+          "gradient": [
+            -616821.0429974446,
+            189060.99337929164
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.09276111583010992,
+          "ratio_ref": 1.0129170638668425,
+          "manuscript_ratio": 1.0135531871238783,
+          "difference": -0.00063612325703577,
+          "passed": true
+        },
+        {
+          "T_s": 7.844812747585442e-07,
+          "x": 5.0,
+          "epsilon_g": 0.040941808411389516,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 7.844812747585442e-07,
+          "gradient": [
+            -652000.6701765369,
+            199998.1795594143
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.04095381140758007,
+          "ratio_ref": 1.0130140880483496,
+          "manuscript_ratio": 1.0127171876177936,
+          "difference": 0.0002969004305559686,
+          "passed": true
+        },
+        {
+          "T_s": 9.413775297102528e-07,
+          "x": 5.999999999999999,
+          "epsilon_g": 0.0175822691436309,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 9.413775297102528e-07,
+          "gradient": [
+            -667876.5591460983,
+            204942.9036388157
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.017570416975539137,
+          "ratio_ref": 1.0126303030865744,
+          "manuscript_ratio": 1.0133133753542218,
+          "difference": -0.000683072267647411,
+          "passed": true
+        },
+        {
+          "T_s": 1.0982737846619617e-06,
+          "x": 6.999999999999999,
+          "epsilon_g": 0.0073817190633846865,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 1.0982737846619617e-06,
+          "gradient": [
+            -674792.6934992326,
+            207096.06334271864
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.007384127601461308,
+          "ratio_ref": 1.0122098967286584,
+          "manuscript_ratio": 1.0118797363888883,
+          "difference": 0.0003301603397700692,
+          "passed": true
+        },
+        {
+          "T_s": 1.2551700396136706e-06,
+          "x": 8.0,
+          "epsilon_g": 0.003055692893509048,
+          "floor": 1.4047380541667498e-08,
+          "frequency_hz": 5734687795.482127,
+          "h": 3e-05,
+          "actual_T_s": 1.2551700396136706e-06,
+          "gradient": [
+            -677732.6201598698,
+            208012.67926033234
+          ],
+          "gradient_reference": [
+            -679805.6341244405,
+            208658.90895215672
+          ],
+          "recomputed_epsilon_g": 0.003053552701073928,
+          "ratio_ref": 1.0113902570132407,
+          "manuscript_ratio": 1.0120991263169383,
+          "difference": -0.0007088693036976235,
+          "passed": true
+        }
+      ],
+      "fingerprints": {
+        "0:meep_law_round6_q3000.csv": "b97c8aa058c0e766cb375432af9c23ec0a8d1c77ec20f650b26734e3634e5e10",
+        "1:nominal.npz": "e958282b57244237de16c9da8b27752097eeefcb57855e9a33294e3fc0cad15a",
+        "2:nominal.json": "e81eed8fd9c64e526d73b290dea318e023832a5ba7dc47a22fc67c72c2fe3751",
+        "3:plus.npz": "61d4d9a10a4d501bec892da6a68accc78df3d8c5a9a22d3929e672671baf2131",
+        "4:plus.json": "9e5c028d7f131a922052bf0373f4bb9d680df1ebfd7ac72e3cb1a7939bd466fd",
+        "5:minus.npz": "09ee0e3bb8b05f06690399c8b9fb9b851fa708e325cdab2f36fd154db418d36e",
+        "6:minus.json": "25e022c52ee2b21b0285836408dd01d67cc57a4c30760a3e8888cd7f953ca70c"
+      },
+      "channels": [
+        "Ez"
+      ],
+      "convention": "signed real Ez; positive-sign native-time DFT; per-run full-native FourierFields calibration",
+      "time_origin_s": 0.0,
+      "source_end_s": 5.4771839277464e-09,
+      "reference_frequency_hz": 5734687795.482127,
+      "alpha_ref_per_s": 6373638.429469145,
+      "floor": 1.4047380541667498e-08
+    }
+  }
+}

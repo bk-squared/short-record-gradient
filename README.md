@@ -39,12 +39,30 @@ The stored auxiliary `w` column in `table2/combined.csv` has no complete generat
 The run-parameter table is the repository's own record of the runs, and has no per-value source-location mapping.
 The large closed-form output of `sim/twopole_model/n4c_chebyshev.py` is not distributed and must be generated with that script.
 
+| Additional result requiring external inputs | Distributed data and missing input |
+|---|---|
+| Section VI pencil derivative | `round36_pencilad/arm_a.csv` and `round35_extrapfd/arm_{m_check,x}.csv`; the numerical entry points are included, but the original diagnosis module, raw records and full input manifest are external inputs. |
+| Section VIII-C mesh summary | `n9_three_mesh/fig_n9_three_mesh_tm110.json` and `fig_n9_step3_two_mesh.json`; acquisition, analysis and summary scripts are included. The original analyses contain nonportable metadata and are not distributed. |
+| Section VIII-D ring | `n7_ring/curves.csv` and `n7_ring/composite/`; acquisition and reduction scripts are included. The full original analysis exceeds the small-file limit; reference-check metadata is not distributed. |
+| Reference and band recomputations | `numbers_recompute/fig_b1pf_band.json`; the A1–A11 modules and B/B1 post-processors require external raw records. The original diagnosis module used by the pencil comparison is not distributed. |
+| End-time rule inside the two-pole optimizer (Section V-C) | `n6_stop_rule/partb_outputs/`; numerical optimizer and endpoint files are included. The original provenance receipt used by a separate figure renderer is not distributed. |
+
 | Additional values quoted in the paper | Data, relative to `data/` | Generating input |
 |---|---|---|
 | Section IV-D and Appendix: Meep adjoint comparison | `meep_fd_adjoint_bars*.json`, `meep_fd_adjoint_ladder.csv` | `sim/meep_fd_adjoint/meep_fdadjoint.py` |
 | Section VII-B: equal-pole model and alternative optimizer starts | `twopole_model/n4b_shift.csv`, `twopole_square/n5_*.csv` | `sim/twopole_model/n4b_mechanism.py`, `sim/twopole_square/` |
 | Section VI-E and Table III: patch completion | `table3/patch_completed_{1,2}.json` | `sim/patch_notch_rfx/g8_run.py` |
 | Section III-B: circular Meep reference | `meep_circ_formC_points/` | `sim/two_pole_circular/r32_meep.py` |
+
+| Section III-B (openEMS patch), II-B (residue): tutorial stop and minimum | `n2_residue_term/openems/law_at_dips.csv`, `n2_residue_term/openems/stopstep/stopstep.csv`, `n2_residue_term/meep_rows.json` | `sim/n2_residue_term/` |
+| Section V-C (end-time rule), VIII: replay on stored records and end designs | `n6_stop_rule/parta_outputs/n1-case1/n6_replay.csv`, `n6_stop_rule/parta_outputs/n1-case2/n6_replay.csv`, `n6_stop_rule/parta_outputs/n1-case3/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d0p5/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d1p0/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d1p5/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d2p0/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d2p5/n6_replay.csv`, `n6_stop_rule/partb_outputs/armB_end_evaluation.json`, `n6_stop_rule/partb_outputs/partb_end_evaluation.json`, `n6_stop_rule/partb_outputs/partb_evaluations.csv`, `n6_stop_rule/partb_outputs/partb_runs.csv` | `sim/n6_stop_rule/` |
+| Section VIII-D (ring modes and composite response) | `n7_ring/curves.csv`, `n7_ring/composite/validity-spectrum.csv`, `n7_ring/composite/curves.csv` | `sim/n7_ring/` |
+| Section II-C (record-identified decay) | `n12_alpha_from_record/n12_table.csv`, `n12_alpha_from_record/outputs/alpha_rows.json`, `n12_alpha_from_record/outputs/comparator.json` | `sim/n12_alpha_from_record/` |
+| Section III (AD against differences) | `n13_ad_differences/results/n13a_analysis_A.csv`, `n13_ad_differences/sweep.csv` | `sim/n13_ad_differences/` |
+| Section III and IV finite differences (step checks) | No clean small result file identified; see generator inputs | `sim/n13_differences/` |
+| Section VI pencil derivative routes (port/probe comparison) | `round36_pencilad/arm_a.csv`, `round35_extrapfd/arm_m_check.csv`, `round35_extrapfd/arm_x.csv` | `sim/round36_pencilad/` |
+| Sections III, IV, VI, VIII reference and band values | `numbers_recompute/fig_b1pf_band.json` | `sim/numbers_recompute/` |
+| Sections IV-A and VIII-C (TM110 on three meshes; higher modes on two admitted meshes) | `n9_three_mesh/diag_rank/fig_centre2_poles.json`, `n9_three_mesh/fig_n9_step3_two_mesh.json`, `n9_three_mesh/fig_n9_three_mesh_tm110.json`, `n9_three_mesh/dx0p125/mesh.json`, `n9_three_mesh/noport/dx{0.5,0.25,0.125}/coeff.json` | `sim/n9_three_mesh/` |
 
 ## Figures and tables
 

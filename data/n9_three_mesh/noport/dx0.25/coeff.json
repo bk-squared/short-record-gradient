@@ -1,0 +1,92 @@
+{
+  "dx_mm": 0.25,
+  "dt_s": 4.766437173827411e-13,
+  "device": "cuda:0",
+  "route": "rfx/runners/nonuniform.py:1760-1762 -> run_nonuniform(grid, materials, n_steps)",
+  "components": {
+    "ex": {
+      "interior": {
+        "count": 340704,
+        "min_steps": 56.0,
+        "max_steps": 56.0,
+        "unique_steps": [
+          56.0
+        ]
+      },
+      "wall_plane": {
+        "count": 25344,
+        "min_steps": 24.0,
+        "max_steps": 56.0,
+        "unique_steps": [
+          24.0,
+          40.0,
+          56.0
+        ]
+      },
+      "beyond_hi": {
+        "count": 3813,
+        "min_steps": 0.0,
+        "max_steps": 0.0,
+        "unique_steps": [
+          0.0
+        ]
+      }
+    },
+    "ey": {
+      "interior": {
+        "count": 340860,
+        "min_steps": 56.0,
+        "max_steps": 56.0,
+        "unique_steps": [
+          56.0
+        ]
+      },
+      "wall_plane": {
+        "count": 25024,
+        "min_steps": 24.0,
+        "max_steps": 56.0,
+        "unique_steps": [
+          24.0,
+          40.0,
+          56.0
+        ]
+      },
+      "beyond_hi": {
+        "count": 3977,
+        "min_steps": 0.0,
+        "max_steps": 0.0,
+        "unique_steps": [
+          0.0
+        ]
+      }
+    },
+    "ez": {
+      "interior": {
+        "count": 345800,
+        "min_steps": 56.0,
+        "max_steps": 56.0,
+        "unique_steps": [
+          56.0
+        ]
+      },
+      "wall_plane": {
+        "count": 15040,
+        "min_steps": 24.0,
+        "max_steps": 56.0,
+        "unique_steps": [
+          24.0,
+          40.0,
+          56.0
+        ]
+      },
+      "beyond_hi": {
+        "count": 9021,
+        "min_steps": 0.0,
+        "max_steps": 0.0,
+        "unique_steps": [
+          0.0
+        ]
+      }
+    }
+  }
+}

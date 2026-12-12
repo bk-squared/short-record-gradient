@@ -23,6 +23,17 @@ Provide output directories explicitly; those directories hold regenerated record
 | `twopole_model/` | Evaluate equal-pole closed-form shift and weight models. | NumPy / SciPy | n4b_mechanism.py, n4c_chebyshev.py, synthesis_designs.py (writes `data/twopole_model/synthesis_designs.csv`); closed-form parameters; no time-domain solver. |
 | `twopole_square/` | Compare optimizer starts and step limits. | rfx 4c7bbf2 | n5_arm.py, n5_continue.py, n5_ends.py; qualification and regenerated loop checkpoints. |
 
+| `n2_residue_term/` | Patch residue factors and tutorial record cuts | rfx 7ae9716; openEMS 0.37.0 | n2_rfx_patch.py, n2_openems_patch.py, n2_analyse.py, n2_stopstep.py; raw patch records, source waveform and public solver checkout inputs |
+| `n6_stop_rule/` | Replay a pole-based stop and use it in the optimizer | rfx with the explicitly supplied identification revision | n6_replay.py, n6_measure.py, n6_partb.py, n6_partb_worker.py; eight raw records, optimizer qualification and previous checkpoint |
+| `n7_ring/` | Ring comb, replica truncation and composite response | Meep 1.34.0; rfx identification | n7_meep.py, n7_analyse.py, n7b_meep.py, n7b_calibrate.py; native Meep records and an output root |
+| `n12_alpha_from_record/` | Identify decay on each truncated record | rfx identification; NumPy / SciPy | n12_alpha.py, n12_records.py, n12_meep_recompute.py, fig_n12.py; six native records, frozen selections and comparator inputs |
+| `n13_ad_differences/` | Compare AD to same-run differences and coefficient arithmetic | rfx fdcbad7; JAX | n13a_runner.py, n13a_analysis.py, n13a_coeffs.py, n13_k1_sweep.py; cavity scene modules, identification, records and explicit input manifests |
+| `n13_differences/` | Finite-difference step stability on saved solver records | Meep 1.34.0; openEMS 0.37.0; rfx | n13_runs.py, n13_rows.py; raw solver records, figure-data and evidence configuration; --n13-rows-record-root holds regenerated reference metadata |
+| `round36_pencilad/` | Differentiate the fixed-configuration matrix pencil | rfx revision supplied explicitly; JAX / SciPy | extrap_pencil_ad.py; raw native records, diagnosis module and predecessor result root; code loads the included round35 predecessor |
+| `round35_extrapfd/` | Predecessor perturbed-response numerical comparison | rfx revision supplied explicitly; JAX | extrap_fd.py; --extrap-fd-record-root contains the external diagnosis module, raw input manifest and reference gradients |
+| `numbers_recompute/` | Stored-number reductions and band checks | NumPy; rfx / JAX for B/B1 | a1.py–a11.py expose run(); common.py requires --common-record-root and --common-figure-data. recompute_b.py, recompute_b1pf.py and fig_b1pf_band.py take raw records and a solver source archive/checkout |
+| `n9_three_mesh/` | Cavity acquisition, three-mesh TM110 and higher-mode analysis | rfx fdcbad7; explicit identification revision | n9_run.py, n9_analyse.py, centre2_step3.py, fig_three_mesh.py, fig_step3_two_mesh.py; native raw records and explicitly supplied mesh result directories |
+
 ## External source checkouts
 
 The patch builder reads `python/Tutorials/Simple_Patch_Antenna.py` from `--openems-checkout` at commit `2000574e`.
@@ -86,3 +97,38 @@ Supply these arguments to each separately launched entry point or worker that us
 | `table1/mm_round18.py` | `--mm-round18-record-1`, `--mm-round18-record-2`, `--mm-round18-record-3` |
 | `two_pole_circular/round38_reread.py` | `--round38-reread-input-1` |
 | `twopole_square/n5_ends.py` | `--n5-ends-input-1`, `--n5-ends-input-2` |
+
+## Additional relocated inputs
+
+Input paths and pinned non-solver revision identifiers below have no machine-location default. Give imported helpers their arguments in the same invocation; worker processes need the same relocated inputs. Raw time records and external diagnosis inputs are regenerated or supplied separately.
+
+| Script | Arguments |
+|---|---|
+| `n2_residue_term/n2_cause_check.py` | `--n2-cause-check-stored-reference`, `--n2-cause-check-input-2` |
+| `n2_residue_term/n2_route_d.py` | `--n2-route-d-input-1`, `--n2-route-d-input-2`, `--n2-route-d-input-3` |
+| `n2_residue_term/n2_stopstep.py` | `--n2-stopstep-input-1`, `--n2-stopstep-input-2` |
+| `n6_stop_rule/n6_partb.py` | `--n6-partb-input-1` |
+| `n6_stop_rule/n6_rule.py` | `--n6-rule-revision-1` |
+| `n7_ring/n7_meep.py` | `--n7-meep-input-1`, `--n7-meep-input-2` |
+| `n7_ring/n7b_meep.py` | `--n7b-meep-input-1`, `--n7b-meep-input-2` |
+| `n13_ad_differences/n13_k1_diag.py` | `--n13-k1-diag-input-1` |
+| `n13_ad_differences/n13_k1_sweep.py` | `--n13-k1-sweep-input-1` |
+| `n13_ad_differences/n13a_coeffs.py` | `--n13a-coeffs-revision-1` |
+| `n13_ad_differences/n13a_run.py` | `--n13a-run-revision-1`, `--n13a-run-input-2` |
+| `n13_differences/n13_rows.py` | `--n13-rows-record-root` |
+| `n13_differences/n13_runs.py` | `--n13-runs-input-1`, `--n13-runs-input-2`, `--n13-runs-input-3`, `--n13-runs-input-4`, `--n13-runs-input-5`, `--n13-runs-input-6` |
+| `round36_pencilad/extrap_pencil_ad.py` | `--extrap-pencil-ad-output-root`, `--extrap-pencil-ad-rfx-checkout`, `--extrap-pencil-ad-predecessor-results` |
+| `numbers_recompute/common.py` | `--common-record-root`, `--common-figure-data` |
+| `numbers_recompute/recompute_b.py` | `--recompute-b-revision-1`, `--recompute-b-input-2`, `--recompute-b-revision-3` |
+| `numbers_recompute/recompute_b1pf.py` | `--recompute-b1pf-revision-1`, `--recompute-b1pf-input-2` |
+| `n9_three_mesh/centre2_step3.py` | `--centre2-step3-input-1`, `--centre2-step3-input-2`, `--centre2-step3-input-3`, `--centre2-step3-input-4`, `--centre2-step3-input-5`, `--centre2-step3-input-6`, `--centre2-step3-input-7`, `--centre2-step3-input-8`, `--centre2-step3-input-9`, `--centre2-step3-input-10` |
+| `n9_three_mesh/diag_rank/centre2_cause.py` | `--centre2-cause-input-1` |
+| `n9_three_mesh/diag_rank/diag_rank.py` | `--diag-rank-input-1` |
+| `n9_three_mesh/diag_rank/real_noise.py` | `--real-noise-input-1`, `--real-noise-input-2` |
+| `n9_three_mesh/n9_analyse.py` | `--n9-analyse-revision-1`, `--n9-analyse-revision-2`, `--n9-analyse-input-3` |
+| `n9_three_mesh/n9_run.py` | `--n9-run-revision-1` |
+| `n9_three_mesh/noport/noport_run.py` | `--noport-run-revision-1`, `--noport-run-revision-2` |
+| `round35_extrapfd/extrap_fd.py` | `--extrap-fd-output-root`, `--extrap-fd-rfx-checkout`, `--extrap-fd-record-root`, `--extrap-fd-revision-4` |
+| `numbers_recompute/fig_b1pf_band.py` | `--fig-b1pf-band-input-1` |
+| `n9_three_mesh/fig_step3_two_mesh.py` | `--fig-step3-two-mesh-input-1`, `--mesh-record-1`, `--mesh-record-2` |
+| `n9_three_mesh/fig_three_mesh.py` | `--fig-three-mesh-input-1`, `--mesh-record-1`, `--mesh-record-2`, `--mesh-record-3` |
