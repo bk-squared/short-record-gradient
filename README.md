@@ -16,7 +16,7 @@ Large time-domain responses are not distributed. Figures and tables can be regen
 | Fig. 4 | `figures/fig_floor.py` | `H_board{1,2}_h_tables.json`, `cavity_other_modes.csv`, `meep_law_round5.csv`, `meep_law_round6_q3000.csv`, `patch_law.csv`, `notch_law.csv`, `openems_law.csv`, `detuning_per_bin.csv` | `sim/cavity_rfx/`, `sim/meep_2d/`, `sim/patch_notch_rfx/`, `sim/openems/`, `sim/filter_one_pole/` |
 | Fig. 5 | `figures/fig_end_criteria.py` | `energy_stop_cavity_s11_gradient.csv`, `energy_stop_cavity_stops.csv`, `stop_summary.csv`, `stop_spectra_cavity_fine.csv` | `sim/end_criteria/` |
 | Fig. 6 | `figures/fig_stops.py` | `table2/{combined.csv,case2_samecount.json,samecount.json}` | `sim/native_stops/` |
-| Fig. 7 | `figures/fig_extrapolation.py` | `H_board2_h_tables.json`, `d1_tm110_gradients.csv` | `sim/cavity_rfx/`, `sim/extrapolation/` |
+| Fig. 7 | `figures/fig_extrapolation.py` | `H_board2_h_tables.json`, `d1_tm110_gradients.csv`, `coupling/n11_cells.csv` | `sim/cavity_rfx/`, `sim/extrapolation/` |
 | Fig. 8 | `figures/fig_optimum_pair.py` | `onepole_scan_round39.csv`, `two_pole_circ_scan.csv`, `two_pole_circ_optimum.csv`, `two_pole_circ_optimum_4p6tau.json`, `two_pole_square_loop.csv`, `dl2_final_designs.csv` | `sim/filter_one_pole/`, `sim/two_pole_circular/`, `sim/two_pole_square/` |
 | Fig. 9 | `figures/fig_synthesis.py` | `twopole_model/synthesis_designs.csv` | `sim/twopole_model/synthesis_designs.py` |
 | Table I, with the pole shift of each step, the simulation times counted and the reference of each case | `tables/table1_solvers.py` | `table1/cavity_tm110_floor.json` and Fig. 4 inputs | `sim/table1/` and Fig. 4 simulation inputs |

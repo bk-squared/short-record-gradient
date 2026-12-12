@@ -54,7 +54,7 @@ def main():
     ax_e.annotate("", xy=(6.55, 1e-2), xytext=(np.log(100) + 0.1, 1e-2),
                   arrowprops=dict(arrowstyle="-|>", lw=0.8, color=C_G, mutation_scale=7))
     ax_e.text(0.25, 1.2e-2, "1 %", color="0.4", fontsize=7.0, va="bottom")
-    ax_e.text(6.6, 1.7e-2, r"$\alpha T \geq 6.6$ ($\times$1.44)", color=C_G, fontsize=7.0, va="bottom")
+    ax_e.text(6.6, 1.7e-2, r"$\alpha T \geq 6.64$ ($\times$1.44)", color=C_G, fontsize=7.0, va="bottom")
     ax_e.set_xlim(0, 9)
     ax_e.set_xticks([0, 2, 4, 6, 8])
     ax_e.set_ylim(1.2e-4, 1.6)

@@ -11,6 +11,7 @@ OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 TAU2_NS = 262.9
 EXTRAPOLATION = "#1f77b4"
+PENCIL = "#d95f02"
 
 
 def main():
@@ -27,10 +28,17 @@ def main():
     ax[0].loglog(T, e, "-", marker=m, color="k", mfc="white", ms=3.6, mew=0.8, lw=1.0, label="direct DFT")
     rows = [r for r in csv.DictReader(open(os.path.join(DATA, "d1_tm110_gradients.csv")))
             if r["board"] == "2" and r["parameter"] == "ln_eps_r"]
-    for method, ls, lab in [("P+F", "-", "extrapolation, port and probes"), ("P", "--", "extrapolation, port alone")]:
+    for method, ls, lab in [("P+F", "-", "frozen derivative, port and probes"), ("P", "--", "frozen derivative, port alone")]:
         rr = sorted([r for r in rows if r["method"] == method], key=lambda r: float(r["T_ns"]))
         ax[0].loglog([float(r["T_ns"]) for r in rr], [float(r["relative_error"]) for r in rr], ls, marker=m, color=EXTRAPOLATION,
                      mfc="white", ms=3.6, mew=0.8, lw=1.0, label=lab)
+    cells = [r for r in csv.DictReader(open(os.path.join(DATA, "coupling", "n11_cells.csv")))
+             if r["record"] == "d0.5" and r["channels"] == "P"]
+    frozen = sorted(float(r["relative_error"]) for r in cells if r["route"] == "frozen")
+    assert np.allclose(frozen, sorted(float(r["relative_error"]) for r in rows if r["method"] == "P"), rtol=1e-6)
+    rr = sorted([r for r in cells if r["route"] == "pencil"], key=lambda r: float(r["T_ns"]))
+    ax[0].loglog([float(r["T_ns"]) for r in rr], [float(r["relative_error"]) for r in rr], "--", marker=m, color=PENCIL,
+                 mfc="white", ms=3.6, mew=0.8, lw=1.0, label="pencil derivative, port alone")
     ax[0].axhline(1e-2, color="0.45", lw=0.6, ls="-.")
     ax[0].set_ylim(1.2e-3, 40)
     ax[0].set_xlabel("Simulation time (ns)")
