@@ -9,7 +9,7 @@ import numpy as np
 import r32_common as cm
 
 END_CRITERIA = 1e-30
-DISK = np.load(Path(__file__).resolve().parent/'wall_mask.npy')
+DISK = np.load(Path(__file__).resolve().parents[2]/'data/two_pole_circ_wall_mask.npy')
 BOXES = cm.wall_boxes(DISK)
 
 

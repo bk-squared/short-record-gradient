@@ -262,6 +262,8 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--record-dir', type=Path)
     parser.add_argument('--smoke', action='store_true')
+    if 'identify' in sys.argv[1:]:
+        import n9_analyse
     a = parser.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     a.out.mkdir(parents=True, exist_ok=True)

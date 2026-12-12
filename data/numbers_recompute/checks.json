@@ -1,0 +1,599 @@
+{
+  "rounding": "Python decimal formatting; full binary64 JSON values retained. Bounds are judged at text precision where specified. No value inferred for an absent record.",
+  "items": [
+    {
+      "item": "A1",
+      "text_value": {
+        "Meep/2D_cavity_Qd3000": [
+          "1.00–1.01",
+          "0.91–1.12"
+        ],
+        "Meep/2D_cavity_Qd1000": [
+          "1.00–1.04",
+          "0.77–1.41"
+        ],
+        "Meep/2D_cavity_Qd300": [
+          "0.97–1.17",
+          "0.50–3.76"
+        ],
+        "openEMS/cavity_Qd1000": [
+          "0.91–1.16",
+          "0.52–1.00"
+        ]
+      },
+      "recomputed": {
+        "openEMS/cavity_Qd1000": {
+          "normalized": [
+            0.822202779463944,
+            1.1942214237324653
+          ],
+          "r_over_eps": [
+            0.4437639441185703,
+            1.0121837012762676
+          ]
+        },
+        "Meep/2D_cavity_Qd300": {
+          "normalized": [
+            0.9659589476652595,
+            1.1675560337587572
+          ],
+          "r_over_eps": [
+            0.495968616082687,
+            3.7599205652928527
+          ]
+        },
+        "Meep/2D_cavity_Qd1000": {
+          "normalized": [
+            0.9962228068190608,
+            1.036859711296732
+          ],
+          "r_over_eps": [
+            0.7713990628893862,
+            1.4062213793001483
+          ]
+        },
+        "Meep/2D_cavity_Qd3000": {
+          "normalized": [
+            0.9990023864978983,
+            1.0146227591880603
+          ],
+          "r_over_eps": [
+            0.9101416269740809,
+            1.1188181480833435
+          ]
+        }
+      },
+      "rounded": {
+        "openEMS/cavity_Qd1000": [
+          "0.82–1.19",
+          "0.44–1.01"
+        ],
+        "Meep/2D_cavity_Qd300": [
+          "0.97–1.17",
+          "0.50–3.76"
+        ],
+        "Meep/2D_cavity_Qd1000": [
+          "1.00–1.04",
+          "0.77–1.41"
+        ],
+        "Meep/2D_cavity_Qd3000": [
+          "1.00–1.01",
+          "0.91–1.12"
+        ]
+      }
+    },
+    {
+      "item": "A2",
+      "text_value": "S11 ≤0.05 dB, ≤0.5 deg; band gradient ≤1%; TM110 0.5%",
+      "recomputed": [
+        {
+          "T_ns": 26.289760875962468,
+          "TM110_relative_error": 0.005102652795673775
+        }
+      ],
+      "rounded": {
+        "TM110_percent": [
+          "0.5%"
+        ],
+        "band_magnitude_db": null,
+        "band_phase_deg": null,
+        "band_gradient_relative": null
+      }
+    },
+    {
+      "item": "A3",
+      "text_value": "1.6–1.8 us",
+      "recomputed": {
+        "board_2": {
+          "time": 1.7453164900032265e-06,
+          "bracket": [
+            67,
+            68
+          ],
+          "time_us": 1.7453164900032265
+        },
+        "board_1": null
+      },
+      "rounded": {
+        "board_2_us": "1.7",
+        "board_1_us": null
+      }
+    },
+    {
+      "item": "A4",
+      "text_value": "15.4 and 15.5 MHz; Delta omega/alpha ≈15; overlap at most 6.7%",
+      "recomputed": {
+        "meshes": {
+          "0.5 mm (ND9)": {
+            "halfwidth_MHz": [
+              15.923041958041958,
+              15.873452380952381
+            ],
+            "delta_omega_over_mean_alpha": 14.19087259083893,
+            "overlap_per_mode": [
+              0.07040260381984796,
+              0.0701844287178237
+            ]
+          },
+          "0.25 mm": {
+            "halfwidth_MHz": [
+              15.56627946703109,
+              15.553664223850767
+            ],
+            "delta_omega_over_mean_alpha": 14.519306477164005,
+            "overlap_per_mode": [
+              0.06873875909767801,
+              0.06868331464853074
+            ]
+          },
+          "0.125 mm": {
+            "halfwidth_MHz": [
+              15.463098065829657,
+              15.463460264900663
+            ],
+            "delta_omega_over_mean_alpha": 14.613976607636545,
+            "overlap_per_mode": [
+              0.0682672085337229,
+              0.06826880013461335
+            ]
+          }
+        },
+        "mesh_matching_both_widths": []
+      },
+      "rounded": {
+        "0.5 mm (ND9)": {
+          "halfwidth_MHz": [
+            "15.9",
+            "15.9"
+          ],
+          "delta_omega_over_mean_alpha": "14",
+          "overlap_percent": [
+            "7.0%",
+            "7.0%"
+          ]
+        },
+        "0.25 mm": {
+          "halfwidth_MHz": [
+            "15.6",
+            "15.6"
+          ],
+          "delta_omega_over_mean_alpha": "15",
+          "overlap_percent": [
+            "6.9%",
+            "6.9%"
+          ]
+        },
+        "0.125 mm": {
+          "halfwidth_MHz": [
+            "15.5",
+            "15.5"
+          ],
+          "delta_omega_over_mean_alpha": "15",
+          "overlap_percent": [
+            "6.8%",
+            "6.8%"
+          ]
+        }
+      }
+    },
+    {
+      "item": "A5",
+      "text_value": "domain energy down 30 dB at mean alpha*T ≈3.5",
+      "recomputed": null,
+      "rounded": null
+    },
+    {
+      "item": "A6",
+      "text_value": "3.6e-5",
+      "recomputed": {
+        "board_1": null,
+        "board_2_stored_12_vs_16_relative": 7.807839488425002e-05,
+        "board_2_stored_absolute_difference": 0.05603120590167255,
+        "board_2_prefix_tau_s": 2.628806957132335e-07
+      },
+      "rounded": {
+        "board_1": null,
+        "board_2": "7.8e-05"
+      }
+    },
+    {
+      "item": "A7",
+      "text_value": "all rfx/Meep 1–8; openEMS cavity 1–5; openEMS patch 1.5–8",
+      "recomputed": {
+        "TM110_H1": [
+          1.0000044117436229,
+          8.00000035148458
+        ],
+        "TM110_H2": [
+          1.0000008625723873,
+          8.000003274457766
+        ],
+        "H1/TM210/ln_eps_r": [
+          1.000006421317539,
+          8.000005366265562
+        ],
+        "H1/TM120/ln_eps_r": [
+          1.0000085429955106,
+          8.000006045898859
+        ],
+        "H1/TM210/ln_sigma": [
+          1.000006421317539,
+          8.000005366265562
+        ],
+        "H1/TM120/ln_sigma": [
+          1.0000085429955106,
+          8.000006045898859
+        ],
+        "H2/TM210/ln_eps_r": [
+          1.0000042504207838,
+          8.000001393367375
+        ],
+        "H2/TM120/ln_eps_r": [
+          1.000000477875721,
+          8.000003823005768
+        ],
+        "H2/TM210/ln_sigma": [
+          1.0000042504207838,
+          8.000001393367375
+        ],
+        "H2/TM120/ln_sigma": [
+          1.000000477875721,
+          8.000003823005768
+        ],
+        "patch": [
+          1.0,
+          8.0
+        ],
+        "notch": [
+          1.0,
+          8.0
+        ],
+        "Meep_Qd300": [
+          1.0,
+          8.0
+        ],
+        "Meep_Qd1000": [
+          1.0,
+          8.0
+        ],
+        "Meep_Qd3000": [
+          1.0,
+          8.0
+        ],
+        "openEMS/cavity_q1000": [
+          1.0,
+          5.0
+        ],
+        "openEMS/patch": [
+          1.5,
+          8.0
+        ]
+      },
+      "rounded": {
+        "TM110_H1": [
+          "1",
+          "8"
+        ],
+        "TM110_H2": [
+          "1",
+          "8"
+        ],
+        "H1/TM210/ln_eps_r": [
+          "1",
+          "8"
+        ],
+        "H1/TM120/ln_eps_r": [
+          "1",
+          "8"
+        ],
+        "H1/TM210/ln_sigma": [
+          "1",
+          "8"
+        ],
+        "H1/TM120/ln_sigma": [
+          "1",
+          "8"
+        ],
+        "H2/TM210/ln_eps_r": [
+          "1",
+          "8"
+        ],
+        "H2/TM120/ln_eps_r": [
+          "1",
+          "8"
+        ],
+        "H2/TM210/ln_sigma": [
+          "1",
+          "8"
+        ],
+        "H2/TM120/ln_sigma": [
+          "1",
+          "8"
+        ],
+        "patch": [
+          "1",
+          "8"
+        ],
+        "notch": [
+          "1",
+          "8"
+        ],
+        "Meep_Qd300": [
+          "1",
+          "8"
+        ],
+        "Meep_Qd1000": [
+          "1",
+          "8"
+        ],
+        "Meep_Qd3000": [
+          "1",
+          "8"
+        ],
+        "openEMS/cavity_q1000": [
+          "1",
+          "5"
+        ],
+        "openEMS/patch": [
+          "1.5",
+          "8"
+        ]
+      }
+    },
+    {
+      "item": "A8",
+      "text_value": "12 and 16 agree to 4e-4",
+      "recomputed": {
+        "structures": {
+          "cavity_board2": 7.807839488425002e-05,
+          "openEMS_patch": 0.00013111324327476706,
+          "Meep_Q300": 9.080729879970525e-05,
+          "rfx_patch": [
+            0.00025598425418138504,
+            0.00012290228914935142,
+            8.668901864439249e-05,
+            0.00012667714327108115,
+            0.00023302547924686223
+          ],
+          "rfx_notch": [
+            0.0003522974147927016,
+            0.00019523684750311077,
+            0.00041027183760888875
+          ],
+          "H1/TM210/ln_eps_r": 7.386786798747825e-08,
+          "H1/TM120/ln_eps_r": 3.7280645811742526e-06,
+          "H1/TM210/ln_sigma": 7.02985501997333e-08,
+          "H1/TM120/ln_sigma": 3.719824216155451e-06,
+          "H2/TM210/ln_eps_r": 3.3130451965936205e-06,
+          "H2/TM120/ln_eps_r": 1.9045003024303113e-05,
+          "H2/TM210/ln_sigma": 3.312860866221113e-06,
+          "H2/TM120/ln_sigma": 1.9044668800557655e-05
+        },
+        "largest_stored": 0.00041027183760888875
+      },
+      "rounded": {
+        "cavity_board2": "8e-05",
+        "openEMS_patch": "1e-04",
+        "Meep_Q300": "9e-05",
+        "rfx_patch": [
+          "3e-04",
+          "1e-04",
+          "9e-05",
+          "1e-04",
+          "2e-04"
+        ],
+        "rfx_notch": [
+          "4e-04",
+          "2e-04",
+          "4e-04"
+        ],
+        "H1/TM210/ln_eps_r": "7e-08",
+        "H1/TM120/ln_eps_r": "4e-06",
+        "H1/TM210/ln_sigma": "7e-08",
+        "H1/TM120/ln_sigma": "4e-06",
+        "H2/TM210/ln_eps_r": "3e-06",
+        "H2/TM120/ln_eps_r": "2e-05",
+        "H2/TM210/ln_sigma": "3e-06",
+        "H2/TM120/ln_sigma": "2e-05",
+        "largest": "4e-04"
+      }
+    },
+    {
+      "item": "A9",
+      "text_value": "5–26 ns (Table III patch 5.3 ns, cavity 26.3 ns)",
+      "recomputed": {
+        "patch_alpha_per_s": 379818351.65583575,
+        "patch_2_over_alpha_ns": 5.265675003013696,
+        "cavity_ns": 26.289760875962468
+      },
+      "rounded": {
+        "patch_ns": "5.3",
+        "cavity_ns": "26.3",
+        "range_ns": "5–26"
+      }
+    },
+    {
+      "item": "A10",
+      "text_value": "0.834 ps",
+      "recomputed": {
+        "Courant": 0.5,
+        "dx_m": 0.0005,
+        "c_m_per_s": 299792458,
+        "analytic_ps": 0.8339102379953802,
+        "stored_solver_dt_ps": {
+          "round32_results/meep_p2_scratch/formC_build/results/u0.008728/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.010568/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.012409/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.014249/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.016089/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.017929/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.019769/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.021610/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.023450/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.025290/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.027130/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.028971/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.030811/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.032651/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.034491/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.036331/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.038172/point.json": 0.8339102379953802,
+          "round32_results/meep_p2_scratch/formC_build/results/u0.040012/point.json": 0.8339102379953802
+        }
+      },
+      "rounded": {
+        "analytic_ps": "0.834",
+        "stored_ps": [
+          "0.834"
+        ]
+      }
+    },
+    {
+      "item": "A11",
+      "text_value": ">=24/mean alpha",
+      "recomputed": {
+        "per_record": {
+          "round32_results/meep_p2_scratch/formC_build/results/u0.008728/point.json": {
+            "record_end_s": 3.1374872012290585e-06,
+            "alpha_mean_per_s": 11324710.38174541,
+            "mean_alpha_T": 35.531133880352066,
+            "stored_record_over_max_tau": 35.51397763988812
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.010568/point.json": {
+            "record_end_s": 3.140100675914936e-06,
+            "alpha_mean_per_s": 11324707.37176152,
+            "mean_alpha_T": 35.5607212726072,
+            "stored_record_over_max_tau": 35.54594204817498
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.012409/point.json": {
+            "record_end_s": 3.1427141506008135e-06,
+            "alpha_mean_per_s": 11324705.86073016,
+            "mean_alpha_T": 35.59031335990864,
+            "stored_record_over_max_tau": 35.57791343712451
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.014249/point.json": {
+            "record_end_s": 3.145327625286691e-06,
+            "alpha_mean_per_s": 11324705.390727285,
+            "mean_alpha_T": 35.61990871368764,
+            "stored_record_over_max_tau": 35.60989062362016
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.016089/point.json": {
+            "record_end_s": 3.1479410999725684e-06,
+            "alpha_mean_per_s": 11324705.728650995,
+            "mean_alpha_T": 35.64950660831526,
+            "stored_record_over_max_tau": 35.64187355104519
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.017929/point.json": {
+            "record_end_s": 3.1505545746584463e-06,
+            "alpha_mean_per_s": 11324706.53308399,
+            "mean_alpha_T": 35.67910597447216,
+            "stored_record_over_max_tau": 35.67386183491814
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.019769/point.json": {
+            "record_end_s": 3.1531680493443237e-06,
+            "alpha_mean_per_s": 11324717.613033026,
+            "mean_alpha_T": 35.70873774526265,
+            "stored_record_over_max_tau": 35.70586851484175
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.021610/point.json": {
+            "record_end_s": 3.155781524030201e-06,
+            "alpha_mean_per_s": 11324719.572571814,
+            "mean_alpha_T": 35.738340791945326,
+            "stored_record_over_max_tau": 35.73787041898559
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.023450/point.json": {
+            "record_end_s": 3.1583949987160787e-06,
+            "alpha_mean_per_s": 11324722.016944245,
+            "mean_alpha_T": 35.767945380166566,
+            "stored_record_over_max_tau": 35.766011359573504
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.025290/point.json": {
+            "record_end_s": 3.161008473401956e-06,
+            "alpha_mean_per_s": 11324724.935964478,
+            "mean_alpha_T": 35.79755148153014,
+            "stored_record_over_max_tau": 35.793208264892435
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.027130/point.json": {
+            "record_end_s": 3.1636219480878336e-06,
+            "alpha_mean_per_s": 11324726.435453165,
+            "mean_alpha_T": 35.82715310729013,
+            "stored_record_over_max_tau": 35.82038923121878
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.028971/point.json": {
+            "record_end_s": 3.166235422773711e-06,
+            "alpha_mean_per_s": 11324732.760468263,
+            "mean_alpha_T": 35.85677001964053,
+            "stored_record_over_max_tau": 35.84760243280284
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.030811/point.json": {
+            "record_end_s": 3.168848897459589e-06,
+            "alpha_mean_per_s": 11324737.39724955,
+            "mean_alpha_T": 35.88638161529361,
+            "stored_record_over_max_tau": 35.87479503006485
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.032651/point.json": {
+            "record_end_s": 3.171463206055704e-06,
+            "alpha_mean_per_s": 11324743.206222486,
+            "mean_alpha_T": 35.916006396563915,
+            "stored_record_over_max_tau": 35.90199578645556
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.034491/point.json": {
+            "record_end_s": 3.174076680741582e-06,
+            "alpha_mean_per_s": 11324749.297490366,
+            "mean_alpha_T": 35.94562266040878,
+            "stored_record_over_max_tau": 35.929184198207956
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.036331/point.json": {
+            "record_end_s": 3.1766901554274594e-06,
+            "alpha_mean_per_s": 11324755.924281381,
+            "mean_alpha_T": 35.975240657283464,
+            "stored_record_over_max_tau": 35.95637053561048
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.038172/point.json": {
+            "record_end_s": 3.179303630113337e-06,
+            "alpha_mean_per_s": 11324762.580663871,
+            "mean_alpha_T": 36.004858782876326,
+            "stored_record_over_max_tau": 35.98355355505813
+          },
+          "round32_results/meep_p2_scratch/formC_build/results/u0.040012/point.json": {
+            "record_end_s": 3.1819171047992143e-06,
+            "alpha_mean_per_s": 11324769.654711366,
+            "mean_alpha_T": 36.03447827223719,
+            "stored_record_over_max_tau": 36.01073405932645
+          }
+        },
+        "range_mean_alpha_T": [
+          35.531133880352066,
+          36.03447827223719
+        ]
+      },
+      "rounded": {
+        "range_mean_alpha_T": [
+          "35.5",
+          "36.0"
+        ],
+        "lower_bound": ">=36"
+      }
+    }
+  ]
+}

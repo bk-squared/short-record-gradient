@@ -1,0 +1,229 @@
+{
+  "fixed_window_s": [
+    5.78593827243e-09,
+    1.15718765449e-08
+  ],
+  "interval": "lower inclusive, upper exclusive; O2 nominal indices [141,282)",
+  "channel": "native total port voltage",
+  "identifier": "unchanged O2 matrix pencil, f_max=3GHz, guard=.9; positive passive pole nearest frozen O2 resonance",
+  "residue_origin": "r=c_window exp(-s*t0), t0 is native timestamp of first retained voltage sample; exp(+i omega t) convention",
+  "h": 0.0004965611558424885,
+  "h_half": 0.00024828057792124425,
+  "fits": [
+    {
+      "label": "nominal",
+      "s": {
+        "re": -378014273.48479736,
+        "im": 15225285708.999325
+      },
+      "c_window": {
+        "re": -0.0002986900640869058,
+        "im": 6.558461219750241e-05
+      },
+      "r_origin": {
+        "re": -0.0025649733386915808,
+        "im": 0.0009192130037288268
+      },
+      "t0_s": 5.78593827243e-09,
+      "first_sample_s": 5.78593827243e-09,
+      "last_sample_s": 1.15308415217e-08,
+      "window_steps": [
+        141,
+        282
+      ],
+      "sample_count": 141,
+      "dt_s": 4.1035023200002214e-11,
+      "selected_index": 1,
+      "pole_count": 29,
+      "D": 1,
+      "factors": [],
+      "relative_fit_residual": 5.65239094490135e-06
+    },
+    {
+      "label": "h_plus",
+      "s": {
+        "re": -377855408.60053426,
+        "im": 15221657286.593193
+      },
+      "c_window": {
+        "re": -0.00029818912881753994,
+        "im": 7.030985460745693e-05
+      },
+      "r_origin": {
+        "re": -0.0025723622006382485,
+        "im": 0.0009058518732966291
+      },
+      "t0_s": 5.78594167996e-09,
+      "first_sample_s": 5.78594167996e-09,
+      "last_sample_s": 1.15308483125e-08,
+      "window_steps": [
+        141,
+        282
+      ],
+      "sample_count": 141,
+      "dt_s": 4.1035047399998215e-11,
+      "selected_index": 0,
+      "pole_count": 30,
+      "D": 1,
+      "factors": [],
+      "relative_fit_residual": 5.53583403565925e-06
+    },
+    {
+      "label": "h_minus",
+      "s": {
+        "re": -378172827.2709449,
+        "im": 15228914693.596752
+      },
+      "c_window": {
+        "re": -0.000273908607522042,
+        "im": -0.0001237001669178464
+      },
+      "r_origin": {
+        "re": -0.00255751056950296,
+        "im": 0.0009325202194310485
+      },
+      "t0_s": 5.82696986156e-09,
+      "first_sample_s": 5.82696986156e-09,
+      "last_sample_s": 1.15718697251e-08,
+      "window_steps": [
+        142,
+        283
+      ],
+      "sample_count": 141,
+      "dt_s": 4.1034998999999596e-11,
+      "selected_index": 0,
+      "pole_count": 30,
+      "D": 1,
+      "factors": [],
+      "relative_fit_residual": 6.141941684056137e-06
+    },
+    {
+      "label": "half_plus",
+      "s": {
+        "re": -377934710.96108335,
+        "im": 15223471183.355768
+      },
+      "c_window": {
+        "re": -0.00029844889930944206,
+        "im": 6.794753694223333e-05
+      },
+      "r_origin": {
+        "re": -0.0025686761694125454,
+        "im": 0.0009125375251671644
+      },
+      "t0_s": 5.78593997643e-09,
+      "first_sample_s": 5.78593997643e-09,
+      "last_sample_s": 1.15308449176e-08,
+      "window_steps": [
+        141,
+        282
+      ],
+      "sample_count": 141,
+      "dt_s": 4.1035035300000215e-11,
+      "selected_index": 1,
+      "pole_count": 29,
+      "D": 1,
+      "factors": [],
+      "relative_fit_residual": 5.903689952081635e-06
+    },
+    {
+      "label": "half_minus",
+      "s": {
+        "re": -378093639.950259,
+        "im": 15227100235.08243
+      },
+      "c_window": {
+        "re": -0.00027511604865162895,
+        "im": -0.00012167627402196893
+      },
+      "r_origin": {
+        "re": -0.0025612524517097312,
+        "im": 0.0009258751539291766
+      },
+      "t0_s": 5.82697157812e-09,
+      "first_sample_s": 5.82697157812e-09,
+      "last_sample_s": 1.1571873134e-08,
+      "window_steps": [
+        142,
+        283
+      ],
+      "sample_count": 141,
+      "dt_s": 4.1035011100000905e-11,
+      "selected_index": 0,
+      "pole_count": 30,
+      "D": 1,
+      "factors": [],
+      "relative_fit_residual": 6.122328884661688e-06
+    }
+  ],
+  "ds": {
+    "re": 319616895.8001618,
+    "im": -7307666858.52205
+  },
+  "dlnr": {
+    "re": 1.8419069226506457,
+    "im": 11.129271175133239
+  },
+  "ds_half": {
+    "re": 320059246.08817106,
+    "im": -7308368131.422737
+  },
+  "dlnr_half": {
+    "re": 1.8395654747931582,
+    "im": 11.131101658077963
+  },
+  "ds_step_relative_difference": 0.00011334084257523159,
+  "dlnr_step_relative_difference": 0.0002634304078037443,
+  "kappa_half": {
+    "re": 2.1592624707370764,
+    "im": -0.6039195767712181
+  },
+  "half_step_predictions": [
+    {
+      "T_over_tau": 1.0,
+      "prediction_h_half": 1.183271982550825,
+      "measured_over_half_prediction": 0.7864136585385969
+    },
+    {
+      "T_over_tau": 1.5,
+      "prediction_h_half": 0.9671820542205881,
+      "measured_over_half_prediction": 0.8031144810421852
+    },
+    {
+      "T_over_tau": 2.0,
+      "prediction_h_half": 0.738112021501194,
+      "measured_over_half_prediction": 0.8046065186478929
+    },
+    {
+      "T_over_tau": 3.0,
+      "prediction_h_half": 0.38306862224960725,
+      "measured_over_half_prediction": 0.807518823915311
+    },
+    {
+      "T_over_tau": 4.0,
+      "prediction_h_half": 0.18196956598776842,
+      "measured_over_half_prediction": 0.8166697158348786
+    },
+    {
+      "T_over_tau": 5.0,
+      "prediction_h_half": 0.0820456641881226,
+      "measured_over_half_prediction": 0.8076586689508024
+    },
+    {
+      "T_over_tau": 6.0,
+      "prediction_h_half": 0.0357394417266525,
+      "measured_over_half_prediction": 0.7975473396115176
+    },
+    {
+      "T_over_tau": 7.0,
+      "prediction_h_half": 0.015192052204037458,
+      "measured_over_half_prediction": 0.7892199492733761
+    },
+    {
+      "T_over_tau": 8.0,
+      "prediction_h_half": 0.006340906827960054,
+      "measured_over_half_prediction": 0.8035987859735467
+    }
+  ],
+  "residue_observable": "port voltage; measured error remains assembled S11 gradient"
+}

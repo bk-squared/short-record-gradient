@@ -355,6 +355,7 @@ def write_csv(path, arm):
 
 def main():
     'Numerical simulation or post-processing.'
+    from native_stops.n8_analyse import dft, wire
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inputs', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)

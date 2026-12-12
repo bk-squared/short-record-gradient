@@ -17,6 +17,33 @@ python tables/text_values.py
 
 Run from the repository root. This writes standard output only.
 
+## Restored analysis manifest
+
+`analysis_inputs.json` is the original analysis manifest with repository-relative paths.
+It names the nominal tangent, probe record, selected representable steps, twin comparison and signed differences
+under `runs/ad-differences/runner-records`, plus the 0.5 mm wire-depth record under `runs/depths`.
+The A32 and coefficient comparisons are produced by the modes of `n13a_runner.py`; no success receipt is supplied.
+Once those native runs exist:
+
+```sh
+export ACC_SOURCE_SHA=$(git rev-parse HEAD)
+export RFX_SOURCE_SHA=fdcbad700baeea99edefbf48a7af62006ca5c38e
+export JOB_ID=local
+export JAX_ENABLE_X64=true
+export PYTHONPATH="$PWD/software/rfx-cavity"
+export REPRO_RFX_CHECKOUT=software/rfx-cavity
+python sim/n13_ad_differences/n13a_analysis.py --inputs sim/n13_ad_differences/analysis_inputs.json --out runs/ad-differences/analysis --n13a-coeffs-revision-1 "$ACC_SOURCE_SHA" --s11-analyse-input-1 "$PWD/runs"
+```
+
+`--n13a-coeffs-revision-1` must match `ACC_SOURCE_SHA`, the revision of the included scene
+and coefficient routines; it is not the solver revision. Those routines are included in this clone.
+The imported spectrum helper also consumes `--s11-analyse-input-1`; use the absolute acquisition
+root written by the cavity commands. This reduction imports its DFT functions without opening that root.
+
+The original manifest explicitly records that arm B stopped at coefficient bit equality; it must not be turned into
+a successful numerical comparison. The original raw nominal/coefficient trees remain excluded.
+
+
 ## Required inputs
 
 | Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |

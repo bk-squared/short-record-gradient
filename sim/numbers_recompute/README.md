@@ -6,7 +6,7 @@ Use NumPy and SciPy; B/B1 reductions additionally use JAX 0.10.2 and rfx `f5271a
 
 `a1.py` through `a11.py` expose `run()` functions. They are imported by an original audit driver, not standalone solver commands.
 `common.py` reads the native-record root and the existing figure data. `recompute_b.py` and `recompute_b1pf.py` read prepared record manifests; `fig_b1pf_band.py` plots a numerical summary.
-The original audit driver, diagnosis module and complete native-record input manifests are not distributed.
+The audit driver is supplied; the diagnosis module and complete native-record input manifests are not distributed.
 There is no complete fresh-clone command for those reductions.
 The public text check replaces the available reduced-data arithmetic:
 
@@ -15,6 +15,17 @@ python tables/text_values.py
 ```
 
 Run from the repository root. It reads only data/ and writes standard output.
+
+## Restored driver and numerical reductions
+
+`run_all.py` is the original eleven-module driver with working-report output removed. It writes numerical JSON.
+The committed reduced outputs are `data/numbers_recompute/checks.json` and `b1pf.json`; the latter retains
+all frequency points and both complex responses. The text checker recomputes the full-band magnitude/phase
+comparison from them without a solver.
+The native audit still reads large sample arrays and two historical Markdown input snapshots. Those working notes
+are not distributed. The checksum-pinned diagnosis source also contains private machine paths and cannot be sanitized
+without changing its checksum. The driver is supplied without claiming that these absent inputs exist.
+
 
 ## Required inputs
 
@@ -30,7 +41,7 @@ Run from the repository root. It reads only data/ and writes standard output.
 
 ## Comparison and limitations
 
-The retained compact output is `data/numbers_recompute/fig_b1pf_band.json`. It does not contain every off-resonance per-pair datum or the complete original comparison. Text rows whose sources are absent remain solver-only rather than being manufactured from plotted ranges.
+The compact output is `data/numbers_recompute/fig_b1pf_band.json`; the full per-frequency B1 output is now `b1pf.json` in that data directory. Neither replaces the complete native comparison tree. Text rows whose sources are absent remain solver-only rather than being manufactured from plotted ranges.
 
 No solver is launched by the public table check. Complete module invocation and raw-record preparation remain incomplete.
 

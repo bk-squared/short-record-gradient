@@ -12,15 +12,18 @@ The intended sequence, from the repository root, is:
 python sim/meep_2d/xm_meep.py --out runs/meep-stage1
 python sim/meep_2d/xm_round4.py --prior runs/meep-stage1 --out runs/meep-stage4
 python sim/meep_2d/lm_round5.py --prior runs/meep-stage4 --stage1 runs/meep-stage1 --out runs/meep-stage5
-python sim/meep_2d/meep_round6.py --mode new --round4 runs/meep-stage4 --round5 runs/meep-stage5 --adjoints runs/meep-adjoints --stage1 runs/meep-stage1 --out runs/meep-new
-python sim/meep_2d/meep_round6.py --mode old --round4 runs/meep-stage4 --round5 runs/meep-stage5 --adjoints runs/meep-adjoints --stage1 runs/meep-stage1 --out runs/meep-old
+python sim/meep_2d/meep_round6.py --mode new --round4 runs/meep-stage4 --round5 runs/meep-stage5 --adjoints runs/meep-adjoints --stage1 runs/meep-stage1 --out runs/meep-new --rfx-checkout software/rfx-cavity
+python sim/meep_2d/meep_round6.py --mode old --round4 runs/meep-stage4 --round5 runs/meep-stage5 --adjoints runs/meep-adjoints --stage1 runs/meep-stage1 --out runs/meep-old --rfx-checkout software/rfx-cavity
 ```
 
-This sequence is **incomplete from a fresh clone**: before the second command, `tutorial.json` and `tutorial.log`
-from a Meep tutorial comparison must be present in `runs/meep-stage1`. The first command writes `xm_reference.json`
-but does not write those tutorial files. The old completion route also reads reference adjoint metadata whose
-generator is not included. Do not create a synthetic successful tutorial receipt. For a complete independent Meep
-comparison use [the frequency-domain adjoint calculation](../meep_fd_adjoint/README.md).
+Before the second command, copy the original numerical tutorial receipt:
+`cp sim/meep_2d/inputs/tutorial.json runs/meep-stage1/tutorial.json`.
+The code reads that receipt; the tutorial log name is only output provenance and is not opened.
+For the old route, use `--adjoints sim/meep_2d/inputs/adjoints` instead of `runs/meep-adjoints`.
+This supplies the actual saved adjoint source-end times. Both inputs have generators below.
+
+`meep_round6.py` additionally takes `--rfx-checkout software/rfx-cavity` at `fdcbad7`:
+its NumPy/SciPy extrapolation helper loads `rfx/harminv.py` directly, without running an rfx solver.
 
 The first step calibrates resolution and reference poles and writes `xm_reference.json` and monitor traces.
 The second acquires signed reference monitor traces for Q 300 and 1000. The third computes the old difference curves
@@ -33,12 +36,12 @@ compare the one-percent completion crossings at the sampled times. No scheduler 
 | Argument | Expected file or folder and meaning | Earlier writer | Required revision | Example relative path |
 |---|---|---|---|---|
 | `--out` | New directory of reference traces, DFTs and reduced data | Current step | Meep 1.34.0 | `runs/meep-new` |
-| `--prior` of `xm_round4.py` | `xm_reference.json`, `tutorial.json`, `tutorial.log` | `xm_meep.py` for reference; missing tutorial comparison for the other two | Same Meep and NumPy | `runs/meep-stage1` |
+| `--prior` of `xm_round4.py` | `xm_reference.json`, `tutorial.json`, `tutorial.log` | `xm_meep.py` for reference; supplied original receipt or tutorial generator | Same Meep and NumPy | `runs/meep-stage1` |
 | `--prior` of `lm_round5.py` | Q 300/1000 `q*_reference_modes.npz` | `xm_round4.py` | Same Meep | `runs/meep-stage4` |
-| `--stage1` | Successful tutorial metadata | Missing tutorial comparison | Same Meep | `runs/meep-stage1` |
+| `--stage1` | Successful tutorial metadata | Supplied tutorial receipt or generator | Same Meep | `runs/meep-stage1` |
 | `--round4` | Signed Q 300/1000 reference traces | `xm_round4.py` | Same Meep | `runs/meep-stage4` |
 | `--round5` | `references.json` and Q 3000 reference traces | `lm_round5.py` | Same Meep | `runs/meep-stage5` |
-| `--adjoints` | `references.json` containing the old adjoint source end times | Generator not distributed | Meep 1.34.0 | `runs/meep-adjoints` |
+| `--adjoints` | `references.json` containing the old adjoint source end times | Supplied `lm_round5_adjoints.py` or original reference JSON | Meep 1.34.0 | `runs/meep-adjoints` |
 | `--mode` | Reprocess Q 300/1000 (`old`) or acquire smaller-step Q 3000 (`new`) | User setting | Current companion scripts | `new` |
 | `--runs` of `collect_round6.py` | Original run packaging including exit codes, timings and results | Original wrappers, not the direct commands | Same solver | `runs` |
 | `--collect-round6-record-1` | Relative name of the old completion run under `--runs` | Original wrapper | Same solver | `meep-old` |
@@ -49,6 +52,24 @@ The collector expects additional original packaging and is unnecessary for readi
 source (-6,-4) mm, monitor (5,3) mm and a GaussianSource with fwidth=0.3 f.
 `xm_round4.py` uses h=3e-4. `meep_round6.py` tests h=3e-5,1e-5,3e-6 and h/3, limiting
 pole displacement to 0.02 half-width and comparing the derivatives before the sweep.
+
+## Tutorial and adjoint input generators
+
+`tutorial_meep.py --out runs/meep-tutorial --tutorial <tutorial-file>` runs the original Meep binary-grating
+adjoint tutorial at resolution 200 and writes its own `tutorial.json` and `tutorial.log`.
+The required `--tutorial` file is the Meep example `binary_grating_levelset.py` corresponding to the
+[Meep adjoint tutorial](https://meep.readthedocs.io/en/latest/Python_Tutorials/Adjoint_Solver/), with its documented
+resolution 200. That external GPL example is not relicensed as this repository's MIT code.
+Use the supplied original receipt to reproduce the cavity calculations without that separate comparison.
+After `lm_round5.py`, its historical adjoint references can be regenerated by:
+
+```sh
+python sim/meep_2d/lm_round5_adjoints.py --law runs/meep-stage5 --out runs/meep-adjoints
+```
+
+The old completion route then uses `--adjoints runs/meep-adjoints`. This separate calculation records the adjoint
+source timing; it does not modify the saved finite-difference law.
+
 
 ## Numeric settings in the supplied inputs
 

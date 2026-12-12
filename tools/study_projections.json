@@ -718,5 +718,250 @@
         "implementation_sha256"
       ]
     ]
+  },
+  {
+    "path": "data/patch_reverse_ad.csv",
+    "drop_columns": [
+      "verdict"
+    ]
+  },
+  {
+    "path": "sim/two_pole_square/frozen_r27.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/two_pole_square/iterations_B.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/two_pole_circular/qualification_rfx.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/two_pole_circular/qualification_openems.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/single_pole/inputs/frozen.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/single_pole/inputs/arms.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/single_pole/inputs/onepole_scan_round39.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/single_pole/inputs/dl2_final_designs.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/single_pole/stage1_placement/placement_0p5.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/single_pole/stage1_placement/placement_0p25.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/single_pole/stage1_placement/placement_0p167.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/extrapolation/comparator.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/round36_pencilad/gates.json",
+    "sanitize_metadata": true,
+    "drop_paths": [
+      [
+        "environment"
+      ]
+    ]
+  },
+  {
+    "path": "sim/meep_2d/inputs/tutorial.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round8_results/g2/frozen_bins.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round8_results/g3/frozen_bins.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round8_results/g2/law.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round5_results/meep/law.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round14_results/patch/step_gate.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round14_results/patch/reference.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round15_results/identification.json",
+    "sanitize_metadata": true,
+    "drop_paths": [
+      [
+        "source_run"
+      ]
+    ]
+  },
+  {
+    "path": "sim/table1/round10_results/meep_identification.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round10_results/meep_q300_law.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/table1/round16_results/x1/rfx_law.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/end_criteria/round8_results/g2/frozen_bins.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/end_criteria/round8_results/g3/frozen_bins.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/end_criteria/round12_results/method_C.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_reference.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_10491.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_13113.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_14310.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_15736.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_20981.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_26226.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_28619.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_5246.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_1_rung_7868.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_reference.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_10491.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_13113.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_15736.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_20981.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_26226.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_27578.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_5246.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_55156.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/board_2_rung_7868.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/d1_inputs/d_observability.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/numbers_recompute/checks.json",
+    "drop_fields": [
+      "scope",
+      "notes",
+      "not_stored",
+      "inputs",
+      "rows_used"
+    ],
+    "sanitize_metadata": true
+  },
+  {
+    "path": "data/numbers_recompute/b1pf.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/n13_ad_differences/analysis_inputs.json",
+    "replace_strings": {
+      "K1-B item 3. ": ""
+    },
+    "relocate_directories": {
+      "n13-ad-differences": "runs/ad-differences",
+      "n8-port-coupling": "runs/depths"
+    }
+  },
+  {
+    "path": "sim/two_pole_square/iterations_A1.csv",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/n2_residue_term/inputs/round14_results/comparator/tutorial_record.json",
+    "sanitize_metadata": true
+  },
+  {
+    "path": "sim/native_stops/inputs/summary_1.json",
+    "sanitize_metadata": true
   }
 ]

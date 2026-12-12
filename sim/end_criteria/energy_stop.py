@@ -14,6 +14,7 @@ from r21_common import write,csvwrite,energy_capture,identify_mode,chunked_steps
 
 
 def main():
+    import s11_analyse as spectra
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True);started=time.monotonic()
     import jax
@@ -23,7 +24,6 @@ def main():
     import e4_run as er
     import e2_run
     from comparator import reference_check,tangent_check
-    import s11_analyse as spectra
     assert jax.__version__=='0.10.2' and jax.default_backend()=='gpu'
     jax.config.update('jax_enable_x64',False)
     sim,info=hs.build(('e4_0p5',(6.,7.5,0.),.5),8402.165)

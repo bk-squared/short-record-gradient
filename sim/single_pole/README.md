@@ -6,9 +6,22 @@ Use rfx `4c7bbf2` for acquisition and the separate later CPU identification sour
 
 The stages are scene checks (`n10_scene.py`), preliminary pole and port checks (`n10_prelim.py`), an old/new readout comparison (`n10_comparator.py`, `n10_cpu.py`), placement and first design acquisition (`n10_stage1.py`), local refinement and parabola fits (`n10_stage2.py`), then pole/background decomposition (`n10_diagnosis.py`, `n10_pole_split.py`).
 Optimization and re-identification are separate paths (`n10_arm.py`, `n10_arm_identify.py`, `n10_arm_measure.py`, `n10_arm_pd.py`, `n10_arm_b_reidentify.py`).
-The prepared old/new source trees, comparison input manifest, complete placement files and raw records are absent.
+The original numerical initial-design input tree is supplied under `inputs/` (`frozen.json`, `arms.json`,
+`onepole_scan_round39.csv`, `dl2_final_designs.csv`), and the three original placement files under `stage1_placement/`.
+The separate old/new source archives, their full comparison manifests and raw records are not supplied.
 No complete fresh-clone command chain for the fitted maxima or optimization can therefore be given here.
 Do not replace those comparison inputs with the final-design CSV, which has a different purpose.
+
+## Restored input locations
+
+Use `--inputs sim/single_pole/inputs` in the preliminary and stage-one commands, and
+`--placement sim/single_pole/stage1_placement/placement_0p5.json` (or `0p25`, `0p167`) in the corresponding fits.
+These are the committed numerical calibration inputs, with only execution metadata removed.
+`n10_stage1.py place` is the existing placement generator; inspect its required preliminary outputs before running it.
+The original source-archive staging wrappers do not provide a public pair of old/new solver implementations.
+The fitted-maximum tables and the source pair needed to regenerate them remain missing; final-design Q tables
+cannot substitute for those fits.
+
 
 ## Required inputs
 

@@ -10,9 +10,11 @@ The original 80-update optimization used an NVIDIA H200. The recorded estimate w
 The optimization can perform its own reference acquisition. From the repository root:
 
 ```sh
+export PYTHONPATH="$PWD/software/rfx-design"
+export REPRO_RFX_CHECKOUT=software/rfx-design
 export JAX_ENABLE_X64=false
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
-python sim/filter_one_pole/r23_dl1.py --out runs/one-pole --rfx-checkout software/rfx-design
+python sim/filter_one_pole/r23_dl1.py --out runs/one-pole
 ```
 
 No scheduler variables are required by this direct entry point. It first checks that a checkpointed nonmultiple
@@ -30,7 +32,7 @@ and expects its original directory layout, so it is not necessary for inspecting
 |---|---|---|---|---|
 | `--out` | New directory of optimization iterates and reference records | Current command | Current companion scripts | `runs/one-pole` |
 | `--qualification` | Optional reusable long start-design acquisition; `qualification.json` and `.npz` | Previous `r23_dl1.py` execution | Same mesh, rfx and parameters | `runs/one-pole` |
-| `--rfx-checkout` | Source of rfx and cavity geometry helpers | External checkout | `4c7bbf2` | `software/rfx-design` |
+| `PYTHONPATH`, `REPRO_RFX_CHECKOUT` | Installed rfx and source of geometry helpers | External checkout | `4c7bbf2` | `software/rfx-design` |
 | `--source` in `r24c_replay.py` | Completed optimization with per-iteration design files and fixed target frequencies | First command | Same source | `runs/one-pole` |
 | `--source` in `r24c_measure.py` | Detuning replay samples and metadata | `r24c_replay.py` | Same source | `runs/detuning-records` |
 | `--onepole-scan-input-1` | Local log directory, used only to name output metadata | Create before running scan | Not applicable | `runs/logs` |
@@ -39,8 +41,10 @@ and expects its original directory layout, so it is not necessary for inspecting
 The detuning sequence is:
 
 ```sh
-python sim/filter_one_pole/r24c_replay.py --source runs/one-pole --out runs/detuning-records --rfx-checkout software/rfx-design
-python sim/filter_one_pole/r24c_measure.py --source runs/detuning-records --out runs/detuning --rfx-checkout software/rfx-design
+export PYTHONPATH="$PWD/software/rfx-design"
+export REPRO_RFX_CHECKOUT=software/rfx-design
+python sim/filter_one_pole/r24c_replay.py --source runs/one-pole --out runs/detuning-records
+python sim/filter_one_pole/r24c_measure.py --source runs/detuning-records --out runs/detuning
 ```
 
 Compare the per-frequency rows with `data/detuning_per_bin.csv`. The original five selected iterations and bins
@@ -77,3 +81,7 @@ An original command can override a default. The commands above state the setting
 | `LABELS` | `(1.0, 1.5, 2.0, 3.0, 4.6, 6.6, 16.0)` | [`onepole_scan.py:17`](onepole_scan.py#L17) |
 | `rc` | `0` | [`r23_dl1_invoke.py:14`](r23_dl1_invoke.py#L14) |
 | `ITS` | `[0, 7, 11, 13, 40]` | [`r24c_report.py:18`](r24c_report.py#L18) |
+
+The commands select installed rfx `4c7bbf2` through `PYTHONPATH` pointing to
+`software/rfx-design`. `REPRO_RFX_CHECKOUT` supplies that source tree to geometry helpers
+imported after argument parsing; these entry points do not accept `--rfx-checkout`.

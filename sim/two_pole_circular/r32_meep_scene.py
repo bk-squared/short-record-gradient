@@ -23,7 +23,7 @@ A_M = 1e-3
 TIME_S = A_M/cm.C0
 D = cm.DX_MM
 SHAPE = (48, 48, 16)
-DISK = np.load(Path(__file__).with_name('wall_mask.npy'))
+DISK = np.load(Path(__file__).resolve().parents[2]/'data/two_pole_circ_wall_mask.npy')
 
 
 def port_voltage_form_c(rec, dt):

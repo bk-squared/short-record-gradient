@@ -1,0 +1,9 @@
+{
+  "frozen_dir": "data",
+  "board1": "runs/cavity/board_1",
+  "board2": "runs/cavity/board_2",
+  "openems": "runs/native-case2",
+  "meep_q300": "runs/alpha-inputs/meep_q300",
+  "meep_q1000": "runs/alpha-inputs/meep_q1000",
+  "meep_q3000": "runs/native-case3"
+}

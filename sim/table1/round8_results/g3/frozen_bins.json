@@ -1,0 +1,48 @@
+{
+  "rfx_main_commit": "7ae97163611ea50390c6941cf79aea53903d9fda",
+  "frequency_hz": 3685000000.0,
+  "bin_rule": "minimum on 1001-point full reference band",
+  "mode": {
+    "freq": 3595177366.3929057,
+    "decay": 3131652156.098332,
+    "Q": 3.606589186675179,
+    "amplitude": 1.0305471973085734,
+    "phase": 2.0154744566410994,
+    "error": 0.10547957769292515
+  },
+  "modes": [
+    {
+      "freq": 3595177366.3929057,
+      "decay": 3131652156.098332,
+      "Q": 3.606589186675179,
+      "amplitude": 1.0305471973085734,
+      "phase": 2.0154744566410994,
+      "error": 0.10547957769292515
+    }
+  ],
+  "identification": {
+    "window_steps": [
+      4882,
+      68896
+    ],
+    "channel": 5,
+    "channel_rule": "largest post-source RMS",
+    "amplitude_rule": ">=1e-3 of largest passive in-band mode"
+  },
+  "slow_tau_s": 3.1932026615812966e-10,
+  "tau_s": 3.1932026615812966e-10,
+  "offsets": [
+    -1,
+    0,
+    1
+  ],
+  "freqs_hz": [
+    3186582079.3125587,
+    3685000000.0,
+    4183417920.6874413
+  ],
+  "band_hz": [
+    2000000000.0,
+    7000000000.0
+  ]
+}

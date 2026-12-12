@@ -9,9 +9,11 @@ Hardware model and total wall time of this acquisition: not recorded in the avai
 From the repository root:
 
 ```sh
+export PYTHONPATH="$PWD/software/rfx-cavity"
+export REPRO_RFX_CHECKOUT=software/rfx-cavity
 export JAX_ENABLE_X64=false
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
-python sim/end_criteria/energy_stop.py --out runs/energy-stop --rfx-checkout software/rfx-cavity
+python sim/end_criteria/energy_stop.py --out runs/energy-stop --s11-analyse-input-1 "$PWD/runs"
 ```
 
 This command records the cavity and its tangent and the staggered-field energy, checks that recording energy does
@@ -47,3 +49,19 @@ The already reduced result is `data/dft_stop_cavity.json`.
 The Yee energy uses E at integer time and the cross product of H at the two neighboring half times.
 `energy_stop.py` sets the 16.5-decay-time reference and samples energy at at least twenty points per TM110 period.
 The port rule uses ten periods and squared amplitude 1e-4; the DFT norm-change rule uses 1e-11.
+
+## Restored fine-spectrum inputs
+
+The patch/notch frozen frequency selections are supplied under `round8_results/g2/` and `g3/`.
+The earlier stopping-method calibration is in `round12_results/method_C.json`, at the location read by `s13_fine.py`.
+The sensitivity/spectrum reductions still require their regenerated native arrays; no solver result is fabricated
+by these small inputs. The historical precision-policy file was not found as a distributable committed configuration.
+
+The imported `s11_analyse` DFT helper consumes `--s11-analyse-input-1` before the entry point's
+arguments. `"$PWD/runs"` is the absolute acquisition root: cavity and patch acquisitions write below it.
+These commands import only its transform functions and do not open this root; the native input paths
+remain those of the command's configuration or record loader.
+
+The commands select installed rfx `fdcbad7` through `PYTHONPATH` pointing to
+`software/rfx-cavity`. `REPRO_RFX_CHECKOUT` supplies that source tree to geometry helpers
+imported after argument parsing; these entry points do not accept `--rfx-checkout`.

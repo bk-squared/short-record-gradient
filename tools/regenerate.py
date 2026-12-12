@@ -10,6 +10,7 @@ import io
 import json
 import os
 import subprocess
+import shutil
 from pathlib import Path
 import re
 import sys
@@ -242,6 +243,20 @@ def describe_rules(content, suffix):
     return ''.join(output).encode()
 
 def transform(content, spec):
+    for old, new in spec.get('replace_strings', {}).items():
+        content = content.replace(json.dumps(old)[1:-1].encode(), json.dumps(new)[1:-1].encode())
+    if 'relocate_directories' in spec:
+        def relocate(match):
+            value = json.loads(match.group())
+            if not isinstance(value, str) or not value.startswith('/'):
+                return match.group()
+            parts = Path(value).parts
+            for name, destination in spec['relocate_directories'].items():
+                if name in parts:
+                    relative = Path(destination).joinpath(*parts[parts.index(name)+1:])
+                    return json.dumps(relative.as_posix()).encode()
+            return match.group()
+        content = re.sub(rb'"(?:[^"\\]|\\.)*"', relocate, content)
     if 'drop_columns' in spec:
         content = drop_csv_columns(content, spec['drop_columns'])
     if 'rename_columns' in spec:
@@ -401,6 +416,12 @@ def derived(n11_content=None):
         subprocess.run([sys.executable, str(ROOT/'sim/twopole_model/synthesis_designs.py'),
                         '--output', str(destination)], check=True, stdout=subprocess.PIPE, cwd=ROOT)
         out['twopole_model/synthesis_designs.csv'] = destination.read_bytes()
+    with tempfile.TemporaryDirectory() as directory:
+        inputs = Path(directory) / 'd1'
+        shutil.copytree(DATA/'d1_inputs', inputs)
+        subprocess.run([sys.executable, str(ROOT/'sim/cavity_rfx/d1_summarize.py'),
+                        '--inputs', str(inputs)], check=True, cwd=ROOT)
+        out['d1_tm110_gradients.csv'] = (inputs/'gradients_and_witness.csv').read_bytes()
     return out
 
 

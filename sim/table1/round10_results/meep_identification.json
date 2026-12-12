@@ -1,0 +1,149 @@
+{
+  "method": "native Meep Harminv frequency and amplitude; central difference of complex log residue",
+  "h": 0.0003,
+  "parameter": "material-grid weight theta=0.5 +/- h",
+  "window_meep": [
+    48641.5,
+    97283.0
+  ],
+  "time_origin": "native Harminv first retained sample, then r=c exp(-s*t0) to time zero",
+  "sign": "conjugate native negative-frequency pole and residue for positive-frequency formula; ratios invariant under consistent conjugation",
+  "fits": [
+    {
+      "label": "trace",
+      "s": {
+        "re": -0.0002125833976499923,
+        "im": 0.1201899831811373
+      },
+      "c_window": {
+        "re": -2.772443569870296e-07,
+        "im": 2.2788059711986155e-06
+      },
+      "r_origin": {
+        "re": 0.023959026762324604,
+        "im": -0.06691418758122442
+      },
+      "first_sample": 48642.0,
+      "last_sample": 97283.0,
+      "sample_count": 48642,
+      "harminv_error": {
+        "re": 2.3266348338422046e-12,
+        "im": 0.0
+      },
+      "modes": [
+        {
+          "frequency": {
+            "re": 0.019128829933409766,
+            "im": -3.3833698555266284e-05
+          },
+          "amplitude": {
+            "re": -2.772443569870296e-07,
+            "im": -2.2788059711986155e-06
+          },
+          "error": {
+            "re": 2.3266348338422046e-12,
+            "im": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "label": "trace_plus",
+      "s": {
+        "re": -0.00021258339760046586,
+        "im": 0.1201859216617937
+      },
+      "c_window": {
+        "re": 1.6758870482074384e-07,
+        "im": 2.287385299440156e-06
+      },
+      "r_origin": {
+        "re": 0.024161508547272156,
+        "im": -0.06677244283412635
+      },
+      "first_sample": 48642.0,
+      "last_sample": 97283.0,
+      "sample_count": 48642,
+      "harminv_error": {
+        "re": 2.2782143038844275e-12,
+        "im": 0.0
+      },
+      "modes": [
+        {
+          "frequency": {
+            "re": 0.01912818352252977,
+            "im": -3.3833698547383904e-05
+          },
+          "amplitude": {
+            "re": 1.6758870482074384e-07,
+            "im": -2.287385299440156e-06
+          },
+          "error": {
+            "re": 2.2782143038844275e-12,
+            "im": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "label": "trace_minus",
+      "s": {
+        "re": -0.00021258339775159934,
+        "im": 0.12019404507948239
+      },
+      "c_window": {
+        "re": -7.124959179475525e-07,
+        "im": 2.1844422545063923e-06
+      },
+      "r_origin": {
+        "re": 0.0237558606057314,
+        "im": -0.06705536187784429
+      },
+      "first_sample": 48642.0,
+      "last_sample": 97283.0,
+      "sample_count": 48642,
+      "harminv_error": {
+        "re": 5.832440969622494e-13,
+        "im": 0.0
+      },
+      "modes": [
+        {
+          "frequency": {
+            "re": 0.019129476404609724,
+            "im": -3.3833698571437546e-05
+          },
+          "amplitude": {
+            "re": -7.124959179475525e-07,
+            "im": -2.1844422545063923e-06
+          },
+          "error": {
+            "re": 5.832440969622494e-13,
+            "im": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "s_meep": {
+    "re": -0.0002125833976499923,
+    "im": 0.1201899831811373
+  },
+  "ds_meep": {
+    "re": 2.5188912190140616e-10,
+    "im": -0.013539029481146604
+  },
+  "s_per_s": {
+    "re": -63730899.311482616,
+    "im": 36032050484.85181
+  },
+  "ds_per_s": {
+    "re": 75.51445899828418,
+    "im": -4058898927.087405
+  },
+  "dlnr": {
+    "re": -3.039475117918107,
+    "im": 11.191999136855761
+  },
+  "signed_log_phase_difference_rad": 0.006715199482113457,
+  "delta_omega_over_alpha": 0.019106425474633617
+}

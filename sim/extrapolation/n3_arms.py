@@ -356,6 +356,7 @@ def reference(a):
 
 def main():
     """Dispatch comparator, varied arms, or the separate reference job."""
+    import n3_reference
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)

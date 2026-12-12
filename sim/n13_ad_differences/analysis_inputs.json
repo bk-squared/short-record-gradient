@@ -1,0 +1,21 @@
+{
+  "A": {
+    "choice": "runs/ad-differences/runner-records/A-choice.json",
+    "nominal": "runs/ad-differences/runner-records/A-nominal-tangent",
+    "probe": "runs/ad-differences/runner-records/A-probe",
+    "twin_comparator": "runs/ad-differences/runner-records/A32-twin-comparator.json",
+    "r3_original": "runs/ad-differences/runner-records/A-comparator.json",
+    "n8_record": "runs/depths/d0.5",
+    "differences": {
+      "29": "runs/ad-differences/runner-records/A-diff-29-+",
+      "-29": "runs/ad-differences/runner-records/A-diff-29--",
+      "58": "runs/ad-differences/runner-records/A-diff-58-+",
+      "-58": "runs/ad-differences/runner-records/A-diff-58--",
+      "116": "runs/ad-differences/runner-records/A-diff-116-+",
+      "-116": "runs/ad-differences/runner-records/A-diff-116--"
+    }
+  },
+  "B": {
+    "stop": "The check that stopped is the bit-equality of the NumPy replica with the GPU's E-update coefficients: at 1,453 of the 2,018 perturbed builds the GPU's coefficients differ from an IEEE float32 evaluation of the same expressions, by one unit in the last place over whole fill and mixed components (Cb) and by up to 34 units at the lumped port (Ca); the nominal build differs at one port Cb only. rfx's own coefficient chain run on the CPU equals the replica on every build where it was formed (1,454 of 2,019 rows). The comparison of AD with differences on the float32 path was not reached, so nothing is claimed about it either way"
+  }
+}

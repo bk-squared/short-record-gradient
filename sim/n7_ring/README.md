@@ -2,8 +2,10 @@
 
 Section VIII-D tests a point-field sensitivity in a Meep ring example. It is not a through-port S-parameter
 measurement. The narrowband mode quoted in the text has Q 1682 and agreement within 1.3 % over one to five decay times.
-The distributed broadband curves in `data/n7_ring/curves.csv` and the composite response in `data/n7_ring/composite/`
-are related comparisons, not the complete narrowband metadata for that specific claim.
+The distributed `data/n7_ring/curves.csv` includes all three tutorial modes, including Q 1682.
+For that mode, Q = pi frequency T / alphaT and the largest error-to-estimate departure at one to five decay times
+is 1.3334 %, which prints as 1.3 %. `tables/text_values.py` recomputes both from the measured columns.
+The composite response in `data/n7_ring/composite/` is a separate geometry.
 
 Use Meep 1.34.0 and NumPy 1.26.4 in [the Meep environment](../../environments/meep.yml).
 Pole analysis also needs the separate CPU rfx identification environment; do not install JAX 0.10.2 in Meep's NumPy 1.26.4
@@ -29,11 +31,28 @@ The documented original nominal study uses epsilon_r=11.56, inner/outer radii 1/
 PML thickness 2, resolution 10 and an Ez point monitor at (1.1,0), set in `n7_meep.py`.
 The Gaussian source has center 0.15 and fwidth 0.1 in Meep units.
 
-The full broadband reduction additionally needs plus/minus and smaller-step records and reference checks.
-The exact step and narrowband input metadata for the Q 1682 result are not retained here. Therefore the two commands
-above are a tutorial/nominal acquisition, not a complete reproduction of the 1.3 % claim. Do not compare the
-unfiltered broadband error directly with that narrowband claim. `n7_analyse.py` expects the original record names
-and reference checks and writes `curves.csv` under its analysis output; the complete preparation for it is missing.
+The original signed step is 1e-5, checked explicitly by `n7_analyse.py`. Complete the acquisition in the same Meep environment:
+
+```sh
+python sim/n7_ring/n7_meep.py run --name plus --p 1e-5 --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log-
+python sim/n7_ring/n7_meep.py run --name minus --p=-1e-5 --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log-
+```
+
+Each acquisition writes the pointer JSON consumed by the analysis. Then, in the separate CPU identification environment:
+
+```sh
+export JOB_ID=local
+export N7_SOURCE_COMMIT=$(git rev-parse HEAD)
+export N7_RFX_COMMIT=b56d5abaa7
+export PYTHONPATH="$PWD/software/rfx-identification"
+export JAX_PLATFORMS=cpu
+export JAX_ENABLE_X64=true
+python sim/n7_ring/n7_analyse.py runs/ring
+```
+
+The comparison checks reference length and two-window pole stability before emitting curves.
+If it refuses the reference length, preserve that output and follow the explicit second-pass policy rather than treating
+an incomplete reference as valid. The raw arrays are excluded; the acquisition scripts regenerate them.
 
 | Argument | Expected artifact and meaning | Earlier writer | Required revision | Example relative path or value |
 |---|---|---|---|---|
@@ -54,4 +73,4 @@ and reference checks and writes `curves.csv` under its analysis output; the comp
 `--fcen` the pulse center (default 0.13), and `--bus-only` removes the ring for normalization.
 `n7b_calibrate.py` then compares point-field and modal responses. This is a separate geometry from the tutorial.
 The analysis scripts read `N7_RFX_COMMIT` and `N7_SOURCE_COMMIT` for provenance and `JOB_ID=local` for output naming.
-The exact original analysis revision and narrowband metadata are missing; those limitations are not fixed by setting an arbitrary string.
+Use the pinned public identification source in the CPU environment. A revision string records provenance; it does not select or install that source.

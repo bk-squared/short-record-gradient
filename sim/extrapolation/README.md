@@ -7,8 +7,8 @@ matrix pencil with the derivative of a fitted exponential model at five wire dep
 
 Use JAX and jaxlib 0.10.2, NumPy 2.4.6 and SciPy in [the rfx analysis environment](../../environments/rfx.md).
 Acquisition uses float32 rfx `fdcbad7`; the later pole analysis uses a separate CPU float64 identification build.
-The later identification is public rfx `b56d5abaa7`; the earlier extrapolation implementation uses `f5271ac350`. The pencil source also loads
-`diagnose.py`, which is not distributed. The missing diagnosis module prevents a complete fresh-clone rerun here.
+The later identification is public rfx `b56d5abaa7`; the earlier extrapolation implementation uses `f5271ac350`. The pencil source also loads a checksum-pinned `diagnose.py` that contains private machine paths.
+It cannot be rewritten while preserving its checksum, so that historical route remains unavailable.
 The analysis commands below describe the numerical stages and expected inputs, not an end-to-end validated chain.
 The distributed numerical checks are complete without these dependencies:
 
@@ -31,12 +31,47 @@ python sim/cavity_rfx/h_run.py --boards 1 2 --out runs/cavity --product-max-tau 
 
 For the robustness analysis, `n3_arms.py --phase comparator` runs the nominal comparison;
 `--phase arms` runs one-setting changes and noise seeds; `--phase reference` re-identifies the long reference.
-The input is the prepared robustness directory, not the H-table JSON. That directory contains the acquisition NPZs,
-the reference DFT, frequency grid and a manifest. Its complete preparation step is not distributed.
+The input is the prepared robustness directory, not the H-table JSON. Use `runs/cavity/board_2` from the acquisition above: it contains `plan.json`, `reference.npz`,
+`record_275777.npz` and `bins_hz.txt`. These are written by `h_run.py`; there is no additional synthetic manifest.
+The stored comparator is now supplied beside `n3_arms.py`. `direct_reference.npz` is written by that analysis.
+The additional supervised process requires measured memory receipts; it is distinct from the direct sweep.
 `n3_rung.py` performs individual settings and lengths and additionally requires the original memory-planning and
 comparison JSONs. `n3_reference.py` performs the reference identification in a separate process.
 `n11_study.py` performs a comparison, acquires a depth case, or evaluates perturbed responses.
 `n11_readings.py` reduces those outputs to cells. No missing-input placeholder should be treated as a successful run.
+
+## Direct robustness chain
+
+In the CPU float64 environment, with public rfx `f5271ac350` on PYTHONPATH:
+
+```sh
+export JOB_ID=local
+export PYTHONPATH="$PWD/software/rfx-extrapolation"
+export N9_IDENT_PYTHONPATH="$PWD/software/rfx-identification"
+export JAX_PLATFORMS=cpu
+export JAX_ENABLE_X64=true
+python sim/extrapolation/n3_arms.py --n3-arms-rfx-sha f5271ac350 --n3-reference-ident-sha b56d5abaa7 --data runs/cavity/board_2 --out runs/robustness --phase comparator
+python sim/extrapolation/n3_arms.py --n3-arms-rfx-sha f5271ac350 --n3-reference-ident-sha b56d5abaa7 --data runs/cavity/board_2 --out runs/robustness --phase arms
+python sim/extrapolation/n3_arms.py --n3-arms-rfx-sha f5271ac350 --n3-reference-ident-sha b56d5abaa7 --data runs/cavity/board_2 --out runs/robustness --phase reference
+```
+
+The parent `n3_arms.py` comparator and varied-setting stages use the earlier `f5271ac350`
+extrapolation implementation. The reference stage launches a separate worker selected by
+`N9_IDENT_PYTHONPATH`: public rfx `b56d5abaa7`, CPU float64. The explicit
+`--n3-reference-ident-sha` records that worker revision and is forwarded to it.
+
+The comparator must pass before varied settings are run. The direct runner creates its own reference DFT.
+`n3_analyse.py` reduces the supervised per-simulation-time results; it needs `--comparison-node` to name the
+machine whose cross-machine comparison is required, and its `--stored`, `--per-rung`, `--nodes`, `--out` paths.
+`n3_long_prediction.py` is the original memory planner; its five relocated path-prefix arguments and
+`--n3-memory-probe-record` identify actual measured receipts, not estimated successful runs.
+`n3_memory_probe.py` supplies the original measurement stage. It accepts `--data` (the board-2 acquisition),
+`--results` (the direct robustness outputs), `--steps 27578` or `55156`, `--out` (one measurement directory),
+and `--analysis-revision` (the clean companion revision). It runs on Linux, reads N9_IDENT_PYTHONPATH,
+MEMORY_LIMIT and the original execution-label environment key, and retains actual RSS measurements.
+Its analytical `--estimate` mode does not require native data paths.
+No full historical supervised sequence is claimed without the original guarded receipts and native samples.
+
 
 ## Pole pairing
 
@@ -63,7 +98,7 @@ The two predecessor folders must remain present because these scripts import the
 | Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
 |---|---|---|---|---|
 | `--rfx-checkout` | rfx cavity source and scene helpers | External checkout | `fdcbad7` | `software/rfx-cavity` |
-| `--data` of `n3_arms.py` | Prepared samples, reference DFT and acquisition manifest | Preparation not distributed | Original acquisition plus later identification | `runs/robustness-inputs` |
+| `--data` of `n3_arms.py` | Acquired board-2 samples, plan and frequency grid | `h_run.py`; reference DFT written by `n3_arms.py` | Original acquisition plus later identification | `runs/robustness-inputs` |
 | `--out` | New per-setting or per-depth results | Current analysis stage | Current companion scripts | `runs/extrapolation` |
 | `--n3-arms-rfx-sha` | Revision of the pole-fitting rfx source | External checkout | `f5271ac350` | `f5271ac350` |
 | `--n3-reference-ident-sha`, `--n3-rung-ident-sha` | Revision of the independent identification source | External checkout | `b56d5abaa7` | `b56d5abaa7` |
@@ -72,7 +107,7 @@ The two predecessor folders must remain present because these scripts import the
 | `--n3-rung-input-3` | Stored per-length nominal comparison | Original comparison analysis | Same identification source | `runs/reference-analysis.json` |
 | `--n3-rung-input-4` | Output root | Current per-length command | Current scripts | `runs/robustness` |
 | `--n3-rung-input-5` | Successful nominal comparison JSON | `n3_rung.py gate` with complete inputs | Same source | `runs/robustness-comparison.json` |
-| `--n3-rung-input-6` | Per-setting memory and duration plan | Planning step not distributed | Same source | `runs/robustness-plan.json` |
+| `--n3-rung-input-6` | Per-setting memory and duration plan | Supplied `n3_long_prediction.py` using actual memory measurements | Same source | `runs/robustness-plan.json` |
 | `--n11-study-input-1`, `--n11-comparator-input-1`, `--pf-primal-diag-input-1` | Original nominal comparison metadata and NPZs | Original analysis; complete input not distributed | Same later identification | `runs/reference-analysis` |
 | `--n11-study-input-2`, `--n11-comparator-input-3` | Reduced robustness results with per-prefix settings | Robustness analysis | Same later identification | `runs/robustness-results` |
 | `--n11-study-input-3` | Matched-pole finite-difference reference results | `n11_rn.py` | Same pencil source | `runs/pencil-reference` |
@@ -94,7 +129,7 @@ For a local process the diagnostic scripts read `JOB_ID=local`, `COMPUTE_NODE=lo
 `N11_RN_STEP_DIVISORS` controls the perturbation sequence; use the original input's values rather than guessing.
 The supervised robustness runner also reads `MEMORY_CLASS` and `MEMORY_LIMIT` and checks for a 192 GiB memory
 allocation. Those variables describe actual resources; changing their strings cannot make a smaller machine valid.
-A complete local command for that supervised path cannot yet be given without its missing planning input.
+A complete local command for that supervised path cannot yet be given without its original measured planning receipts.
 
 The default settings in `n3_arms.py` are five channels, relative singular-value threshold 1e-6,
 pencil parameter 0.33, four samples per highest-frequency period and window start at T/2.

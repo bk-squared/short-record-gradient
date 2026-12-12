@@ -35,10 +35,10 @@ T033,III-B,circular-cavity mode frequency in GHz,10.4,iii,sim/two_pole_circular,
 T034,III-B,insert dimensions in blocks,4 x 4,iii,sim/two_pole_circular,,rerun the study with the parameters in its README,,
 T035,III-B,coupling discontinuity angle in degrees,45,iii,sim/two_pole_circular,,rerun the study with the parameters in its README,,
 T036,III-B,port separation in degrees,90,iii,sim/two_pole_circular,,rerun the study with the parameters in its README,,
-T037,III-C,reverse and forward AD relative agreement,<=1e-5,iii,sim/patch_notch_rfx,,rerun the study with the parameters in its README,,No compact reverse-mode output was found in the committed source tree.
-T038,IV-D,reverse and forward AD relative agreement,<=1e-5,iii,sim/patch_notch_rfx,,rerun the study with the parameters in its README,,No compact reverse-mode output was found in the committed source tree.
-T039,III-C,reverse and forward AD duration range in decay times lower endpoint,1,iii,sim/patch_notch_rfx,,rerun the study with the parameters in its README,,
-T040,III-C,reverse and forward AD duration range in decay times upper endpoint,4,iii,sim/patch_notch_rfx,,rerun the study with the parameters in its README,,
+T037,III-C,reverse and forward AD relative agreement,<=1e-5,i,data/patch_reverse_ad.csv,"forward_re, forward_im, reverse_re, reverse_im",compute relative difference of the complex gradients,"max(abs(complex(r['forward_re'],r['forward_im'])-complex(r['reverse_re'],r['reverse_im']))/abs(complex(r['forward_re'],r['forward_im'])) for r in rows('patch_reverse_ad.csv'))",Five completed comparisons; later simulation times were not completed.
+T038,IV-D,reverse and forward AD relative agreement,<=1e-5,i,data/patch_reverse_ad.csv,"forward_re, forward_im, reverse_re, reverse_im",compute relative difference of the complex gradients,"max(abs(complex(r['forward_re'],r['forward_im'])-complex(r['reverse_re'],r['reverse_im']))/abs(complex(r['forward_re'],r['forward_im'])) for r in rows('patch_reverse_ad.csv'))",Five completed comparisons; later simulation times were not completed.
+T039,III-C,reverse and forward AD duration range in decay times lower endpoint,1,i,data/patch_reverse_ad.csv,T_over_tau,range of completed comparisons,min(r['T_over_tau'] for r in rows('patch_reverse_ad.csv')),Five completed comparisons; later simulation times were not completed.
+T040,III-C,reverse and forward AD duration range in decay times upper endpoint,4,i,data/patch_reverse_ad.csv,T_over_tau,range of completed comparisons,max(r['T_over_tau'] for r in rows('patch_reverse_ad.csv')),Five completed comparisons; later simulation times were not completed.
 T041,III-C,largest normalized pole displacement of the finite-difference step,0.064,iii,sim/n13_differences,,rerun the study with the parameters in its README,,
 T042,III-C,openEMS tutorial patch minimum in GHz,2.43,iii,sim/openems,,rerun the study with the parameters in its README,,
 T043,III-D,reference run length in decay times,>=16,iii,sim/table1,,rerun the study with the parameters in its README,,
@@ -46,10 +46,10 @@ T044,III-D,short reference check in decay times,12,iii,sim/table1,,rerun the stu
 T045,III-D,reference comparison tolerance,4e-4,iii,sim/table1,,rerun the study with the parameters in its README,,
 T046,III-D,Meep reference field-decay threshold,1e-11,iii,sim/meep_2d,,rerun the study with the parameters in its README,,
 T047,III-D,openEMS cavity reference end in decay times,9.5,iii,sim/openems,,rerun the study with the parameters in its README,,
-T048,IV,smallest tested duration in decay times,1,iii,sim/openems,,rerun the study with the parameters in its README,,
-T049,IV,largest tested duration in decay times,8,iii,sim/openems,,rerun the study with the parameters in its README,,
+T048,IV,smallest tested duration in decay times,1,i,data/numbers_recompute/checks.json,A7: requested simulation-time populations,recompute from the committed numerical record,min(v[0] for v in numerical_audit('A7').values()),
+T049,IV,largest tested duration in decay times,8,i,data/numbers_recompute/checks.json,A7: requested simulation-time populations,recompute from the committed numerical record,max(v[1] for v in numerical_audit('A7').values()),
 T050,III-D,error-to-floor inclusion ratio,10,iii,sim/table1,,rerun the study with the parameters in its README,,
-T051,IV,earliest openEMS patch duration in decay times,1.5,iii,sim/openems,,rerun the study with the parameters in its README,,
+T051,IV,earliest openEMS patch duration in decay times,1.5,i,data/numbers_recompute/checks.json,A7: openEMS/patch,recompute from the committed numerical record,numerical_audit('A7')['openEMS/patch'][0],
 T052,IV-B,Meep excitation peak time times decay rate at dielectric Q 3000,0.0175,i,data/n2_residue_term/meep_rows.json,rows[].alpha_t_p; q_d=3000,read the selected value,next(r['alpha_t_p'] for r in load('n2_residue_term/meep_rows.json')['rows'] if r['q_d']==3000),
 T053,IV-B,Meep excitation peak time times decay rate at dielectric Q 1000,0.0524,i,data/n2_residue_term/meep_rows.json,rows[].alpha_t_p; q_d=1000,read the selected value,next(r['alpha_t_p'] for r in load('n2_residue_term/meep_rows.json')['rows'] if r['q_d']==1000),
 T054,IV-B,Meep excitation peak time times decay rate at dielectric Q 300,0.1745,i,data/n2_residue_term/meep_rows.json,rows[].alpha_t_p; q_d=300,read the selected value,next(r['alpha_t_p'] for r in load('n2_residue_term/meep_rows.json')['rows'] if r['q_d']==300),
@@ -80,8 +80,8 @@ T078,IV-C,Meep near-resonance ratio lower endpoint,0.96,iii,sim/numbers_recomput
 T079,IV-C,Meep near-resonance ratio upper endpoint,1.27,iii,sim/numbers_recompute,,rerun the study with the parameters in its README,,
 T080,IV-C,far-detuned sensitivity reduction in dB lower endpoint,26,iii,sim/numbers_recompute,,rerun the study with the parameters in its README,,
 T081,IV-C,far-detuned sensitivity reduction in dB upper endpoint,63,iii,sim/numbers_recompute,,rerun the study with the parameters in its README,,
-T082,IV-C,Meep low-Q far-detuned ratio lower endpoint,0.50,iii,sim/numbers_recompute,,rerun the study with the parameters in its README,,
-T083,IV-C,Meep low-Q far-detuned ratio upper endpoint,3.76,iii,sim/numbers_recompute,,rerun the study with the parameters in its README,,
+T082,IV-C,Meep low-Q far-detuned ratio lower endpoint,0.50,i,data/numbers_recompute/checks.json,A1: Meep/2D_cavity_Qd300.r_over_eps,recompute from the committed numerical record,numerical_audit('A1')['Meep/2D_cavity_Qd300']['r_over_eps'][0],
+T083,IV-C,Meep low-Q far-detuned ratio upper endpoint,3.76,i,data/numbers_recompute/checks.json,A1: Meep/2D_cavity_Qd300.r_over_eps,recompute from the committed numerical record,numerical_audit('A1')['Meep/2D_cavity_Qd300']['r_over_eps'][1],
 T084,IV-D,largest difference of AD and Richardson truncation errors,<=1.8e-7,i,data/n13_ad_differences/results/n13a_analysis_A.csv,epsilon_g_AD; epsilon_g_FD; alpha_T from 1 to 6,maximum absolute difference,max(abs(r['epsilon_g_AD']-r['epsilon_g_FD']) for r in rows('n13_ad_differences/results/n13a_analysis_A.csv') if 1<=r['alpha_T']<=6),
 T085,IV-D,full-run Meep adjoint relative agreement,<=1e-4,i,data/meep_fd_adjoint_bars.json,boards.q1000.G0.adjoint_vs_fd_full_record,read the selected value,load('meep_fd_adjoint_bars.json')['boards']['q1000']['G0']['adjoint_vs_fd_full_record'],
 T086,IV-D,Meep eps_adj percent at five decay times,1.4,i,data/meep_fd_adjoint_ladder.csv,eps_adj; board=q1000; tau_multiple=5,multiply by 100,"100*first('meep_fd_adjoint_ladder.csv',board='q1000',tau_multiple=5)['eps_adj']",
@@ -92,8 +92,8 @@ T090,V-A,port squared-voltage threshold,1e-4,iii,sim/end_criteria,,rerun the stu
 T091,V-A,DFT change threshold,1e-11,iii,sim/end_criteria,,rerun the study with the parameters in its README,,
 T092,V-B,depth of cavity reflection dip in dB,1.3,i,data/stop_summary.csv,feature_reference_magnitude_db; kind C,read the selected value,"abs(first('stop_summary.csv',structure='C')['feature_reference_magnitude_db'])",
 T093,V-B,resonant fraction of total reflection,one sixth,iii,sim/n2_residue_term,,rerun the study with the parameters in its README,,
-T094,V-B,number of structures in native-stop comparison,10,iii,sim/native_stops,,rerun the study with the parameters in its README,,
-T095,V-B,number of rfx structures in native-stop comparison,7,iii,sim/native_stops,,rerun the study with the parameters in its README,,
+T094,V-B,number of structures in native-stop comparison,10,i,data/table2/combined.csv,distinct record identifiers,recompute from the committed numerical record,len(set(r['record'] for r in rows('table2/combined.csv'))),
+T095,V-B,number of rfx structures in native-stop comparison,7,i,data/table2/combined.csv,distinct rfx record identifiers,recompute from the committed numerical record,len(set(r['record'] for r in rows('table2/combined.csv') if r['solver']=='rfx')),
 T096,V-B,smallest rfx Q in native-stop comparison,1077,i,data/table2/combined.csv,Q; case begins case6,minimum,min(r['Q'] for r in rows('table2/combined.csv') if r['solver']=='rfx'),
 T097,V-C,sensitivity error percent at the identified-pole stop min,0.98,i,data/n6_stop_rule/parta_outputs/*/n6_replay.csv,epsilon_g,min over eight records,100*min(rows(n)[0]['epsilon_g'] for n in files('n6_stop_rule/parta_outputs/*/n6_replay.csv')),
 T098,V-C,sensitivity error percent at the identified-pole stop max,1.01,i,data/n6_stop_rule/parta_outputs/*/n6_replay.csv,epsilon_g,max over eight records,100*max(rows(n)[0]['epsilon_g'] for n in files('n6_stop_rule/parta_outputs/*/n6_replay.csv')),
@@ -177,11 +177,11 @@ T175,VII-B,alternative w max,4,i,data/twopole_model/n4b_shift.csv,w; objective=J
 T176,VII-B,alternative a min,0.5,i,data/twopole_model/n4b_shift.csv,a; objective=J,min,min(r['a'] for r in rows('twopole_model/n4b_shift.csv') if r['objective']=='J'),
 T177,VII-B,alternative a max,2,i,data/twopole_model/n4b_shift.csv,a; objective=J,max,max(r['a'] for r in rows('twopole_model/n4b_shift.csv') if r['objective']=='J'),
 T178,VII-C,power reflection corresponding to twenty dB return loss,0.01,ii,,,10**(-20/10),10**(-20/10),
-T179,VIII-C,TM110 smallest-cell size in mm,0.125,iii,sim/n9_three_mesh,,rerun the study with the parameters in its README,,
-T180,VIII-C,higher-mode smallest-cell size in mm,0.25,iii,sim/n9_three_mesh,,rerun the study with the parameters in its README,,
-T181,VIII-C,single-pole smallest-cell size in mm,0.167,iii,sim/single_pole,,rerun the study with the parameters in its README,,
-T182,VIII-C,original cell size in mm,0.5,iii,sim/n9_three_mesh,,rerun the study with the parameters in its README,,
-T183,VIII-C,single-pole intermediate-cell size in mm,0.25,iii,sim/single_pole,,rerun the study with the parameters in its README,,
+T179,VIII-C,TM110 smallest-cell size in mm,0.125,i,data/n9_three_mesh/fig_n9_three_mesh_tm110.json,minimum reported mesh spacing,recompute from the committed numerical record,min(float(m['mesh'].split()[0]) for m in load('n9_three_mesh/fig_n9_three_mesh_tm110.json')['meshes']),
+T180,VIII-C,higher-mode smallest-cell size in mm,0.25,i,data/n9_three_mesh/fig_n9_step3_two_mesh.json,minimum reported higher-mode mesh spacing,recompute from the committed numerical record,min(float(m['mesh'].split()[0]) for v in load('n9_three_mesh/fig_n9_step3_two_mesh.json').values() for m in v['meshes']),
+T181,VIII-C,single-pole smallest-cell size in mm,0.167,i,data/dl2_final_designs.csv,minimum realized dx_m,recompute from the committed numerical record,1000*min(r['dx_m'] for r in rows('dl2_final_designs.csv')),
+T182,VIII-C,original cell size in mm,0.5,i,data/dl2_final_designs.csv,maximum realized dx_m,recompute from the committed numerical record,1000*max(r['dx_m'] for r in rows('dl2_final_designs.csv')),
+T183,VIII-C,single-pole intermediate-cell size in mm,0.25,i,data/dl2_final_designs.csv,intermediate realized dx_m,recompute from the committed numerical record,1000*sorted(set(r['dx_m'] for r in rows('dl2_final_designs.csv')))[1],
 T184,VIII-C,largest square-cavity shift change under refinement in percent,<6,iii,sim/n9_three_mesh,,rerun the study with the parameters in its README,,
 T185,VIII-C,refined single-pole Q,2660,i,data/dl2_final_designs.csv,Q; dx_m=1/6000,maximum Q on the finest mesh,max(r['Q'] for r in rows('dl2_final_designs.csv')),
 T186,VIII-C,original target transmission in dB,-23,iii,sim/single_pole,,rerun the study with the parameters in its README,,
@@ -192,10 +192,10 @@ T190,VIII-C,TM110 mesh error-to-estimate ratio min,0.998,i,data/n9_three_mesh/fi
 T191,VIII-C,TM110 mesh error-to-estimate ratio max,1.004,i,data/n9_three_mesh/fig_n9_three_mesh_tm110.json,meshes[].rows[].rho,max over meshes and sampled durations,max(r['rho'] for m in load('n9_three_mesh/fig_n9_three_mesh_tm110.json')['meshes'] for r in m['rows']),
 T192,VIII-C,higher mesh error-to-estimate ratio min,0.997,i,data/n9_three_mesh/fig_n9_step3_two_mesh.json,meshes[].rows[].rho,min over meshes and sampled durations,min(r['rho'] for v in load('n9_three_mesh/fig_n9_step3_two_mesh.json').values() for m in v['meshes'] for r in m['rows']),
 T193,VIII-C,higher mesh error-to-estimate ratio max,1.006,i,data/n9_three_mesh/fig_n9_step3_two_mesh.json,meshes[].rows[].rho,max over meshes and sampled durations,max(r['rho'] for v in load('n9_three_mesh/fig_n9_step3_two_mesh.json').values() for m in v['meshes'] for r in m['rows']),
-T194,VIII-D,ring example mode Q,1682,iii,sim/n7_ring,,rerun the study with the parameters in its README,,Distributed broadband ring curves describe a different mode; the narrowband raw run metadata is not distributed.
-T195,VIII-D,ring error agreement with single-mode estimate in percent,<=1.3,iii,sim/n7_ring,,rerun the study with the parameters in its README,,
-T196,VIII-D,ring comparison duration range in decay times lower endpoint,1,iii,sim/n7_ring,,rerun the study with the parameters in its README,,
-T197,VIII-D,ring comparison duration range in decay times upper endpoint,5,iii,sim/n7_ring,,rerun the study with the parameters in its README,,
+T194,VIII-D,ring example mode Q,1682,i,data/n7_ring/curves.csv,"frequency, T, alphaT; Q>=500",Q = pi f T / alphaT; select the only mode with Q>=500,max(pi*r['frequency']*r['T']/r['alphaT'] for r in rows('n7_ring/curves.csv') if r['kind']=='resonance'),
+T195,VIII-D,ring error agreement with single-mode estimate in percent,<=1.3,i,data/n7_ring/curves.csv,ratio at Q>=500; original alphaT 1 to 5 grid,100 max abs(ratio-1); include the 81 requested samples from 1 to 5,100*max(abs(r['ratio']-1) for r in ring_mode()[:81]),The third pass incorrectly described this mode as absent from the distributed CSV.
+T196,VIII-D,ring comparison duration range in decay times lower endpoint,1,i,data/n7_ring/curves.csv,alphaT; first 81 high-Q samples,range of the original requested comparison grid,min(r['alphaT'] for r in ring_mode()[:81]),
+T197,VIII-D,ring comparison duration range in decay times upper endpoint,5,i,data/n7_ring/curves.csv,alphaT; first 81 high-Q samples,range of the original requested comparison grid,max(r['alphaT'] for r in ring_mode()[:81]),
 T198,VIII-D,replica amplitude retention used in illustration,0.9,iii,sim/n7_ring,,rerun the study with the parameters in its README,,
 T199,I,"earlier solver-paper optimized notch, short run dB",-46.1,iii,sim/numbers_recompute,,rerun the study with the parameters in its README,,External published comparison; its original simulation is outside this repository.
 T200,I,"earlier solver-paper optimized notch, doubled run dB",-35.0,iii,sim/numbers_recompute,,rerun the study with the parameters in its README,,External published comparison; its original simulation is outside this repository.
@@ -212,8 +212,8 @@ T210,VI-C,default extrapolation time rounded to whole ns,26,i,data/extrapolation
 T211,VI-C,default extrapolation time in decay units,0.1,i,data/extrapolation/settings.csv; data/table1/cavity_tm110_floor.json,default T_ns; B2.board_2.tau_s,convert ns to seconds and divide by decay time,crossing('default')*1e-9/load('table1/cavity_tm110_floor.json')['B2']['board_2']['tau_s'],
 T212,VI-C,TM110 sensitivity error percent at the default extrapolation time,0.51,i,data/extrapolation/settings.csv,default rungs[].epsilon_tm110,read the point nearest 26.3 ns and multiply by 100,"100*min(settings('default'),key=lambda r:abs(r['T_ns']-26.3))['epsilon_tm110']",
 T213,VI-C,band-normalized sensitivity error percent at the default time,<=0.83,i,data/extrapolation/settings.csv,default rungs[].epsilon_band,read the point nearest 26.3 ns and multiply by 100,"100*min(settings('default'),key=lambda r:abs(r['T_ns']-26.3))['epsilon_band']",
-T214,VI-C,extrapolated reflection error over the band in dB,<=0.02,iii,sim/extrapolation,,rerun the study described in its README,,The original full-band response comparison is not in the compact sensitivity sweep.
-T215,VI-C,extrapolated reflection phase error over the band in degrees,<=0.06,iii,sim/extrapolation,,rerun the study described in its README,,The original full-band response comparison is not in the compact sensitivity sweep.
+T214,VI-C,extrapolated reflection error over the band in dB,<=0.02,i,data/numbers_recompute/b1pf.json,P+F.s; per_bin.reference_s; all frozen frequencies,recompute from the committed numerical record,band_response_error(),
+T215,VI-C,extrapolated reflection phase error over the band in degrees,<=0.06,i,data/numbers_recompute/b1pf.json,P+F.s; per_bin.reference_s; all frozen frequencies,recompute from the committed numerical record,band_response_error(phase=True),
 T216,VI-C,first sampled direct-DFT one-percent time in microseconds,1.75,i,data/energy_stop_cavity_s11_gradient.csv,T_s; gradient_relative_error,"first sampled passing time, expressed in microseconds",min(r['T_s'] for r in rows('energy_stop_cavity_s11_gradient.csv') if r['gradient_relative_error']<=.01)*1e6,
 T217,VI-C,single-mode rule time in microseconds,1.74,i,data/table1/cavity_tm110_floor.json,B2.board_2.tau_s,6.6 times decay time in microseconds,6.6*load('table1/cavity_tm110_floor.json')['B2']['board_2']['tau_s']*1e6,
 T218,Abstract,shortening from the longer setting sweep in evaluations,33,i,data/extrapolation/settings.csv; data/table1/cavity_tm110_floor.json,sv_rel_1e-07 crossing; B2.board_2.tau_s,divide theoretical direct duration by sampled extrapolation duration,6.6*load('table1/cavity_tm110_floor.json')['B2']['board_2']['tau_s']*1e9/crossing('sv_rel_1e-07'),

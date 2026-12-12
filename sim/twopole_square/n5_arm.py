@@ -17,7 +17,9 @@ import time
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ROUND28 = HERE.parent / 'round28_results'
+ROUND28 = HERE.parent / 'two_pole_square'
+from _paths import inputs as _public_inputs
+_public_input = _public_inputs(['square-root'])
 
 
 def atomic_json(path, value):
@@ -173,7 +175,7 @@ def run(args):
     assert jax.__version__ == '0.10.2' and jax.default_backend() == 'gpu'
     frozen = json.loads((ROUND28 / 'frozen_r27.json').read_text())
     assert frozen['status'] == 'qualified'
-    assert not json.loads((ROUND28 / 'start/start_gate.json').read_text())['stop_required']
+    assert not json.loads((Path(_public_input('square-root')) / 'start/start_gate.json').read_text())['stop_required']
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     scene = build()

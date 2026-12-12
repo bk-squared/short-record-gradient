@@ -21,6 +21,8 @@ export MPLBACKEND=Agg
 
 `RFX_OPENEMS_COMMIT` records the source checkout used to build openEMS. Set it to the actual checkout revision;
 the value above is appropriate only if that is the source used. It is distinct from the binding version.
-Each command also needs `--openems-checkout software/openEMS` and `--rfx-checkout software/rfx-cavity`.
+The `sim/openems/o2_openems.py` commands also need `--openems-checkout software/openEMS` and `--rfx-checkout software/rfx-cavity`.
+The native-stopping and residue entry points import installed openEMS/CSXCAD bindings and need only
+the rfx comparison-source argument; they do not accept `--openems-checkout`.
 The former selects tutorial source, while the latter selects the external comparison helper.
 Neither argument installs the native libraries. Install those libraries and bindings before the Python packages.

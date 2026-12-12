@@ -41,6 +41,26 @@ the notch offsets are -1,0,1. Conductivity is held fixed when the permittivity i
 The reverse-AD comparison quoted in Section III-C has no retained small output in this distribution;
 these commands reproduce forward AD, not that separate comparison.
 
+## Reverse-mode AD comparison
+
+The five completed original reverse-mode comparisons are in `data/patch_reverse_ad.csv`.
+The text checker reconstructs the complex gradients and their relative difference rather than trusting the saved
+`relative_difference` column. The largest difference is 7.60455e-6 over one to four decay times.
+The source `x16_reverse.py` and `x16_common.py` are supplied. In the original CPU JAX 0.10.2 environment:
+
+```sh
+export PYTHONPATH="$PWD/software/rfx-patch"
+export REPRO_RFX_CHECKOUT=software/rfx-patch
+export JAX_PLATFORMS=cpu
+git -C software/rfx-patch rev-parse HEAD > software/main_commit.txt
+python sim/patch_notch_rfx/x16_reverse.py --main software/rfx-patch --records runs/patch --out runs/patch-reverse
+```
+
+`runs/patch` is the native patch acquisition root containing `frozen_bins.json`, `reference.npz` and `plain_*.{json,npz}`.
+The script requests all original simulation times; the retained result completed five, while later ones exceeded
+its original execution limit. The small numerical CSV is complete for the paper's one-to-four-decay-time comparison.
+
+
 ## Numeric settings in the supplied inputs
 
 These definitions identify the input locations; a solver output such as loaded Q is measured separately.

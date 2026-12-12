@@ -9,7 +9,9 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
 out=Path(__file__).resolve().parent
-root=Path(json.loads((out/'submission.json').read_text())['record_root'])
+from _paths import inputs as _public_inputs
+_public_input = _public_inputs(['results-root'])
+root=Path(_public_input('results-root'))
 frozen=json.loads((out/'frozen_r27.json').read_text())
 def zc(x):return complex(x['re'],x['im'])
 (root/'predictions').mkdir(exist_ok=True)

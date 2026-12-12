@@ -23,7 +23,7 @@ print('DEVICES', jax.devices(), 'JAX', jax.__version__, 'X64', jax.config.jax_en
 assert jax.__version__ == '0.10.2' and jax.default_backend() == 'gpu'
 wave = rs.make_pulse(); PULSE = dict(t_peak_s=float(wave.t0), tau_pulse_s=float(wave.tau), f0_hz=10e9, definition='GaussianPulse envelope centre t0 = cutoff*tau')
 Z0 = 50.
-DISK = np.load(HERE/'wall_mask.npy')
+DISK = np.load(HERE.parents[1]/'data/two_pole_circ_wall_mask.npy')
 DISK_INFO = rs.disk_mask()[1]
 assert np.array_equal(rs.disk_mask()[0], DISK), 'exported wall mask differs from this run\'s rasterization'
 

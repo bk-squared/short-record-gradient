@@ -79,6 +79,24 @@ def cavity_ratios():
     return result
 
 
+def numerical_audit(item):
+    return next(r['recomputed'] for r in load('numbers_recompute/checks.json')['items'] if r['item'] == item)
+
+
+def band_response_error(phase=False):
+    import cmath
+    data = load('numbers_recompute/b1pf.json')
+    unpack = lambda z: complex(z['real'], z['imag'])
+    ratios = [unpack(a)/unpack(b) for a, b in
+              zip(data['methods']['P+F']['s'], data['per_bin']['reference_s'])]
+    return max(abs(math.degrees(cmath.phase(z))) if phase else abs(20*math.log10(abs(z))) for z in ratios)
+
+
+def ring_mode():
+    return sorted((r for r in rows('n7_ring/curves.csv') if r['kind'] == 'resonance'
+                   and math.pi*r['frequency']*r['T']/r['alphaT'] >= 500), key=lambda r: r['T'])
+
+
 def matches(value, printed):
     operator = next((op for op in ('<=', '>=', '<', '>') if printed.startswith(op)), '')
     target = Decimal(printed[len(operator):])
@@ -102,7 +120,7 @@ def evaluate(expression):
                      cavity_ratios=cavity_ratios, crossing=crossing, root_error=root_error, median=statistics.median,
                      pi=math.pi, log=math.log, log10=math.log10, exp=math.exp, ceil=math.ceil,
                      min=min, max=max, abs=abs, len=len, set=set, next=next, range=range,
-                     str=str, float=float, sum=sum, sorted=sorted)
+                     str=str, float=float, complex=complex, sum=sum, sorted=sorted, ring_mode=ring_mode, numerical_audit=numerical_audit, band_response_error=band_response_error)
     return eval(expression, dict(__builtins__={}, **functions))
 
 

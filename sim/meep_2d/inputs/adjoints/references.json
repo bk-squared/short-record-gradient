@@ -1,0 +1,44 @@
+{
+  "meep_version": "1.34.0",
+  "numpy_version": "1.26.4",
+  "boards": [
+    {
+      "q_d": 300,
+      "reference": {
+        "theta": 0.5,
+        "J": 12474.784807450389,
+        "E_re": 32.460212168383926,
+        "E_im": 106.8696375657459,
+        "forward_end": 106680.25,
+        "forward_source_end": 1642.0184326171875,
+        "requested_T": null,
+        "decay_by": 1e-11,
+        "adjoint": 7567.068026022229,
+        "adjoint_end": 100695.25,
+        "adjoint_source_end": 5227.71142578125,
+        "wall_s": 8.93514870502986
+      },
+      "meep_version": "1.34.0",
+      "numpy_version": "1.26.4"
+    },
+    {
+      "q_d": 1000,
+      "reference": {
+        "theta": 0.5,
+        "J": 138620.37391787747,
+        "E_re": 108.96028248881659,
+        "E_im": 356.01689673080796,
+        "forward_end": 351960.25,
+        "forward_source_end": 1642.0184326171875,
+        "requested_T": null,
+        "decay_by": 1e-11,
+        "adjoint": 84083.77568493513,
+        "adjoint_end": 313635.25,
+        "adjoint_source_end": 5227.70361328125,
+        "wall_s": 28.381028568954207
+      },
+      "meep_version": "1.34.0",
+      "numpy_version": "1.26.4"
+    }
+  ]
+}

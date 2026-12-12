@@ -7,15 +7,26 @@ Use rfx `4c7bbf2`. Use [the rfx environment](../../environments/rfx.md), JAX 0.1
 After the square-filter qualification, the nominal command for an over-coupled start is:
 
 ```sh
+export PYTHONPATH="$PWD/software/rfx-design"
+export REPRO_RFX_CHECKOUT=software/rfx-design
 export N5_GPU=1
 export RFX_SOURCE_SHA=4c7bbf2fb07ca139ed470b1353164e48cfa6386d
-python sim/twopole_square/n5_arm.py --record A1 --start over --factor 0.4 --out runs/alternative-start --rfx-checkout software/rfx-design
+python sim/twopole_square/n5_arm.py --record A1 --start over --factor 0.4 --out runs/alternative-start --square-root runs/square
 ```
 
-This is conditional on the missing `two_pole_square/frozen_r27.json` and the original qualification layout.
-`n5_arm.py` still refers to the original square-study directory name, so the above is not a verified standalone command.
+The qualification is distributed. First run the square-filter start calculation; `--square-root` names its output root.
+This sequence has been checked by reading its inputs and writers; native execution remains unverified.
 `n5_continue.py` resumes saved optimizer states; `n5_eval.py` evaluates long responses; `n5_ends.py` reduces last-ten-iteration means.
 Do not use `--kill-after` for a normal run: it is an interrupted-run test. `--evaluations` limits how many iterations are performed in one invocation.
+
+## Restored square-study dependency
+
+The qualified input and reference iterations are now in `../two_pole_square/`.
+First run that folder's start command, which writes `runs/square/start/start_gate.json`.
+Pass `--square-root runs/square` to `n5_arm.py` and `n5_continue.py`; the argument names the regenerated start gate.
+The frozen input remains the distributed qualification. `iterations_A1.csv` and `iterations_B.csv` are the
+original numerical reference paths used by `n5_eval.py`. The continuation keeps its own initial design and step size.
+
 
 ## Required inputs
 
@@ -35,3 +46,7 @@ The retained outputs are `data/twopole_square/n5_table.csv`, `n5_ends_80.csv` an
 The current public scripts need the original prepared square-filter inputs before this comparison can be regenerated. Last-ten-iteration means are not interchangeable with a final single iterate.
 
 One continuation specification requests one RTX A6000 GPU, 4 CPU cores, 16 GiB RAM and 12 GiB scratch, with a two-hour limit. Total measured wall time was not recorded.
+
+The commands select installed rfx `4c7bbf2` through `PYTHONPATH` pointing to
+`software/rfx-design`. `REPRO_RFX_CHECKOUT` supplies that source tree to geometry helpers
+imported after argument parsing; these entry points do not accept `--rfx-checkout`.

@@ -16,6 +16,15 @@ The acquisition is [cavity_rfx](../cavity_rfx/README.md); the additional manifes
 `g2_round10.py` reduces the patch; `mm_round17.py` and `mm_round18.py` inspect fitted poles on multiple structures.
 Those modules retain original collection-layout dependencies. A complete fresh-clone native-input sequence is not established.
 
+## Restored small reference inputs
+
+The earlier frozen bins, patch step gate and reference metadata, Meep identification and selected law CSVs
+are restored under `round8_results/`, `round10_results/`, `round14_results/`, `round15_results/`,
+`round16_results/` and `round5_results/` at the paths the reductions read.
+These are numerical inputs, with execution metadata removed. They do not replace the native `modes.npz`
+arrays expected by the later reductions. Those arrays remain excluded.
+
+
 ## Required inputs
 
 | Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |

@@ -37,6 +37,10 @@ export OPENBLAS_NUM_THREADS=4
 `--rfx-checkout` supplies the selected source checkout to helpers that load tutorials or cross-validation inputs.
 It is inherited by child Python processes through `REPRO_RFX_CHECKOUT`.
 Importing an installed rfx package does not replace this source input.
+Some entry points parse their own arguments before importing these helpers and do not accept
+`--rfx-checkout`. For those commands set `REPRO_RFX_CHECKOUT` as shown in the folder README,
+and select the installed rfx revision separately with `PYTHONPATH`. A source path alone does not
+change a package already imported in that interpreter.
 
 The later identification uses public rfx revision `b56d5abaa7`. Its `rfx/ringdown/__init__.py`
 SHA-256 is `3d95a786666585b72cc550766dd94c1e7013dd34f19791ee1f7ef00d7a55c934`, exactly the

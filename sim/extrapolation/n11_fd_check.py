@@ -173,7 +173,7 @@ def run(args):
     """Read original records only, saving P 55,156 before the other 17 cells."""
     import jax
     jax.config.update('jax_enable_x64', True)
-    with (BASE/'round36_pencilad/arm_a.csv').open() as stream:
+    with (BASE.parent/'data/round36_pencilad/arm_a.csv').open() as stream:
         cells = cell_order(list(csv.DictReader(stream)))
     if len(cells) != 18 or len({(r['steps'], r['channels']) for r in cells}) != 18:
         raise ValueError('18 distinct stored cells are required')
@@ -182,7 +182,7 @@ def run(args):
         if not path.is_file():
             raise FileNotFoundError(f'not found: {path}')
     plan = json.loads((args.inputs/'plan.json').read_text())
-    with (BASE/'round35_extrapfd/arm_x.csv').open() as stream:
+    with (BASE.parent/'data/round35_extrapfd/arm_x.csv').open() as stream:
         bin_index = int(next(csv.DictReader(stream))['bin_index'])
     frequencies = np.loadtxt(args.inputs/'bins_hz.txt')[[bin_index]]
     gates = json.loads((BASE/'round36_pencilad/gates.json').read_text())['rows']

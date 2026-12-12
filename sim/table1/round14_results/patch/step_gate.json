@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "fd_gate_passed": true,
+  "linewidth_gate_passed": true,
+  "h": 0.0004965611558424885,
+  "h_half": 0.00024828057792124425,
+  "fd_relative_difference": 0.00014975797881281025,
+  "noise_floor": 0.00014975797881281025,
+  "noise_floor_definition": "|g_h-g_h/2| / |g_h/2|",
+  "max_h_shift_halfwidths": 0.009600111837992848,
+  "shifts": [
+    {
+      "label": "h_plus",
+      "halfwidths": 0.009598619538699421,
+      "pole": {
+        "frequency_hz": 2422602000.3603415,
+        "alpha_per_s": 377855455.8302754,
+        "tau_s": 2.6465146514893214e-09,
+        "Q": 20.142169524006047,
+        "window_s": [
+          5.78594167996e-09,
+          1.14898132652e-08
+        ],
+        "window_steps": [
+          141,
+          281
+        ],
+        "poles": 29
+      }
+    },
+    {
+      "label": "h_minus",
+      "halfwidths": 0.009600111837992848,
+      "pole": {
+        "frequency_hz": 2423757050.5679,
+        "alpha_per_s": 378172833.39520484,
+        "tau_s": 2.644293591959215e-09,
+        "Q": 20.13486076138416,
+        "window_s": [
+          5.82696986156e-09,
+          1.15308347261e-08
+        ],
+        "window_steps": [
+          142,
+          282
+        ],
+        "poles": 30
+      }
+    },
+    {
+      "label": "half_plus",
+      "halfwidths": 0.004800178402855379,
+      "pole": {
+        "frequency_hz": 2422890688.2075315,
+        "alpha_per_s": 377934722.2050643,
+        "tau_s": 2.6459595830874947e-09,
+        "Q": 20.140344719091022,
+        "window_s": [
+          5.78593997643e-09,
+          1.14898098823e-08
+        ],
+        "window_steps": [
+          141,
+          281
+        ],
+        "poles": 29
+      }
+    },
+    {
+      "label": "half_minus",
+      "halfwidths": 0.004800137874783353,
+      "pole": {
+        "frequency_hz": 2423468270.5014625,
+        "alpha_per_s": 378093646.42542046,
+        "tau_s": 2.6448474060704734e-09,
+        "Q": 20.13667827215695,
+        "window_s": [
+          5.82697157812e-09,
+          1.15308381229e-08
+        ],
+        "window_steps": [
+          142,
+          282
+        ],
+        "poles": 30
+      }
+    }
+  ],
+  "gradient_h": [
+    -2.0870620454990423,
+    -19.517783167821406
+  ],
+  "gradient_half": [
+    -2.0867925260175553,
+    -19.520710826889957
+  ],
+  "ladder_step": "h (declared selected step); h/2 used only for gate and floor"
+}

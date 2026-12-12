@@ -496,12 +496,12 @@ def run(args):
     form = os.environ.get('N11_RN_FORM')
     choose_form(form)
     divisors = choose_step_divisors(os.environ.get('N11_RN_STEP_DIVISORS'))
-    with (BASE/'round36_pencilad/arm_a.csv').open() as stream:
+    with (BASE.parent/'data/round36_pencilad/arm_a.csv').open() as stream:
         cells = cell_order(list(csv.DictReader(stream)))
     if len(cells)!=18 or len({(c['steps'],c['channels']) for c in cells})!=18:
         raise ValueError('18 distinct stored cells required')
     plan = json.loads((args.inputs/'plan.json').read_text())
-    with (BASE/'round35_extrapfd/arm_x.csv').open() as stream:
+    with (BASE.parent/'data/round35_extrapfd/arm_x.csv').open() as stream:
         xs = list(csv.DictReader(stream))
     bin_index = int(xs[0]['bin_index'])
     f = np.loadtxt(args.inputs/'bins_hz.txt')[[bin_index]]

@@ -6,8 +6,7 @@ Use rfx `7ae9716`/JAX 0.10.2/NumPy 2.4.6 for the patch; openEMS 0.37.0/CSXCAD 0.
 
 The order is: acquire the patch reference and tangent (rfx) or nominal and perturbed tutorial responses (openEMS), identify the pole and excitation peak, then reduce the raw and delayed-start error ratios.
 `n2_rfx_patch.py` and `n2_openems_patch.py` perform the acquisitions; `n2_analyse.py` reduces both and the Meep timing rows.
-They read original comparison and tutorial metadata through N2_ROOT and N2_COMMON. Those prepared trees and the exact
-fitted-derivative module used by the analysis are not distributed, so no complete clean-clone command is available.
+They read original comparison and tutorial metadata through N2_ROOT and N2_COMMON. The native comparison trees are produced by those acquisitions. The small tutorial comparison and law inputs are supplied; the exact fitted-derivative module is prepared from an existing public rfx file below.
 The reduced Meep timing rows and openEMS minima can be checked without a solver:
 
 ```sh
@@ -48,3 +47,54 @@ An original command can override a default. The commands above state the setting
 | `STORED_TUTORIAL_GRID_HZ` | `2435000000.0` | [`n2_openems_patch.py:25`](n2_openems_patch.py#L25) |
 | `STORED_TUTORIAL_DEPTH_DB` | `-26.880693` | [`n2_openems_patch.py:26`](n2_openems_patch.py#L26) |
 | `RUNGS` | `(1.5, 2, 3, 4, 5, 6)` | [`n2_route_d.py:22`](n2_route_d.py#L22) |
+
+## Exact differentiated-fit module
+
+The original `frozen_ringdown_jax.py` is public rfx `f5271ac350:rfx/_ringdown_jax.py`.
+Its bytes are also identical in the patch acquisition checkout at `7ae9716` and the design checkout at `4c7bbf2`.
+With `software/rfx-patch` at that documented patch revision and an existing `runs/residue` acquisition root:
+
+```sh
+cp software/rfx-patch/rfx/_ringdown_jax.py runs/residue/frozen_ringdown_jax.py
+export N2_ROOT=runs/residue
+```
+
+This preserves the exact frozen implementation. It is supplied by the external public solver checkout instead of
+copying its original issue/run comments into this distribution. `n2_analyse.py` retains the precision-identity check
+before importing it. This closes the module preparation, while the historical native comparison inputs still require
+regeneration or an unavailable original receipt.
+
+## Comparison preparation and direct chain
+
+From the repository root, prepare only copies of the supplied numerical comparisons:
+
+```sh
+mkdir -p runs/residue/comparators
+cp data/patch_law.csv data/openems_law.csv data/meep_law_round5.csv data/meep_law_round6_q3000.csv runs/residue/comparators/
+cp software/rfx-patch/rfx/_ringdown_jax.py runs/residue/frozen_ringdown_jax.py
+export N2_ROOT=runs/residue
+export N2_COMMON=sim/n2_residue_term/inputs
+export N2_ACQUISITION=software/rfx-patch
+export JOB_ID=local
+```
+
+In their respective GPU-rfx and openEMS environments:
+
+```sh
+export RFX_OPENEMS_COMMIT=2000574e8785667a4ad107ad32a304a5034d872a
+python sim/n2_residue_term/n2_rfx_patch.py --out runs/residue/rfx --rfx-checkout software/rfx-patch
+python sim/n2_residue_term/n2_openems_patch.py --out runs/residue/openems --rfx-checkout software/rfx-patch
+```
+
+In the separate CPU float64 identification environment:
+
+```sh
+export PYTHONPATH="$PWD/software/rfx-identification"
+export JAX_PLATFORMS=cpu
+export JAX_ENABLE_X64=true
+python sim/n2_residue_term/n2_analyse.py runs/residue
+```
+
+The small original tutorial reference is under `inputs/round14_results/comparator/`.
+The analysis first checks both acquisition comparators and refuses downstream calculations on a failure.
+This is a source-complete direct chain by inspection; native solver execution has not been performed here.

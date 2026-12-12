@@ -13,15 +13,21 @@ JAX 0.10.2, float32 and a CUDA GPU. The original cavity replay allocation was 10
 10 GiB scratch and a 24-hour limit; measured wall time and processor model were not recorded.
 Other replay cases had their own memory bounds. A limit is not a measured runtime.
 
-After acquiring `runs/case1/reference.npz` and `meta.json` with
-[native_stops](../native_stops/README.md), the single-case replay command is:
+After the case-1 acquisition and CPU reduction in
+[native_stops](../native_stops/README.md), `runs/native-case1` contains `reference.npz`,
+`meta.json` and `identification.json`. The first two are written by `n1_case1_rfx.py`;
+`n1_analyse.py` writes the identification metadata read by the replay. In the CPU
+identification environment, the single-case replay command is:
 
 ```sh
+export PYTHONPATH="$PWD/software/rfx-identification"
+mkdir -p runs/n1-native-stops
+cp -a runs/native-case1 runs/n1-native-stops/case1
 export JOB_ID=local
 export JAX_PLATFORMS=cpu
 export JAX_ENABLE_X64=true
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
-python sim/n6_stop_rule/n6_replay.py --record n1-case1 --work-root runs --cache-root runs/stop-cache --out runs/stop-replay --memory-gib 88 --n6-rule-revision-1 b56d5abaa7 --rfx-checkout software/rfx-design
+python sim/n6_stop_rule/n6_replay.py --record n1-case1 --work-root runs --cache-root runs/stop-cache --out runs/stop-replay --memory-gib 88 --n6-rule-revision-1 b56d5abaa7 --s11-analyse-input-1 "$PWD/runs"
 ```
 
 The root must use the record layout read by `n6_replay.load_record`, not an arbitrary folder containing an NPZ.
@@ -39,7 +45,7 @@ accepted time and sensitivity error. Compare its selected `epsilon_g` and `T_sto
 | `--out` | New replay or optimizer result directory | Current command | Current scripts | `runs/stop-replay` |
 | `--memory-gib` | Actual maximum host memory available for identification | Resource setting | Not applicable | `88` |
 | `--n6-rule-revision-1` | Public identification-source revision; checksum also checked | External checkout | `b56d5abaa7` | `b56d5abaa7` |
-| `--rfx-checkout` | Acquisition source used by imported scene helpers | External checkout | `4c7bbf2` for case1 | `software/rfx-design` |
+| `PYTHONPATH` | Installed pole-identification package for replay | External checkout | CPU `b56d5abaa7` | `software/rfx-identification` |
 | `--worker-python` | Python executable in the separate CPU identification environment | Environment installation | JAX 0.10.2 and rfx `b56d5abaa7` | `software/identify-env/bin/python` |
 | `--worker-pythonpath` | Search path containing the identification checkout and these helpers | Environment setup | Same identification source | `software/rfx-identification:sim/n6_stop_rule:sim` |
 | `--n6-partb-input-1` | Output root for the earlier square-filter optimizer | Current driver | Current scripts | `runs/stop-optimizer` |
@@ -59,6 +65,32 @@ based on the preceding pole estimate and rechecks the accepted response. A succe
 Compare accepted duration, error, total steps and end poles using the same reference definition; the original
 square-filter data cannot verify the newer single-pole path's 0.44 step fraction.
 
+## Single-pole path with changing loss
+
+The original single-pole implementation is now supplied as `a5_run.py`, `a5_worker.py` and the `a5b_*` modules.
+Use `--scene round23`; the default `round28` selects the earlier square-filter study.
+It differentiates sixteen insert permittivities and the loss parameter, using the supplied initial design
+`sim/single_pole/inputs/frozen.json`. The rule selects simulation time from the identified pole.
+
+In the acquisition GPU environment, set `RFX_SOURCE_SHA` to public rfx `4c7bbf2`; use a separate CPU interpreter
+with public identification `b56d5abaa7`. Every invocation takes:
+
+```text
+python sim/n6_stop_rule/a5_run.py --scene round23 --mode MODE --root runs/rule-single
+  --a5-run-input-1 runs/rule-single --a5b-run-input-1 runs/rule-square --a5b-run-input-2 runs/rule-single
+  --rfx-checkout software/rfx-design --worker-python CPU_PYTHON
+  --worker-pythonpath software/rfx-identification:sim/n6_stop_rule --memory-gib MEMORY_GIB
+```
+
+`CPU_PYTHON` is the separate CPU environment's Python executable; `MEMORY_GIB` describes actual allocated memory.
+Run `smoke` (32 GiB), `plumb` (32 GiB), `step0` (96 GiB), then `R0` (96 GiB).
+The continuation modes `R`, `L`, `F` require the memory computed from `step0/step0.json`, not an arbitrary smaller limit.
+Run `a5_read.py --scene round23 --root runs/rule-single --out runs/rule-single/read` afterward.
+The required relocated arguments name the default output root and the two legacy scene-output roots; they are not calibration files.
+This source snapshot restores the implementation, but its committed numerical R/L/F outputs were not found.
+The 0.44 time-step fraction and path-accuracy claims therefore remain solver-only checks.
+
+
 ## Numeric settings in the supplied inputs
 
 These definitions identify the input locations; a solver output such as loaded Q is measured separately.
@@ -75,3 +107,8 @@ An original command can override a default. The commands above state the setting
 | `STEP4_IDENTIFICATIONS` | `4` | [`n6_rule.py:26`](n6_rule.py#L26) |
 | `BASEBAND_MAX` | `400000000.0` | [`n6_rule.py:27`](n6_rule.py#L27) |
 | `BASEBAND_OFFSET` | `200000000.0` | [`n6_rule.py:28`](n6_rule.py#L28) |
+
+The imported `s11_analyse` DFT helper consumes `--s11-analyse-input-1` before the entry point's
+arguments. `"$PWD/runs"` is the absolute acquisition root: cavity and patch acquisitions write below it.
+These commands import only its transform functions and do not open this root; the native input paths
+remain those of the command's configuration or record loader.

@@ -13,7 +13,9 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 import r32_common as cm
 from r32_tables_core import predict, zc  # noqa: E402  (verbatim copy of r29_tables.predict / zc)
 
-sub = json.loads((HERE/'submission.json').read_text()); root = Path(sub['record_root'])/'phases'
+from _paths import inputs as _public_inputs
+_public_input = _public_inputs(['results-root'])
+root = Path(_public_input('results-root'))/'phases'
 PH_O = sys.argv[1] if len(sys.argv) > 1 else 'scan_openems'; PH_R = sys.argv[2] if len(sys.argv) > 2 else 'scan_rfx'
 PH_M = sys.argv[3] if len(sys.argv) > 3 else None  # explicit opt-in preserves existing outputs
 IDEAL = {1.0: 1.237, 1.5: .500, 2.0: .172, 3.0: .025}

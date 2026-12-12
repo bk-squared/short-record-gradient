@@ -161,7 +161,8 @@ def identify_window(y, dt, te, alpha0, bounds, centre, out, label, full_band=Fal
         del win
         env = dict(os.environ, PYTHONPATH=os.environ['N9_IDENT_PYTHONPATH'])
         command = [sys.executable, str(Path(__file__).resolve()), '--worker-input', str(path),
-                   '--worker-output', str(target), '--dt', str(dt), '--freq-max', str(12e9 if full_band else BASEBAND_HZ)]
+                   '--worker-output', str(target), '--n9-analyse-revision-1', IDENT_SHA,
+                   '--n9-analyse-revision-2', SCENE_SHA, '--dt', str(dt), '--freq-max', str(12e9 if full_band else BASEBAND_HZ)]
         if full_band:
             command.append('--full-band')
         subprocess.run(command, env=env, check=True)
@@ -182,8 +183,10 @@ def select_pole(result, expected_if, alpha0, centre):
     return dict(status='selected', **candidates[0], physical_frequency_hz=centre+candidates[0]['frequency_hz'])
 
 
-def noise_targets(root=Path(_public_input('n9-analyse-input-3'))):
+def noise_targets(root=None):
     'Numerical simulation or post-processing.'
+    if root is None:
+        root = Path(_public_input('n9-analyse-input-3'))
     table = np.array([[[2.022,1.975,2.012,1.039,1.744],
                        [1.563,1.491,1.793,.9401,1.447]],
                       [[4.077,4.813,5.085,2.087,4.673],

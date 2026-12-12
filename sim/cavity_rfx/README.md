@@ -31,9 +31,8 @@ The figures reconstruct the acquisition grid from `data/cavity_bins_{1,2}.json` 
 For the cavity error-to-estimate ratios, compare to 0.02 absolute ratio in the one-to-eight-decay-time range;
 check that the repeat-run floor and reference difference remain below the reported truncation errors.
 
-The board-1 analysis includes a historical correction not fully represented by this generic acquisition/analysis pair;
-this repository cannot guarantee exact regeneration of `H_board1_h_tables.json` from it. Likewise the exact generator of
-`data/d1_tm110_gradients.csv`, the Fig. 7 extrapolation curve, is absent. The corrected pencil comparison of Section VI-D
+The historical board-1 correction is represented by the supplied analysis/status code, described below.
+The D1 CSV generator and its small numerical inputs are now supplied and checked byte for byte. The corrected pencil comparison of Section VI-D
 is [the extrapolation study](../extrapolation/README.md), not the predecessor CSV.
 
 The `e1_*`, `e2_*` and `e4_*` modules provide scene construction, plain and completed DFTs and tangent reconstruction;
@@ -57,6 +56,27 @@ loss specified at 9.5 GHz, 50 ohm wire port at (6,7.5,0) mm and three field prob
 `h_run.py` selects wire lengths 1.0 and 0.5 mm, dielectric-Q inputs 4758.567 and 8402.165,
 and the union of 5–25 ns and 0.1, 0.2, 0.5 decay times for completion.
 The loaded Q and realized dielectric loss are measured outputs, not those dielectric-Q input values.
+
+## D1 numerical reduction
+
+The original per-simulation-time pole, residue and sensitivity JSONs are in `data/d1_inputs/`.
+They are numerical reductions, not time-domain samples. On a copy of that directory:
+
+```sh
+cp -R data/d1_inputs runs/d1
+python sim/cavity_rfx/d1_summarize.py --inputs runs/d1
+cmp runs/d1/gradients_and_witness.csv data/d1_tm110_gradients.csv
+```
+
+Create `runs/` first. The five CSV calculations are the original reduction; report and working-note output was removed.
+`tools/regenerate.py --check` performs this reduction in a temporary directory and checks every byte.
+The board-1 analysis correction is already in `h_analyse.py`: `product_status` preserves explicitly unavailable
+product results, `declaration_tables` writes all five tables, and `--source` separates acquisition and analysis.
+For the historical board-1 input, the `--product-not-run` option takes the step count and the exact saved status string
+as required by the script; a fresh acquisition must use its actual status. The original missing product calculation
+was a memory refusal, not a fabricated numerical result.
+The remaining historical D1 native replay loads a checksum-pinned diagnosis file containing private machine paths;
+it cannot be sanitized while retaining that checksum. Raw response arrays are excluded.
 
 ## Numeric settings in the supplied inputs
 

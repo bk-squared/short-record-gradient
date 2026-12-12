@@ -87,7 +87,7 @@ def identify_window(y, dt, te, alpha0, bounds, centre, out, label, full_band=Fal
         del win
         env = dict(os.environ, PYTHONPATH=os.environ['N9_IDENT_PYTHONPATH'])
         command = [sys.executable, str(Path(__file__).resolve()), '--worker-input', str(path),
-                   '--worker-output', str(target), '--dt', str(dt), '--freq-max', str(12e9 if full_band else BASEBAND_HZ)]
+                   '--worker-output', str(target), '--n3-reference-ident-sha', IDENT_SHA, '--dt', str(dt), '--freq-max', str(12e9 if full_band else BASEBAND_HZ)]
         if full_band:
             command.append('--full-band')
         subprocess.run(command, env=env, check=True)
