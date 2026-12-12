@@ -31,7 +31,7 @@ def main():
     ax_t.fill_between(t[m], 0, env_g[m], color=C_G, alpha=0.18, lw=0)
     ax_t.fill_between(t[m], 0, env_v[m], facecolor="none", edgecolor=C_V, hatch="////", lw=0)
     ax_t.axvline(T, color=C_REF, lw=0.8, ls="--")
-    ax_t.text(T + 0.1, 1.02, "run ends at $T$\n($S$ within 1 %)", fontsize=7.2, va="top")
+    ax_t.text(T + 0.1, 1.02, "simulation ends at $T$\n($S$ within 1 %)", fontsize=7.2, va="top")
     ax_t.annotate("lost from $\\partial S/\\partial p$", xy=(5.0, 0.10), xytext=(7.75, 0.48), fontsize=7, color=C_G,
                   ha="right", va="center", arrowprops=dict(arrowstyle="->", lw=0.6, color=C_G))
     ax_t.annotate("lost from $S$", xy=(4.75, 0.004), xytext=(7.75, 0.25), fontsize=7, color=C_V, ha="right", va="center",

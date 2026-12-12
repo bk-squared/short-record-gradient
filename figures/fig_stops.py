@@ -62,9 +62,9 @@ def main():
             ax[1].plot(p["aT"], p["late"], MARK[p["solver"]], ms=3.6, mew=0.8, mec="0.25", mfc="white", zorder=3)
     ax[1].axhline(1.0, color="k", lw=0.6, zorder=1)
     ax[0].set_xlim(0, 16); ax[0].set_xticks(range(0, 17, 2)); ax[0].set_ylim(2e-6, 1.6)
-    ax[0].set_ylabel(r"Sensitivity error $\epsilon_g$ at the stop")
+    ax[0].set_ylabel(r"Sensitivity error $\epsilon_g$")
     ax[1].set_ylim(0.85, 1.85); ax[1].set_yticks([1.0, 1.25, 1.5, 1.75])
-    ax[1].set_ylabel(r"$\epsilon_g$ / estimate (3)"); ax[1].set_xlabel(r"$\alpha T$ at the stop")
+    ax[1].set_ylabel(r"$\epsilon_g$ / estimate (3)"); ax[1].set_xlabel(r"Stopping time $\alpha T$")
     ax[1].text(7.9, 1.62, r"patch, $Q\approx20$", fontsize=7, ha="left", va="center")
     ax[1].text(7.9, 1.13, r"patch, against estimate (6)", fontsize=7, ha="left", va="center", color="0.25")
     first = ax[0].legend(handles=color_handles([(COL[k], KIND[k]) for k in ("signal", "energy", "dft")]), loc="lower left",

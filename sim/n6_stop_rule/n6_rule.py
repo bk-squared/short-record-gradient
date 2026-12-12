@@ -80,7 +80,7 @@ def _check_rfx():
 
 
 def mixer_for_read_frequencies(read_frequencies):
-    """Return part (b)'s centre, refusing a span greater than 0.2 GHz."""
+    """Return the band centre of the design-loop study, refusing a span greater than 0.2 GHz."""
     frequencies = np.asarray(read_frequencies, dtype=float)
     if (frequencies.ndim != 1 or not frequencies.size
             or not np.all(np.isfinite(frequencies)) or np.any(frequencies <= 0)):
@@ -260,10 +260,10 @@ def _replay(record, dt, source_end, read_frequencies, channels, max_steps):
 
 
 def next_length(previous_alpha_id, factor=1.05, *, recent_alpha_ids=(), start_alpha=None):
-    """Return seconds for part (b), with chronological prior estimates as fallback.
+    """Return the simulation time of the next design in seconds, with earlier estimates as fallback.
 
     None and NaN mean undefined. With no defined history, the start design
-    uses 6.64/start_alpha without factor, as specified by change 2.
+    uses 6.64/start_alpha without the factor.
     """
     if not math.isfinite(factor) or factor <= 0:
         raise ValueError("factor must be positive and finite")

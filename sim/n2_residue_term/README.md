@@ -1,0 +1,50 @@
+# Excitation timing and the residue contribution
+
+Section IV-B corrects the late start of a resonant response using the pulse-envelope peak. Sections II and III also use the openEMS tutorial minimum and its record cutoff.
+
+Use rfx `7ae9716`/JAX 0.10.2/NumPy 2.4.6 for the patch; openEMS 0.37.0/CSXCAD 0.7.0 for the tutorial patch; and separate CPU float64 rfx `b56d5abaa7` for identification. The Meep reduced rows use Meep 1.34.0 and NumPy 1.26.4. See [the environments](../../environments/README.md).
+
+The order is: acquire the patch reference and tangent (rfx) or nominal and perturbed tutorial responses (openEMS), identify the pole and excitation peak, then reduce the raw and delayed-start error ratios.
+`n2_rfx_patch.py` and `n2_openems_patch.py` perform the acquisitions; `n2_analyse.py` reduces both and the Meep timing rows.
+They read original comparison and tutorial metadata through N2_ROOT and N2_COMMON. Those prepared trees and the exact
+fitted-derivative module used by the analysis are not distributed, so no complete clean-clone command is available.
+The reduced Meep timing rows and openEMS minima can be checked without a solver:
+
+```sh
+python tables/text_values.py
+```
+
+Run from the repository root. This writes standard output only.
+
+## Required inputs
+
+| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
+|---|---|---|---|---|
+| `--out` | New acquisition or reduction directory | Current command | Matching solver | `runs/residue` |
+| `root` of `n2_analyse.py` | Prepared nominal/perturbed record roots and original comparison metadata | Original preparation | Same solver versions | `runs/residue-inputs` |
+| `--input-root`, `--n2-route-d-input-1` | Raw record root | Patch acquisition | Same source | `runs/residue-inputs` |
+| `--analysis`, `--n2-route-d-input-2` | Original pole/residue analysis JSON | `n2_analyse.py` | Same identification | `runs/residue-analysis.json` |
+| `--output`, `--n2-route-d-input-3` | New alternative-reduction directory | Current command | Current scripts | `runs/residue-alternative` |
+| `--record`, `--n2-cause-check-input-2` | Native openEMS port record NPZ | `openems/o2_openems.py` | openEMS 0.37.0 | `runs/openems-patch/nominal/port_record.npz` |
+| `--n2-cause-check-stored-reference` | Earlier reference and comparison metadata | Original preparation | Same openEMS | `runs/openems-patch` |
+| `--root`, `--n2-stopstep-input-1` | Original openEMS stop study with native records | `n2_openems_patch.py` | Same source | `runs/residue-openems` |
+| `--n2-stopstep-input-2` | New equal-cutoff reduction directory | Current command | Current scripts | `runs/residue-stopstep` |
+
+## Comparison and limitations
+
+The numerical records are `data/n2_residue_term/meep_rows.json`, `openems/law_at_dips.csv` and `openems/stopstep/stopstep.csv`. Compare the measured error divided by the delayed-start prediction, not the original single-mode prediction. The Meep alpha t_peak values 0.0175,0.0524,0.1745 are checked in `tables/text_values.py`.
+
+N2_ACQUISITION selects the matching rfx source tree, N2_ROOT the prepared study, N2_COMMON its original shared acquisitions, and JOB_ID=local labels outputs. Merely setting those variables to this repository does not supply the missing original comparison artifacts. Complete local acquisition commands remain incomplete.
+
+The retained CPU analysis specification requests 8 cores, 16 GiB RAM, 2 GiB scratch and a one-hour limit. Acquisition processor/GPU model and total measured wall time were not recorded there.
+
+## Numeric settings in the supplied inputs
+
+These definitions identify the input locations; a solver output such as loaded Q is measured separately.
+An original command can override a default. The commands above state the settings for the documented calculation.
+
+| Definition | Value | File and line |
+|---|---|---|
+| `STORED_TUTORIAL_GRID_HZ` | `2435000000.0` | [`n2_openems_patch.py:25`](n2_openems_patch.py#L25) |
+| `STORED_TUTORIAL_DEPTH_DB` | `-26.880693` | [`n2_openems_patch.py:26`](n2_openems_patch.py#L26) |
+| `RUNGS` | `(1.5, 2, 3, 4, 5, 6)` | [`n2_route_d.py:22`](n2_route_d.py#L22) |

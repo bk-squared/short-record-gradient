@@ -1,6 +1,7 @@
 """Reproduction figure script."""
 import csv, json, os
 import numpy as np
+from _cavity_bins import resonance_index
 import matplotlib.pyplot as plt
 from ieee_style import use_pubstyle, COL_W, SOLVER_MARK, LEGEND_FS
 
@@ -19,8 +20,7 @@ def main():
     t = json.load(open(os.path.join(DATA, "H_board2_h_tables.json")))
     T, e = [], []
     for rc, re_ in zip(t["H-c"]["rows"], t["H-e"]["rows"]):
-        r = np.array(re_["H_e"]["ratio"][0])
-        i = int(np.argmin(r))
+        i = resonance_index(2, re_["H_e"]["bin_indices"])
         T.append(rc["T_s"] * 1e9)
         e.append(re_["H_e"]["per_bin_gradient_error"][0][i])
     m = SOLVER_MARK["rfx"]

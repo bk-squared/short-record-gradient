@@ -1,6 +1,7 @@
 """Reproduction figure script."""
 import csv, json, os
 import numpy as np
+from _cavity_bins import resonance_index
 import matplotlib.pyplot as plt
 from ieee_style import use_pubstyle, COL_W, panel_label, SOLVER_MARK, LEGEND_FS, solver_handles, color_handles
 
@@ -18,7 +19,7 @@ def cavity_tm110():
     for b in (1, 2):
         t = json.load(open(os.path.join(DATA, f"H_board{b}_h_tables.json")))
         for rc, re_ in zip(t["H-c"]["rows"], t["H-e"]["rows"]):
-            i = int(np.argmin(np.array(re_["H_e"]["ratio"][0])))
+            i = resonance_index(b, re_["H_e"]["bin_indices"])
             T.append(rc["T_over_tau"]); e.append(re_["H_e"]["per_bin_gradient_error"][0][i])
     return np.array(T), np.array(e)
 

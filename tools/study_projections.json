@@ -619,5 +619,104 @@
         "verdict"
       ]
     ]
+  },
+  {
+    "path": "data/extrapolation/levels.csv",
+    "drop_columns": [
+      "P_e"
+    ]
+  },
+  {
+    "path": "data/extrapolation/settings.csv",
+    "drop_columns": [
+      "P_a",
+      "nodes"
+    ],
+    "csv_json_drop_fields": {
+      "rungs": [
+        "node",
+        "job",
+        "failure",
+        "check_failure",
+        "check_status"
+      ],
+      "window_error_comparison": [
+        "word"
+      ]
+    },
+    "rename_columns": {
+      "P_b": "pole_accuracy",
+      "P_d": "window_error_comparison"
+    }
+  },
+  {
+    "path": "data/cavity_bins_1.json",
+    "drop_paths": [
+      [
+        "sha256"
+      ],
+      [
+        "identification"
+      ],
+      [
+        "tiny"
+      ],
+      [
+        "written_before_ladder_errors"
+      ],
+      [
+        "width_definition"
+      ],
+      [
+        "rfx_main_commit"
+      ],
+      [
+        "interpretation"
+      ],
+      [
+        "declared_completed_ladder"
+      ],
+      [
+        "completed_not_evaluated_above_tau_s"
+      ],
+      [
+        "implementation_sha256"
+      ]
+    ]
+  },
+  {
+    "path": "data/cavity_bins_2.json",
+    "drop_paths": [
+      [
+        "sha256"
+      ],
+      [
+        "identification"
+      ],
+      [
+        "tiny"
+      ],
+      [
+        "written_before_ladder_errors"
+      ],
+      [
+        "width_definition"
+      ],
+      [
+        "rfx_main_commit"
+      ],
+      [
+        "interpretation"
+      ],
+      [
+        "declared_completed_ladder"
+      ],
+      [
+        "completed_not_evaluated_above_tau_s"
+      ],
+      [
+        "implementation_sha256"
+      ]
+    ]
   }
 ]

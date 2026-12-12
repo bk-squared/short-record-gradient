@@ -40,8 +40,8 @@ def main():
     ax[1].text(0, -11.3, "passband", fontsize=LEGEND_FS, ha="center", va="bottom", color="0.35")
     ax[0].set_ylim(-45, 9); ax[0].set_yticks([-40, -30, -20, -10, 0]); ax[0].set_ylabel(r"$|S_{11}|$ (dB)")
     ax[1].set_ylim(-12, 0.5); ax[1].set_yticks([-12, -9, -6, -3, 0]); ax[1].set_ylabel(r"$|S_{21}|$ (dB)")
-    ax[0].legend(handles=[plt.Line2D([], [], color="k", lw=1.0, ls="-", label="long run"),
-                          plt.Line2D([], [], color=ALPHA_T_COLOR[1.0], lw=1.0, ls="--", label=r"run of $\bar\alpha T=1$")],
+    ax[0].legend(handles=[plt.Line2D([], [], color="k", lw=1.0, ls="-", label="untruncated"),
+                          plt.Line2D([], [], color=ALPHA_T_COLOR[1.0], lw=1.0, ls="--", label=r"truncated at $\bar\alpha T=1$")],
                  loc="upper center", ncol=2, fontsize=LEGEND_FS, columnspacing=1.0)
     scan = sorted((float(k), v) for k, v in loss.items() if k != "inf")
     ax[2].axhline(20, color="0.6", lw=0.5, zorder=1)
@@ -49,7 +49,7 @@ def main():
     for k in ALPHA_T:
         ax[2].plot(k, loss[repr(k)], "o", color=ALPHA_T_COLOR[k], ms=3.2, zorder=5)
     ax[2].set_xlim(0.8, 8.2); ax[2].set_ylim(11, 22.5)
-    ax[2].set_xlabel(r"Simulation time $\bar\alpha T$"); ax[2].set_ylabel("Return loss, long run (dB)")
+    ax[2].set_xlabel(r"Simulation time $\bar\alpha T$"); ax[2].set_ylabel("Return loss (dB)")
     for a, tag in zip(ax, "abc"):
         panel_label(a, tag)
     time_strip(fig, r"\bar\alpha T")

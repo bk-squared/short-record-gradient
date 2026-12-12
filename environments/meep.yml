@@ -1,0 +1,12 @@
+name: short-record-meep
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pymeep=1.34.0
+  - numpy=1.26.4
+  - scipy=1.11.4
+  - matplotlib
+  - autograd
+  - h5py

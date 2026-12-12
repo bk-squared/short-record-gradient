@@ -244,6 +244,13 @@ def describe_rules(content, suffix):
 def transform(content, spec):
     if 'drop_columns' in spec:
         content = drop_csv_columns(content, spec['drop_columns'])
+    if 'rename_columns' in spec:
+        header, separator, remainder = content.partition(b'\n')
+        ending = b'\r' if header.endswith(b'\r') else b''
+        fields = next(csv.reader([header.decode().rstrip('\r')]))
+        stream = io.StringIO(newline='')
+        csv.writer(stream, lineterminator='').writerow([spec['rename_columns'].get(k, k) for k in fields])
+        content = stream.getvalue().encode() + ending + separator + remainder
     if 'drop_column_indices' in spec:
         columns = next(csv.reader(io.StringIO(content.decode())))
         content = drop_csv_columns(content, [columns[i] for i in spec['drop_column_indices']])
@@ -251,6 +258,22 @@ def transform(content, spec):
         content = drop_json_fields(content, paths=spec['drop_paths'])
     if 'drop_fields' in spec:
         content = drop_json_fields(content, set(spec['drop_fields']))
+    if 'csv_json_drop_fields' in spec:
+        lines = content.decode().splitlines(keepends=True)
+        header = next(csv.reader([lines[0]]))
+        output = [lines[0]]
+        for line in lines[1:]:
+            ending = '\r\n' if line.endswith('\r\n') else '\n' if line.endswith('\n') else ''
+            fields = re.findall(r'(?:^|,)("(?:[^"]|"")*"|[^,]*)', line[:-len(ending)] if ending else line)
+            values = next(csv.reader([line]))
+            for column, names in spec['csv_json_drop_fields'].items():
+                index = header.index(column)
+                cleaned = drop_json_fields(values[index].encode(), names=set(names)).decode()
+                stream = io.StringIO(newline='')
+                csv.writer(stream, lineterminator='').writerow([cleaned])
+                fields[index] = stream.getvalue()
+            output.append(','.join(fields) + ending)
+        content = ''.join(output).encode()
     if spec.get('sanitize_metadata'):
         content = (sanitize_json(content) if spec['path'].endswith('.json') else sanitize_csv(content))[0]
     if spec.get('describe_rules'):

@@ -205,7 +205,7 @@ def comparator_job(args):
 
 
 def main():
-    """Drive one CPU job; smoke uses only the authorized synthetic two-mode record."""
+    """Drive one CPU job; the smoke test uses only the synthetic two-mode record."""
     p = argparse.ArgumentParser()
     p.add_argument('--mode', choices=('compare', 'declared', 'smoke', 'comparator'), required=True)
     p.add_argument('--old-tree', type=Path, required=True)

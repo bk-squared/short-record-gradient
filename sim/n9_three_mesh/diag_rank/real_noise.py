@@ -134,7 +134,7 @@ def shifted_window(y, dt, te, alpha0, centre, bounds):
 
 
 def stored_stage(win, dt, omitted, key, out, channels=CHANNELS):
-    """Write ranks and permitted normalized spectra, never sealed quantities."""
+    """Write ranks and normalized spectra only."""
     started = time.perf_counter()
     row = dict(omitted=omitted, status='measured', raised_message=None)
     try:

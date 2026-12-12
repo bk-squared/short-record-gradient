@@ -211,7 +211,7 @@ def compare(cpu, gpu):
 
 
 def measure(mesh, coeff_only):
-    """Read only the authorized preliminary inputs; GPU mode never reads raw traces."""
+    """Read only the preliminary inputs; GPU mode never reads raw traces."""
     from n10_scene import build, realized, START_HZ
     from r23_dl1 import s21_record
     from e4_scene import eps0
