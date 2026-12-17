@@ -26,5 +26,5 @@ def run():
                   'analytic_ps': analytic_ps, 'stored_solver_dt_ps': values},
                   {'analytic_ps': f'{analytic_ps:.3f}', 'stored_ps': sorted(set(f'{v:.3f}' for v in values.values()))},
                   'same' if f'{analytic_ps:.3f}'=='0.834' and all(abs(v-analytic_ps)<1e-12 for v in values.values()) else 'differs',
-                  paths+[ROOT / 'round5_results/meep/method.json'], used,
+                  paths, used,
                   'dt=Courant*dx/c. Explicit dt metadata found in round32 circular Meep records. Round5 method.json records resolution=2/mm but no realized dt; this comparison does not independently establish the 2-D acquisition timestep.')

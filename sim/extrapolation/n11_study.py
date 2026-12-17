@@ -300,9 +300,9 @@ def read_record(name, args, n3, board2):
     if name=='board2':
         plan,y,dy,f,tm = board2
     elif name=='board1':
-        plan,y,dy,f,tm = n3.read_input(args.root/'n11-frozen-failure/stored-board1')
+        plan,y,dy,f,tm = n3.read_input(args.root/'cavity/board_1')
     else:
-        data = args.root/'n8-port-coupling'/name
+        data = args.root/'depths'/name
         meta = json.loads((data/'reference.json').read_text())
         ident = json.loads((data/'ident.json').read_text())
         if meta['dt_s']!=plan2['dt'] or ident['method_channels']!=[
@@ -332,7 +332,7 @@ def noise_input(y, args):
     """Use N-3's generator and stored noise settings, then check noise bytes."""
     from n3_rung import noise_record
     meta = json.loads((args.n3_results/'noise_80_seed0_noise.json').read_text())
-    expected = json.loads((args.root/'n3-pencil/per-rung/noise-hashes/80_seed0.json').read_text())
+    expected = json.loads((BASE/'extrapolation/noise_80_seed0.json').read_text())
     arm = dict(snr=meta['snr'],seed=meta['seed'])
     noisy,noise,receipt = noise_record(y,arm)
     del noise
@@ -352,7 +352,7 @@ def run(args):
     records = {}
     table = csv_rows(args.round36) if args.command=='comparator' else []
     gates = json.loads((BASE/'round36_pencilad/gates.json').read_text())['rows'] if table else []
-    raw = csv_rows(BASE/'round35_extrapfd/arm_x.csv') if table else []
+    raw = csv_rows(BASE.parent/'data/round35_extrapfd/arm_x.csv') if table else []
     noise = None
     if args.command=='pe':
         noise = noise_input(y2,args)
@@ -467,10 +467,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command',choices=('comparator','record','pe'))
     parser.add_argument('--record',choices=RECORDS)
-    parser.add_argument('--root',type=Path,default=Path('/work'))
+    parser.add_argument('--root',type=Path,default=Path('runs'))
     parser.add_argument('--stored',type=Path,default=Path(_public_input('n11-study-input-1')))
     parser.add_argument('--n3-results',type=Path,default=Path(_public_input('n11-study-input-2')))
-    parser.add_argument('--round36',type=Path,default=BASE/'round36_pencilad/arm_a.csv')
+    parser.add_argument('--round36',type=Path,default=BASE.parent/'data/round36_pencilad/arm_a.csv')
     parser.add_argument('--rn-reference',type=Path,default=Path(_public_input('n11-study-input-3')))
     parser.add_argument('--out',type=Path,required=True)
     args = parser.parse_args()

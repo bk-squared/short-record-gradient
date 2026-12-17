@@ -47,7 +47,7 @@ def run(out,label,theta,n,end,threads):
     final=re.findall(r'Time for\s+(\d+)\s+iterations',log)
     timing=re.findall(r'(?:time\s*step|timestep)(?:\s*\(s\))?\s*:\s*([\deE+.-]+)',log,re.I)
     dt=float(timing[0]) if timing else None
-    rec=dict(label=label,theta=theta,end_criteria=end,requested_steps=n,native_s=native,own_s=own,energy_trace=energy,print_step_intervals=np.diff([e['step'] for e in energy]),final_step=int(final[-1]) if final else None,solver_dt_s=dt,wall_s=time.monotonic()-started,record_end_s=float(min(d['u_time'][-1],d['i_time'][-1])),numpy_version=np.__version__,openems_version=__import__('openEMS').__version__,log=str(dest/'_openems_stdout.log'))
+    rec=dict(label=label,theta=theta,origin='run start',mesh={axis:np.asarray(fd.GetCSX().GetGrid().GetLines(axis)).tolist() for axis in 'xyz'},excitation=[8e9,4e9],end_criteria=end,requested_steps=n,native_s=native,own_s=own,energy_trace=energy,print_step_intervals=np.diff([e['step'] for e in energy]),final_step=int(final[-1]) if final else None,solver_dt_s=dt,wall_s=time.monotonic()-started,record_end_s=float(min(d['u_time'][-1],d['i_time'][-1])),numpy_version=np.__version__,openems_version=__import__('openEMS').__version__,log=str(dest/'_openems_stdout.log'))
     np.savez(dest/'port_record.npz',**d);write(dest/'record.json',rec);print('N1_OPENEMS_RUN',label,rec['record_end_s'],flush=True)
     return d,rec
 

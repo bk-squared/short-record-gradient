@@ -53,3 +53,22 @@ An original command can override a default. The commands above state the setting
 | `WINDOWS` | `((4.6, 6.6), (6.65, 10.0), (10.05, 16.0))` | [`n4b_mechanism.py:20`](n4b_mechanism.py#L20) |
 | `RIPPLE` | `0.01` | [`n4c_chebyshev.py:19`](n4c_chebyshev.py#L19) |
 | `MAIN_TIMES` | `(1.0, 1.5, 2.0, 3.0, 4.6, 6.6)` | [`n4c_chebyshev.py:20`](n4c_chebyshev.py#L20) |
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### Fig. 9, two-pole synthesis
+
+The small synthesis table supplies Fig. 9. The extended dense calculation is separate and processes 64 rows per chunk.
+
+```sh
+python tools/run_study.py --list 30
+python tools/run_study.py 30
+```
+
+This stage uses NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `synthesis_designs.py` → `n4c_chebyshev.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `twopole_model/synthesis_designs.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 30 --out data` installs these files for the readers.

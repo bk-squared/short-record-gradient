@@ -80,8 +80,8 @@ def main(args):
     if jax.__version__ != '0.10.2' or jax.default_backend() != 'gpu' or os.environ.get('RFX_SOURCE_SHA') != n6.DRIVER_RFX:
         raise RuntimeError('N-5 GPU revision and JAX 0.10.2 required')
     device = jax.devices()[0].device_kind
-    if args.root == Path(_public_input('a5b-run-input-1')):
-        args.root = Path(_public_input('a5b-run-input-2'))
+    if args.memory_gib < 0:
+        raise ValueError("memory must be nonnegative")
     build, _, _ = scene_modules()
     scene = build(dx=.0005)
     grid_dt = float(scene[0]._build_nonuniform_grid().dt)
@@ -129,6 +129,8 @@ def main(args):
         if not measured['resource_request']:
             raise RuntimeError('completed step0 identification window peaks required for continuation')
         required = measured['resource_request']['memory_gib']
+    if args.memory_gib == 0:
+        args.memory_gib = required
     if args.memory_gib != required:
         raise RuntimeError(f'A5b {args.mode} requires {required} GiB from Revision 1 item 6')
     if arm == 'plumb':

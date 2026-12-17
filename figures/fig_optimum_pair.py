@@ -61,7 +61,7 @@ def curves(ax, data, xlabel, xlim):
         ax.plot(xs, y, "-", color=KCOL[k], lw=1.0)
         ax.plot(xm, 0, "o", color=KCOL[k], ms=3.2, zorder=5)
     ax.set_xlim(*xlim); ax.set_ylim(-6, 0.5)
-    ax.set_xlabel(xlabel); ax.set_ylabel("Objective re. optimum (dB)")
+    ax.set_xlabel(xlabel); ax.set_ylabel("Objective relative to optimum (dB)")
 
 
 def main():
@@ -69,7 +69,7 @@ def main():
     fig, ax = plt.subplots(1, 3, figsize=(DCOL_W, DCOL_W * 0.30), constrained_layout=True)
     op = onepole(); tp = twopole_rfx()
     curves(ax[0], op, r"$(f_{110}-f_t)/\Delta f_{1/2}$", (-4, 4))
-    curves(ax[1], tp, r"Split $\delta/\bar\alpha$", (0.7, 3.2)); ax[1].set_ylabel("")
+    curves(ax[1], tp, r"Pole half-separation $\delta/\bar\alpha$", (0.7, 3.2)); ax[1].set_ylabel("")
     a = ax[2]
     kk = np.linspace(1.0, 6.6, 113)
     a.plot(kk, [ideal_shift(k) for k in kk], "-", color="0.6", lw=1.0)
@@ -87,14 +87,14 @@ def main():
     a.plot([2.0], [2 * (fd["A_final"] - fd["B_final"])], "x", color=ONE_POLE, ms=4, mew=0.8, zorder=6)
     a.axhline(0, color="0.8", lw=0.5, zorder=0)
     a.set_xlabel(r"Simulation time $\alpha T$ ($\bar\alpha T$ for two poles)"); a.set_ylabel(r"Optimum shift / $\Delta f_{1/2}$")
-    a.set_xlim(0.8, 6.8); a.set_ylim(-0.08, 1.35)
+    a.set_xlim(0.8, 6.8); a.set_ylim(-0.08, 1.62)
     handles = ([plt.Line2D([], [], color="0.6", lw=1.0, label="model")] + solver_handles(ms=3.4)
                + [plt.Line2D([], [], marker="x", ls="", color="k", ms=4, mew=0.8, label="rfx, optimizer")]
                + color_handles([("k", "two poles"), (ONE_POLE, "one pole")]))
     a.legend(handles=handles, loc="upper right", fontsize=LEGEND_FS, ncol=2, columnspacing=1.0)
     for axx, t in zip(ax, "abc"):
         panel_label(axx, t)
-    time_strip(fig)
+    time_strip(fig, r"\alpha T,\ \bar\alpha T")
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(OUT, f"fig_optimum_pair.{ext}"))
 

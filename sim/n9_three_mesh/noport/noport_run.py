@@ -14,6 +14,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 from pathlib import Path
 import resource
 import sys
@@ -245,12 +246,18 @@ def identify(a):
 
     selected = [window((r/4, r), f'R{r:g}') for r in (1.5, 2., 2.5)]
     check = window((1.25, 2.5), 'R2.5_nested')
-    full = window((.625, 2.5), 'R2.5_fullband', True)
+    try:
+        full = window((.625, 2.5), 'R2.5_fullband', True)
+    except subprocess.CalledProcessError:
+        full = json.loads((a.out / 'R2.5_fullband.json').read_text())
+        if full.get('status') != 'planned':
+            raise
+        full['poles'] = []
     others = [dict(p, alpha_ratio=p['alpha_per_s']/alpha) for p in full['poles']
               if p['alpha_per_s'] > 0 and 5e9 <= p['frequency_hz'] <= 11e9]
     summary = summary_rows(selected, check, alpha)
     summary.update(alpha_pred_per_s=alpha, P0=coeff, other_passive_poles=others,
-                   identification_commit=IDENT_SHA)
+                   full_band_status=full['status'], identification_commit=IDENT_SHA)
     write_json(a.out / 'summary.json', summary)
 
 

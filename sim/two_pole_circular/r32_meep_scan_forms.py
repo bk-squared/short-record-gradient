@@ -47,7 +47,7 @@ def s21(rec, f, T=None):
 
 
 def power_sum(rec):
-    # Same FFT length, source excitation selection and arithmetic as passivity().
+
     n = len(rec['v1']); nfft = 1 << math.ceil(math.log2(2*n))
     f,V1 = ro.fft_spectra(rec['v1_t'],rec['v1'],nfft)
     _,V2 = ro.fft_spectra(rec['v2_t'],rec['v2'],nfft)
@@ -111,56 +111,19 @@ def copy_verified(src, dst):
     return a
 
 
-def tables(source, local_run, scratch):
-    # Execute an unchanged copy so existing tracked figures/tables are never overwritten.
-    runner = scratch/'table_runner'; runner.mkdir()
-    shutil.copy2(HERE/'r32_tables.py',runner/'r32_tables.py')
-    cm.write(runner/'submission.json',dict(record_root=str(local_run)))
-    for phase in ('scan_openems','scan_rfx','scan_meep'):
-        (local_run/'phases'/phase).symlink_to(source/'phases'/phase,target_is_directory=True)
-    env = dict(os.environ,PYTHONPATH=str(HERE),PYTHONDONTWRITEBYTECODE='1',
-               MPLCONFIGDIR=str(scratch/'mpl'),TMPDIR=str(scratch))
-    for form in ('A','C'):
-        phase = 'scan_meep' if form == 'A' else 'scan_meep_formC'
-        command = ['python3.11','r32_tables.py','scan_openems','scan_rfx',phase]
-        with (HERE/f'r32_tables_form{form}.log').open('w') as log:
-            subprocess.run(command,cwd=runner,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
-        for name in OUTPUTS:
-            p = Path(name)
-            shutil.move(runner/name,HERE/(p.stem+'_form'+form+p.suffix))
-
-
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--wait-seconds',type=float,default=0)
-    parser.add_argument('--tables',action='store_true')
-    a = parser.parse_args()
-    if not 0 <= a.wait_seconds <= 2400: parser.error('wait must be between 0 and 2400 seconds')
-    source = Path(json.loads((HERE/'submission.json').read_text())['record_root'])
-    phase = source/'phases'/'scan_meep'
-    # The scan job was stopped by the 4 h cap; scan_rest_meep analysed the points it left. Its exit code 3 is expected
-    # (its gate list uses the superseded form), so completion = its marker plus 18 point.json without a failure key.
-    rest = source/'phases'/'scan_rest_meep'; marker = rest/'exit_code.txt'
-    deadline = time.monotonic()+a.wait_seconds
-    while not marker.exists():
-        remaining = deadline-time.monotonic()
-        if remaining <= 0:
-            print('Scan completion marker absent; no scan analysis performed.',flush=True)
-            return 3
-        print('Waiting for scan exit_code.txt; next poll in 60 s.',flush=True)
-        time.sleep(min(60,remaining))
-    if marker.read_text().strip() not in ('0','3'): raise RuntimeError('scan_rest exit code '+marker.read_text().strip())
+    parser = argparse.ArgumentParser(description="Reconstruct form C for all 18 circular Meep points.")
+    parser.add_argument("--results-root", type=Path, default=Path("runs/circular"))
+    source = parser.parse_args().results_root
+    phase = source / "phases/scan_meep"
     paths = sorted((phase/'results').glob('u*/point.json'))
     if len(paths) != 18: raise RuntimeError(f'expected 18 stored points; found {len(paths)}')
     failed = [x.parent.name for x in paths if 'failure' in json.loads(x.read_text())]
     if failed: raise RuntimeError('points with a failure row: '+', '.join(failed))
-    scratch = HERE/'meep_p2_scratch'; scratch.mkdir(exist_ok=True)
-    stage = scratch/'formC_build'/'results'; stage.mkdir(parents=True,exist_ok=True)
-    local_run = scratch/'run'; dest = local_run/'phases'/'scan_meep_formC'/'results'
-    report = dict(solver='meep',source=str(phase),scan_rest_exit_code=marker.read_text().strip(),
-                  points=[],
-                  local_phase=str(dest.parent),sha256={})
-    summary_path = HERE/'r32_meep_scan_forms.json'
+    stage = source/'phases/scan_meep_formC/results'
+    stage.mkdir(parents=True,exist_ok=True)
+    report = dict(solver='meep',source=str(phase),points=[])
+    summary_path = stage/'r32_meep_scan_forms.json'
     for path in paths:
         stored = json.loads(path.read_text()); meta = json.loads((path.parent/'meta.json').read_text())
         with np.load(path.parent/'long'/'raw_record.npz') as raw:
@@ -170,11 +133,11 @@ def main():
         for form in ('A','C'):
             formed = form_record(rec,form,meta['solver_dt_s'])
             row = analyse_form(formed,stored); rows[form] = row
-            if form == 'A':
+            if form == 'C':
                 info['faithfulness'] = faithfulness(row,stored)
                 print(json.dumps(info['faithfulness']),flush=True)
                 if info['faithfulness']['max_relative_difference'] > 1e-9:
-                    report['points'].append(info); report['failure'] = 'form A faithfulness exceeds 1e-9'
+                    report['points'].append(info); report['failure'] = 'form C faithfulness exceeds 1e-9'
                     cm.write(summary_path,report)
                     return 3
             q = row['q']; fl = q['fc_hz']+np.linspace(-10,10,2001)*q['HWHM_q_hz']
@@ -192,12 +155,8 @@ def main():
         report['points'].append(info); cm.write(summary_path,report)
     for name in ('scan.json','mid.json'):
         copy_verified(phase/'results'/name,stage/name)
-    copy_verified(rest/'results'/'scan.json',stage/'scan_rest.json')
-    for src in sorted(stage.rglob('*')):
-        if src.is_file(): report['sha256'][str(src.relative_to(stage))] = copy_verified(src,dest/src.relative_to(stage))
-    cm.write(summary_path,report)
-    if a.tables: tables(source,local_run,scratch)
     return 0
 
 
-if __name__ == '__main__': sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

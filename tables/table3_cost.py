@@ -21,8 +21,8 @@ def main():
     board1=[r for r in rows('d1_tm110_gradients.csv') if r['board']=='1' and r['parameter']=='ln_eps_r' and r['method']=='P+F']
     t1=earliest(n11+board1,'T_ns','relative_error')
     records=[('rfx cavity Q5025',tau2,t2,('262.9','26.3','66.4')),
-             ('rfx cavity Q2607',tau1,t1,('136.4','52.6','17.2'))]
-    for q,printed in [('3000',('156.9','15.7','66.4')),('1000',('52.3','8.5','41.0')),('300',('15.7','8.5','12.3'))]:
+             ('rfx cavity Q2607',tau1,t1,('136.4','≤52.6','≥17.2'))]
+    for q,printed in [('3000',('156.9','≤15.7','≥66.4')),('1000',('52.3','≤8.48','≥40.9')),('300',('15.7','≤8.48','≥12.2'))]:
         name='table3/meep_completion_round6_new.csv' if q=='3000' else 'table3/meep_completion_round6.csv'
         g=[r for r in rows(name) if r['q_d']==q]
         tau=float(g[0]['tau_s'])*1e9
@@ -39,9 +39,6 @@ def main():
     for label,tau,t,printed in records:
         values=(tau,t,6.64*tau/t)
         rendered=[c.cell(label+' '+field,value,target) for field,value,target in zip(('tau','T','shortening'),values,printed)]
-        if label=='rfx cavity Q2607' or label.startswith('Meep'):
-            rendered[1]='≤'+rendered[1]
-            rendered[2]='≥'+rendered[2]
         print(label+' | '+' | '.join(rendered))
     last_failure=max((r for r in n11+board1 if float(r['relative_error'])>.01),key=lambda r:float(r['T_ns']))
     print('Q2607 footnote: '+c.cell('footnote time',float(last_failure['T_ns']),'27.3')+' ns, '+c.cell('footnote error',100*float(last_failure['relative_error']),'1.2')+'%')

@@ -33,7 +33,7 @@ Run from the repository root. This writes standard output only.
 
 The numerical records are `data/n2_residue_term/meep_rows.json`, `openems/law_at_dips.csv` and `openems/stopstep/stopstep.csv`. Compare the measured error divided by the delayed-start prediction, not the original single-mode prediction. The Meep alpha t_peak values 0.0175,0.0524,0.1745 are checked in `tables/text_values.py`.
 
-N2_ACQUISITION selects the matching rfx source tree, N2_ROOT the prepared study, N2_COMMON its original shared acquisitions, and JOB_ID=local labels outputs. Merely setting those variables to this repository does not supply the missing original comparison artifacts. Complete local acquisition commands remain incomplete.
+The runner sets N2_ROOT, N2_COMMON and N2_ACQUISITION and stages the comparison files before acquisition.
 
 The retained CPU analysis specification requests 8 cores, 16 GiB RAM, 2 GiB scratch and a one-hour limit. Acquisition processor/GPU model and total measured wall time were not recorded there.
 
@@ -98,3 +98,22 @@ python sim/n2_residue_term/n2_analyse.py runs/residue
 The small original tutorial reference is under `inputs/round14_results/comparator/`.
 The analysis first checks both acquisition comparators and refuses downstream calculations on a failure.
 This is a source-complete direct chain by inspection; native solver execution has not been performed here.
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### IV-B and reply 1.2
+
+The preparation step stages the four law tables and the patch checkout’s differentiated-fit module. Keep the two solver outputs separate until both reference comparators pass.
+
+```sh
+python tools/run_study.py --list 23
+python tools/run_study.py 23
+```
+
+This stage uses NumPy, SciPy and the plotting environment on CPU, rfx 7ae9716 on GPU, openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, rfx b56d5a on CPU, rfx 7ae9716 on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `prepare.py` → `n2_rfx_patch.py` → `n2_openems_patch.py` → `n2_analyse.py` → `n2_stopstep.py` → `n2_route_d.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `n2_residue_term/meep_rows.json`, `n2_residue_term/openems/law_at_dips.csv`, `n2_residue_term/openems/stopstep/stopstep.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 23 --out data` installs these files for the readers.

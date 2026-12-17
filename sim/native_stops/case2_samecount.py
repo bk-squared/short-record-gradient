@@ -23,7 +23,7 @@ def dft(t,y,freqs,T=None,sign=-1):
 
 def load_record(root, label):
     """Load the four port arrays from a local record."""
-    with np.load(root / "records" / (label + ".npz"), allow_pickle=False) as data:
+    with np.load(root / label / "port_record.npz", allow_pickle=False) as data:
         return {key: data[key] for key in ("u_time", "i_time", "voltage", "current")}
 
 
@@ -106,7 +106,12 @@ def print_table(result):
 
 def main():
     """Read this folder's inputs and write C9 numbers plus a printed table."""
-    root = Path(__file__).resolve().parent
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--records", type=Path, default=Path("runs/native-case2"))
+    parser.add_argument("--law", type=Path, default=Path("data/openems_law.csv"))
+    args = parser.parse_args()
+    root = args.records
     meta = json.loads((root / "meta.json").read_text())
     analysis = json.loads((root / "analysis.json").read_text())
     frequency, h, alpha = meta["frequency_hz"], meta["h"], meta["alpha0_per_s"]
@@ -132,7 +137,7 @@ def main():
                    stored_estimate=stop["estimate"],
                    comparator=comparison(row["time_cut"]["epsilon_g"], stop["epsilon_g"]))
         result["rows_a"].append(row)
-    with (root / "openems_law.csv").open(newline="") as stream:
+    with args.law.open(newline="") as stream:
         for stored in csv.DictReader(stream):
             if stored["structure"] != "cavity_q1000":
                 continue

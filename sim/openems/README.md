@@ -24,10 +24,15 @@ The environment revision is the actual openEMS source revision used to build the
 when built from that checkout; it is not a request to relabel another build. The checkout and helper are described in
 the environment specification. No scheduler variables are required.
 
-The first step runs a 200-step geometry check, then the tutorial's own stopping criterion. It writes `comparator.json`,
-`comparator_spectrum.csv`, `pilot_pole.json`, solver logs and port traces. The minimum must lie within 1 % of 2.43 GHz.
+The first step runs a 200-step geometry check, then the tutorial with its own stopping criterion, then the same geometry
+for 13 072 time steps with the end criterion off. It writes `comparator.json`, `comparator_spectrum.csv`, `pilot_pole.json`,
+solver logs and port traces. The minimum must lie within 1 % of 2.43 GHz. The pole in `pilot_pole.json`, which sets the
+patch step h, is identified from the 13 072-step run.
 The second step writes nominal and perturbed port traces, `reference.json`, `step_plan.json`, `step_gate.json` and `law.csv`.
 It uses h=0.01/Q, checks h/2 and the actual pole shift, and forms the common-physical-time central differences.
+The five cavity simulations each run 202 503 time steps (9.50 decay times) and the five patch simulations 41 647, with the
+end criterion off. openEMS tests its end criterion at wall-clock intervals, so a simulation that ends by the criterion
+has a different length in each run; with the number of time steps fixed, a rerun gives the same traces.
 The five relevant cavity points are at one through five decay times, where the error exceeds ten times the stored floor.
 
 For the patch sensitivity, after the first step run:
@@ -45,9 +50,9 @@ python sim/openems/o2_openems.py --kind patch --out runs/openems-patch --gate ru
 | `--rfx-checkout` | Source tree containing the tutorial comparison helper | Folder containing `tests/crossval/_openems_tutorial_gate.py` | External checkout | `fdcbad7` | `software/rfx-cavity` |
 
 Compare the `cavity_q1000` or `patch` rows of `law.csv` with `data/openems_law.csv`, matching `T_over_tau`.
-Use the reported precision for Q and h; expect the error-to-estimate ratios within 0.02 in absolute ratio and
-check that the finite-difference floor remains within a factor 1.5 of its stored value (0.00329167 on the cavity).
-These are comparison tolerances for a verification rerun, not a claim of bitwise agreement.
+With the openEMS build of `environments/openems.md`, two reruns gave the stored rows digit for digit (floor 0.00287215 on
+the cavity, 0.000156640 on the patch). With another build or processor, use the reported precision for Q and h and expect
+the error-to-estimate ratios within 0.02 in absolute ratio.
 The patch point at one decay time is excluded from Fig. 4 because its source is still active.
 
 `xo_openems.py` is an earlier acquisition with `--out`, `--threads` (CPU threads, default 8), the same two source-checkout
@@ -93,3 +98,22 @@ An original command can override a default. The commands above state the setting
 | `C0` | `299792458.0` | [`xo_openems.py:21`](xo_openems.py#L21) |
 | `EPS0` | `8.8541878128e-12` | [`xo_openems.py:21`](xo_openems.py#L21) |
 | `EPS` | `2.2` | [`xo_openems.py:21`](xo_openems.py#L21) |
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### Fig. 4, openEMS
+
+The tutorial spectrum must pass before either cavity or patch acquisition. Preserve the native port clocks and both signed step pairs.
+
+```sh
+python tools/run_study.py --list 5
+python tools/run_study.py 5
+```
+
+This stage uses openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `o2_openems.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `openems_law.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 5 --out data` installs these files for the readers.

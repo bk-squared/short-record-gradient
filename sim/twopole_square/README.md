@@ -1,52 +1,20 @@
 # Other initial designs and step sizes of the optimizer
 
-Section VII-B checks three initial designs and three step sizes on the square two-pole filter. The split shift at one decay time stays within 0.021 of the equal-pole shift, 1.238.
+## Run from a clean clone
 
-Use rfx `4c7bbf2`. Use [the rfx environment](../../environments/rfx.md), JAX 0.10.2, NumPy 2.4.6 and SciPy. Acquisition uses float32 on a GPU; later identification uses a separate CPU float64 environment.
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-After the square-filter qualification, the nominal command for an over-coupled start is:
+### Fig. R1, starts and step sizes
+
+The square start gate runs first. The comparator uses the two supplied iteration tables. Eight paths run to iteration 80 and the four continued paths to 120. Fig. R1 uses the iteration-80 endpoint evaluations of the last ten design means.
 
 ```sh
-export PYTHONPATH="$PWD/software/rfx-design"
-export REPRO_RFX_CHECKOUT=software/rfx-design
-export N5_GPU=1
-export RFX_SOURCE_SHA=4c7bbf2fb07ca139ed470b1353164e48cfa6386d
-python sim/twopole_square/n5_arm.py --record A1 --start over --factor 0.4 --out runs/alternative-start --square-root runs/square
+python tools/run_study.py --list 12
+python tools/run_study.py 12
 ```
 
-The qualification is distributed. First run the square-filter start calculation; `--square-root` names its output root.
-This sequence has been checked by reading its inputs and writers; native execution remains unverified.
-`n5_continue.py` resumes saved optimizer states; `n5_eval.py` evaluates long responses; `n5_ends.py` reduces last-ten-iteration means.
-Do not use `--kill-after` for a normal run: it is an interrupted-run test. `--evaluations` limits how many iterations are performed in one invocation.
+This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (11). The first command displays the expanded sequence without starting a solver.
 
-## Restored square-study dependency
+Order of operations follows `n5_eval.py` → `n5_arm.py` → `n5_continue.py` → `n5_ends.py` → `reduce_study.py`.
 
-The qualified input and reference iterations are now in `../two_pole_square/`.
-First run that folder's start command, which writes `runs/square/start/start_gate.json`.
-Pass `--square-root runs/square` to `n5_arm.py` and `n5_continue.py`; the argument names the regenerated start gate.
-The frozen input remains the distributed qualification. `iterations_A1.csv` and `iterations_B.csv` are the
-original numerical reference paths used by `n5_eval.py`. The continuation keeps its own initial design and step size.
-
-
-## Required inputs
-
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--out` | New optimizer output/checkpoint directory | Current command | Current scripts | `runs/alternative-start` |
-| `--record` | Fixed duration: A1 is one decay time, B is 6.6 | User setting | Same optimizer | `A1` |
-| `--start` | Initial design of the manuscript, or one with larger or smaller coupling | Qualified square-filter start | Same source | `over` |
-| `--factor` | Step limit scale 0.2,0.4,0.8 | User setting | Same optimizer | `0.4` |
-| `--arms`, `--n5-ends-input-1` | Root of saved per-design iteration CSVs | `n5_arm.py` and `n5_continue.py` | Same source | `runs/alternative-starts` |
-| `--n5-ends-input-2` | Parent of a new endpoint reduction directory | Current reduction | Same source | `runs/alternative-ends` |
-
-## Comparison and limitations
-
-The retained outputs are `data/twopole_square/n5_table.csv`, `n5_ends_80.csv` and `n5_ends_120.csv`. Compare the endpoint split, center and last-ten-iteration mean using the same iteration limit; four runs needed 40 additional updates. `tables/text_values.py` checks the 0.021 departure from `n5_table.csv`.
-
-The current public scripts need the original prepared square-filter inputs before this comparison can be regenerated. Last-ten-iteration means are not interchangeable with a final single iterate.
-
-One continuation specification requests one RTX A6000 GPU, 4 CPU cores, 16 GiB RAM and 12 GiB scratch, with a two-hour limit. Total measured wall time was not recorded.
-
-The commands select installed rfx `4c7bbf2` through `PYTHONPATH` pointing to
-`software/rfx-design`. `REPRO_RFX_CHECKOUT` supplies that source tree to geometry helpers
-imported after argument parsing; these entry points do not accept `--rfx-checkout`.
+The projected files under `runs/reduced/data/` are `letter/r1/ends.csv`, `letter/r1/submitted_A1.csv`, `letter/r1/a1_under.csv`, `letter/r1/a1_over.csv`, `letter/r1/a1_half.csv`, `letter/r1/a1_double.csv`, `letter/r1/submitted_B.csv`, `letter/r1/b_under.csv`, `letter/r1/b_over.csv`, `letter/r1/b_half.csv`, `letter/r1/b_double.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 12 --out data` installs these files for the readers.

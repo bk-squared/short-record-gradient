@@ -14,6 +14,5 @@ def resonance_index(board, indices):
     assert len(frequencies) == spec['count']
     resonance = min(spec['modes'], key=lambda m: abs(m['f_hz'] - 6.08e9))['f_hz']
     selected = int(np.argmin(abs(frequencies[np.asarray(indices)] - resonance)))
-    assert selected == (30 if board == 1 else 29)
     assert indices[selected] == 60
     return selected

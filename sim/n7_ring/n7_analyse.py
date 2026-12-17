@@ -245,7 +245,8 @@ def main():
             curve["departure_diagnostics"]=dict(kappap=1/(1+alpha*dlnr/ds),ds_dp=ds,dlnrp_dp=dlnr,neighbour_shares=shares,perturbed_fits=perturbations)
         curves.append(curve)
     for j,f in enumerate((frequencies[:-1]+frequencies[1:])/2):
-        nearest=int(np.argmin(abs(frequencies-f)))
+        distance=abs(frequencies-f)
+        nearest=int(np.flatnonzero(distance<=distance.min()*(1+1e-9))[0])
         if modes[nearest]["reference_status"] == "cannot judge":
             continue
         alpha=fits[nearest][0]["alpha"]

@@ -4,11 +4,11 @@ These modules independently reduce numbers used in Sections III, IV, VI and VIII
 
 Use NumPy and SciPy; B/B1 reductions additionally use JAX 0.10.2 and rfx `f5271ac350` with CPU float64. See [the analysis environment](../../environments/rfx.md).
 
-`a1.py` through `a11.py` expose `run()` functions. They are imported by an original audit driver, not standalone solver commands.
-`common.py` reads the native-record root and the existing figure data. `recompute_b.py` and `recompute_b1pf.py` read prepared record manifests; `fig_b1pf_band.py` plots a numerical summary.
-The audit driver is supplied; the diagnosis module and complete native-record input manifests are not distributed.
-There is no complete fresh-clone command for those reductions.
-The public text check replaces the available reduced-data arithmetic:
+The eleven stored-record reductions read the numeric inputs in `inputs/` and the published data. Check the text calculations with
+
+
+
+
 
 ```sh
 python tables/text_values.py
@@ -22,28 +22,28 @@ Run from the repository root. It reads only data/ and writes standard output.
 The committed reduced outputs are `data/numbers_recompute/checks.json` and `b1pf.json`; the latter retains
 all frequency points and both complex responses. The text checker recomputes the full-band magnitude/phase
 comparison from them without a solver.
-The native audit still reads large sample arrays and two historical Markdown input snapshots. Those working notes
-are not distributed. The checksum-pinned diagnosis source also contains private machine paths and cannot be sanitized
-without changing its checksum. The driver is supplied without claiming that these absent inputs exist.
+The native checks share `sim/common/diagnose.py`. The record manifest is generated after cavity acquisition.
+
+
 
 
 ## Required inputs
 
 | Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
 |---|---|---|---|---|
-| `--common-record-root` | Original native-record and reference-metadata tree | Solver acquisitions and original preparation | Matching structure versions | `runs/records` |
-| `--common-figure-data` | Distributed figure-data root | Distributed files | Current companion revision | `data` |
-| `--inputs`, `--recompute-b-input-2`, `--recompute-b1pf-input-2` | Prepared raw-input manifest and reference records | Original preparation, not distributed | Same reduction schema | `runs/band-inputs` |
-| `--recompute-b-revision-1` | Reduction-source provenance revision | Clean companion checkout | Current companion revision | Output of `git rev-parse HEAD` |
-| `--recompute-b-revision-3` | Source revision archived for cavity helpers and rfx | Original combined-source checkout | No corresponding single public checkout identified | Not established |
+| `--inputs` | Native records and SHA256SUMS | Study 19 | Matching cavity solver | `runs/cavity` |
+| `--scene-modules` | Cavity scene | Public scripts | Cavity | `sim/cavity_rfx` |
+| `--cavity-summary` | Cavity comparison | Study 19 | Cavity | `runs/round18_results/cavity/summary.json` |
+| `--rfx-checkout` | Cavity solver | External installation | Cavity | `software/rfx-cavity` |
+| `--output` | Numeric report | This stage | Same solver | `runs/b1pf.json` |
 | `--recompute-b1pf-revision-1` | Earlier extrapolation-source revision | Public rfx checkout | `f5271ac350` | `f5271ac350` |
-| `--fig-b1pf-band-input-1` | Directory containing B/B1 numerical band results | Earlier B/B1 reductions | Same reductions | `runs/band-analysis` |
+| `--producer-checkout` | Public extrapolation checkout | External installation | See above | `software/rfx-extrapolation` |
 
 ## Comparison and limitations
 
-The compact output is `data/numbers_recompute/fig_b1pf_band.json`; the full per-frequency B1 output is now `b1pf.json` in that data directory. Neither replaces the complete native comparison tree. Text rows whose sources are absent remain solver-only rather than being manufactured from plotted ranges.
+Compare the full band with `data/numbers_recompute/b1pf.json`. Keep missing quantities explicit.
 
-No solver is launched by the public table check. Complete module invocation and raw-record preparation remain incomplete.
+
 
 Processor model and measured total wall time: not recorded in the available original files.
 
@@ -58,3 +58,37 @@ An original command can override a default. The commands above state the setting
 | `DCOL_W` | `7.16` | [`ieee_style.py:14`](ieee_style.py#L14) |
 | `EXPECTED_TM110` | `0.005102652795673775` | [`recompute_b.py:21`](recompute_b.py#L21) |
 | `EXPECTED_WITNESS` | `7.807839488425002e-05` | [`recompute_b.py:22`](recompute_b.py#L22) |
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### IV-C, off-resonance bins
+
+The reduction reads the four reference pairs on their native clocks. Select counted bins with absolute offset at most two half widths and durations one through five for the 0.96–1.27 Meep range. The separate A1 calculation uses offsets five through twenty.
+
+```sh
+python tools/run_study.py --list 6
+python tools/run_study.py 6
+```
+
+This stage uses rfx fdcbad7 on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (3, 5). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `d_offres_measure.py`.
+
+The numerical outputs include `runs/round30d_results/per_pair.csv`.
+
+### Corrections 9 and 10
+
+A1 through A11 use compact numeric inputs, including the fitted box modes and frozen bin definitions. Preserve partial-coverage statuses. A5 lacks a domain-energy history. B1 uses the cavity records and the same checksum-pinned fit as the earlier differences.
+
+```sh
+python tools/run_study.py --list 31
+python tools/run_study.py 31
+```
+
+This stage uses NumPy, SciPy and the plotting environment on CPU, rfx f5271a on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (6, 19). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `run_all.py` → `recompute_b1pf.py`.
+
+The numerical outputs include `runs/b1pf.json`, `runs/numbers_recompute.json`.

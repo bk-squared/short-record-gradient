@@ -1,0 +1,10 @@
+case,group,solver,mesh_mm,delta,rho,L
+control,control,rfx,0.5,4.42,61.8,0.148
+B-ii-1,spacing,rfx,0.5,0.278,71.6,0.321
+B-ii-2,same-cavity,rfx,0.5,0.545,76.3,0.543
+B-ii-3,spacing,rfx,0.5,1.277,73.8,0.222
+C2,same-cavity,rfx,0.5,0.545,7.87,0.543
+C1,same-cavity,rfx,0.5,0.545,0.984,0.988
+C1,same-cavity,rfx,0.25,0.545,1.005,1.086
+C1,same-cavity,rfx,0.125,0.545,1.016,1.087
+C1,same-cavity,openEMS,0.5,0.545,0.983,1.062

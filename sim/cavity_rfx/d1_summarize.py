@@ -92,7 +92,7 @@ def main():
                      reference_imag=gr[k].imag,relative_error=err,witness=wv,
                      witness_over_relative_error=wv/err,absolute_difference_ratio=abs(g[k]-ge[k])/abs(g[k]-gr[k]),
                      witness_judged='',bin_index=row['bin_index'],bin_hz=row['bin_hz']))
-    for r in read(OUT/'d_observability.json')['rows']:
+    for r in (read(OUT/'d_observability.json')['rows'] if (OUT/'d_observability.json').exists() else []):
         amp=r['methods']['P+F']['amplitude']
         for pc in range(4):
             for fc in range(4,7):

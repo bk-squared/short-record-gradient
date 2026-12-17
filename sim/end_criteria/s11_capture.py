@@ -17,8 +17,8 @@ import numpy as np
 import jax
 import jax.numpy as jnp
 
-# Reuse the committed G8 build/configuration, without its acquisition ladder.
-path=Path(__file__).with_name('g8_run.py')
+
+path=_public_sim/'patch_notch_rfx/g8_run.py'
 exec(compile(path.read_text().split('start=time.monotonic();emit')[0],str(path),'exec'))
 assert a.kind=='g3'
 source=a.main/'rfx/sparams/msl.py';txt=source.read_text()
@@ -41,7 +41,7 @@ def add_saves(sim,frame):
                 sim.add_probe(pos,p.component);points.append(dict(index=idx,component=p.component))
         specs.append(dict(name=p.name,region=list(region),index=ix,start=start,stop=len(points)))
     sim._internal_probe_indices.update(range(base,len(sim._probes)))
-    # Native V/I functions on an identity basis give their exact linear map.
+
     identity=np.eye(len(points));planes={}
     for sp in specs:
         r=sp['region'];planes[sp['name']]=SimpleNamespace(accumulator=jnp.asarray(identity[:,sp['start']:sp['stop']].reshape(len(points),r[1]-r[0],r[3]-r[2])))
@@ -83,17 +83,17 @@ def acquire_saved(label,n,freqs):
     print('DONE saved',label,time.monotonic()-start,flush=True)
     del sim; jax.clear_caches()
 
-# No physics/configuration changes: existing reference_broad acquisition only.
+
 freqs=np.linspace(2e9,7e9,1001)
-# Same bounded setup smoke as the original driver, before the long capture.
+
 acquire_saved('smoke',64,np.linspace(2e9,7e9,5))
 acquire_saved('reference_broad',73026,freqs)
-# Patch geometry metadata only, no FDTD.
+
 import g8_e1_scene as patch
 patch.REPO_ROOT=a.main;patch.TUTORIAL=a.main/'examples/tutorials/patch_antenna_demo.py'
 sim,info=patch.build_e1_scene();grid=sim._build_nonuniform_grid()
 from rfx.nonuniform import _build_wp_meta
-# Reconstruct the geometric integration weights, as used by the wire metadata.
+
 cells=info['port']['predicted_cells'];mid=info['port']['predicted_mid'];i,j,k=mid
 emit('patch_port_geometry.json',dict(info=info,d_par_m=[float(grid.dz[c[2]]) for c in cells],
  dual_x_m=float((grid.dx_arr[i-1]+grid.dx_arr[i])/2),dual_y_m=float((grid.dy_arr[j-1]+grid.dy_arr[j])/2)))

@@ -70,7 +70,12 @@ def step0_read(state, scene='round28'):
         designs=[dict(evaluation=k, params=r['params'], alpha_id=r['alpha_id'],
                       f_id=r['f_id'], Q=r['Q'], dJ_dell=r['gradient'][-1]) for k, r in sorted(rows.items())])
     if failure:
-        report['outcome'] = '; '.join(outcomes) if outcomes else ''
+        report['outcome'] = 'precondition failed; no arm runs under this declaration'
+        return report
+    report.update(alpha_ratio=rows[1]['alpha_id'] / rows[0]['alpha_id'], Q_ratio=rows[1]['Q'] / rows[0]['Q'])
+    report['passed'] = (scene == 'round23' or report['alpha_ratio'] <= .9) and report['Q_ratio'] > 1.10
+    report['outcome'] = ('step 0 permits arms' if report['passed'] else
+                         'precondition failed; no arm runs under this declaration; a changed design requires a new predeclaration')
     return report
 
 

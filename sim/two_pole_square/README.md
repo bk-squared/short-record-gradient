@@ -21,7 +21,7 @@ Run in the GPU environment from the repository root:
 ```sh
 export RFX_SOURCE_SHA=4c7bbf2fb07ca139ed470b1353164e48cfa6386d
 export PYTHONPATH="$PWD/software/rfx-design"
-export JAX_PLATFORMS=cuda
+export JAX_PLATFORMS=cuda,cpu
 export JAX_ENABLE_X64=false
 export R28_ROOT=runs/square
 R28_OUT=runs/square/start python sim/two_pole_square/r28_tp2_start.py --rfx-checkout software/rfx-design
@@ -42,7 +42,7 @@ To regenerate the qualification independently:
 ```sh
 export RFX_SOURCE_SHA=4c7bbf2fb07ca139ed470b1353164e48cfa6386d
 export PYTHONPATH="$PWD/software/rfx-design"
-export JAX_PLATFORMS=cuda
+export JAX_PLATFORMS=cuda,cpu
 export JAX_ENABLE_X64=false
 export R27_ROOT=runs/square-qualification
 R27_OUT=runs/square-qualification/qualification python sim/two_pole_square/r27_tp_qualification.py --rfx-checkout software/rfx-design
@@ -83,3 +83,22 @@ An original command can override a default. The commands above state the setting
 | `ND` | `16` | [`r28_tp2_scene.py:25`](r28_tp2_scene.py#L25) |
 | `OUTPUT_MM` | `(12.0, 18.0, 0.0)` | [`r28_tp2_scene.py:26`](r28_tp2_scene.py#L26) |
 | `QD` | `4201.0825` | [`r28_tp2_scene.py:27`](r28_tp2_scene.py#L27) |
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### VII-B, square optimization
+
+The start gate fixes the two-pole design before the five arms run. Each endpoint uses three mesh sizes. Retain the 0.5 mm truth records for predictions.
+
+```sh
+python tools/run_study.py --list 11
+python tools/run_study.py 11
+```
+
+This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `r28_tp2_start.py` → `r28_tp2_arm.py` → `r28_tp2_mesh.py` → `r28_tp2_predictions.py`.
+
+The numerical outputs include `runs/square/arm_A3/mesh_500/final_truth.json`, `runs/square/arm_B/arm_B.csv`, `runs/square/arm_B/final_design.json`, `runs/square/arm_B/mesh_500/final_truth.json`, `runs/square/predictions.json`, `runs/square/start/start_gate.json`.

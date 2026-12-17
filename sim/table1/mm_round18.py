@@ -12,10 +12,11 @@ import numpy as np
 import comparator as cp
 from mm_round17 import (HERE,ROOT,load,cx,save_results,normalization,inputs,dft,
                         native_dft,reflected,spectra,write,csvwrite,RUNGS)
+from g2_round10 import pack
 
 
 def cached(name):
-    folder=HERE/'round17_results'/name;m=load(folder/'summary.json');z=np.load(folder/'modes.npz')
+    folder=ROOT/'round17_results'/name;m=load(folder/'summary.json');z=np.load(folder/'modes.npz')
     return m,{k:z[k] for k in z.files}
 
 
@@ -33,7 +34,7 @@ def select(out,m,z,value):
 
 
 def finish(out,name,m,z,selection,gradient,measured,ref,gate,extra=None):
-    info=dict(m['identification']);info.update(nominal_candidates_source=str(HERE/'round17_results'/name/'modes.npz'),
+    info=dict(m['identification']);info.update(nominal_candidates_source=str(ROOT/'round17_results'/name/'modes.npz'),
       read_selection=selection,derivative_method='saved nominal full-candidate implicit JVP restricted to read set' if name in ('patch','notch','cavity') else 'fixed-K frozen nominal Jacobian warm-start FD; no perturbed pencil identification')
     if extra:info.update(extra)
     save_results(out,name,z['s'],z['r'],z['ds'],z['dr'],info,m['declared_tau_s'],m['frequency_hz'],ref['record_ends_s'],gradient,measured,(z['w'],z['dw']),ref,gate,m.get('previous_full_form'))
@@ -80,13 +81,18 @@ def external(name,out):
     z['ds']=(ss[0]-ss[1])/(2*h);z['dr']=(rr[0]-rr[1])/(2*h)
     gradient=grad();slow=ref['slowest_tau_s'];g12=grad(12*slow) if min(ends)>=12*slow else None;g16=grad(16*slow) if min(ends)>=16*slow else None;ref=cp.reference_check(z['s'],ends,g12,g16)
     k=int(np.argmin(abs(z['s'].imag-2*np.pi*f)));gate=cp.fd_check(gradient,grad(half=True),[q['frequency_move_halfwidths'][k] for q in fits[:2]]);gate=cp.apply_move_gate(gate,fits)
+    if not (np.all(np.isfinite(z['ds'])) and np.all(np.isfinite(z['dr']))):
+        report=dict(structure=name,status='not determined: warm-fit move gate failed; origin residues nonfinite',reference=ref,
+          derivative_gate=gate,read_selection=selection,warm_fits=fits,frequency_hz=f,identified_passive_poles=int(len(z['s'])),
+          identification=m['identification'],reference_gradient=gradient,trend=dict(counting_rungs=0,ratio_range=None))
+        write(out/'summary.json',json.loads(json.dumps(report,default=pack),parse_constant=lambda _:None));return
     extra=dict(reference_value=value,warm_fits=fits,h=h)
     if name=='openems':extra['half_step_mode_derivatives']=dict(ds=(ss[2]-ss[3])/h,dr=(rr[2]-rr[3])/h)
     finish(out,name,m,z,selection,gradient,lambda T:float(abs(grad(T)-gradient)/abs(gradient)),ref,gate,extra)
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('structure',choices=['openems','patch','notch','meep','cavity']);a=p.parse_args();out=HERE/'round18_results'/a.structure;out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
+    p=argparse.ArgumentParser();p.add_argument('structure',choices=['openems','patch','notch','meep','cavity']);a=p.parse_args();out=ROOT/'round18_results'/a.structure;out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
     if a.structure in ('patch','notch','cavity'):rfx(a.structure,out)
     else:external(a.structure,out)
     write(out/'execution.json',dict(wall_s=time.monotonic()-start,peak_RSS_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,numpy=np.__version__,python=sys.version,commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),new_FDTD=False,execution='local CPU'))

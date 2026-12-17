@@ -17,7 +17,7 @@ python sim/meep_2d/meep_round6.py --mode old --round4 runs/meep-stage4 --round5 
 ```
 
 Before the second command, copy the original numerical tutorial receipt:
-`cp sim/meep_2d/inputs/tutorial.json runs/meep-stage1/tutorial.json`.
+`python sim/meep_2d/place_receipt.py --out runs/meep-stage1`.
 The code reads that receipt; the tutorial log name is only output provenance and is not opened.
 For the old route, use `--adjoints sim/meep_2d/inputs/adjoints` instead of `runs/meep-adjoints`.
 This supplies the actual saved adjoint source-end times. Both inputs have generators below.
@@ -89,3 +89,22 @@ An original command can override a default. The commands above state the setting
 | `H_VALUES` | `(0.01, 0.003, 0.001, 0.0003, 0.0001)` | [`xm_meep.py:38`](xm_meep.py#L38) |
 | `H` | `0.0003` | [`xm_round4.py:17`](xm_round4.py#L17) |
 | `RUNGS` | `(1, 2, 3, 4, 5, 6, 8)` | [`xm_round4.py:17`](xm_round4.py#L17) |
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### Fig. 4, Meep cavity
+
+Run the tutorial, signed traces, adjoints and both completion passes. The old pass supplies the lower-Q completion rows. The new pass selects the high-Q step.
+
+```sh
+python tools/run_study.py --list 3
+python tools/run_study.py 3
+```
+
+This stage uses Meep 1.34.0 on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `xm_meep.py` → `xm_round4.py` → `lm_round5.py` → `lm_round5_adjoints.py` → `meep_round6.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `meep_law_round5.csv`, `meep_law_round6_q3000.csv`, `table3/meep_completion_round6.csv`, `table3/meep_completion_round6_new.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 3 --out data` installs these files for the readers.

@@ -53,7 +53,7 @@ def main():
                             peak_S21_C_over_A_range=[min(c / a for a, c in peaks), max(c / a for a, c in peaks)],
                             G3_max_A=max(a for a, _ in g3), G3_max_C=max(c for _, c in g3),
                             G3_C_points_above_1p001=sum(c > 1.001 for _, c in g3),
-                            formA_faithfulness_max=faith, n_points=len(s['points']))
+                            formC_faithfulness_max=faith, n_points=len(s['points']))
     
     print(json.dumps(out, indent=1))
     json.dump(out, open(os.path.join(HERE, 'r32_meep_scan_read.json'), 'w'), indent=1)

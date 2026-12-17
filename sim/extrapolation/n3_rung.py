@@ -31,13 +31,13 @@ GATE_STEPS = 27578
 
 
 def arm_table():
-    """Extend the unchanged harness with float64 noise-matched thresholds."""
+    """Index the common settings used by the direct and supervised sweeps.
+
+    Both include the five noiseless controls, the fixed threshold and the
+    noise-matched thresholds. A matched arm shares its seed and full record
+    with the corresponding fixed-threshold arm.
+    """
     rows = harness.arms()
-    for snr in (80., 60., 40., 30., 20.):
-        for seed in range(5):
-            rows.append(dict(name=f'noise_matched_{snr:g}_seed{seed}', family='noise_matched',
-                             **{**harness.DEFAULT, 'snr': snr, 'seed': seed,
-                                'sv_rel': float(np.float64(10.) ** (-np.float64(snr) / 20.))}))
     return {row['name']: row for row in rows}
 
 
@@ -214,8 +214,8 @@ def run(a):
         require_gate(a.gate, provenance, a.stored)
     prediction = None
     if noisy and a.steps == LONG_STEPS:
-        if os.environ['MEMORY_CLASS'] != 'gpu-a6000' or os.environ['MEMORY_LIMIT'] != '192Gi':
-            raise RuntimeError('131 ns noisy rung requires the one 192 GiB class attempt')
+        if float(os.environ['MEMORY_LIMIT']) < 192:
+            raise RuntimeError('131 ns noisy rung requires at least 192 GiB of RAM')
         prediction = require_prediction(a.prediction, arm)
         claim = a.out.parent / 'attempts-192' / path.stem
         claim.parent.mkdir(parents=True, exist_ok=True)
@@ -294,7 +294,7 @@ def run(a):
                job=os.environ.get('JOB_ID'), memory_class=os.environ['MEMORY_CLASS'],
                memory_limit=os.environ['MEMORY_LIMIT'], wall_s=time.perf_counter() - began,
                peak_host_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
-    if row['status'] == 'not computed (memory)' and os.environ['MEMORY_LIMIT'] != '192Gi':
+    if row['status'] == 'not computed (memory)' and float(os.environ['MEMORY_LIMIT']) < 192:
         exclusive_json(a.out / 'attempts' / path.name, row)
         return 86
     exclusive_json(path, row)
@@ -361,7 +361,7 @@ def memory_outcome(a, evidence):
     row['job_peak_bytes'] = evidence['job_peak_bytes']
     if context_path.exists() and (row['product_commit'] != harness.RFX_SHA or row['identification_commit'] != IDENT_SHA):
         raise ValueError('OOM evidence has different pinned commits')
-    if evidence['memory_limit'] == '192Gi' and evidence['memory_class'] == 'gpu-a6000':
+    if float(evidence['memory_limit']) >= 192:
         claim = a.out.parent / 'attempts-192' / output_path(a).stem / 'job.json'
         if a.steps == LONG_STEPS and json.loads(claim.read_text())['job'] != evidence['job']:
             raise ValueError('OOM job differs from the single permitted attempt')
@@ -524,7 +524,7 @@ def main():
                    memory=dict(cause=f'MemoryError: {exc}'), job=os.environ.get('JOB_ID'),
                    memory_class=os.environ['MEMORY_CLASS'], memory_limit=os.environ['MEMORY_LIMIT'],
                    peak_host_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
-        destination = output_path(a) if os.environ['MEMORY_LIMIT'] == '192Gi' else a.out / 'attempts' / output_path(a).name
+        destination = output_path(a) if float(os.environ['MEMORY_LIMIT']) >= 192 else a.out / 'attempts' / output_path(a).name
         exclusive_json(destination, row)
         return 86
 

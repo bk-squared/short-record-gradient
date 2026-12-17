@@ -19,16 +19,16 @@ def mesh_values(frequencies_hz, qs):
 
 
 def run():
-    path = HERE / 'inputs/20261122-mesh-trend.md'
+    import csv
+    path = HERE / "inputs/box_modes.csv"
     values, used = {}, {}
-    for line, text in enumerate(path.read_text().splitlines(), 1):
-        cells = [v.strip() for v in text.split('|')]
-        if len(cells) < 5 or not re.fullmatch(r'0\.(?:5 mm \(ND9\)|25 mm|125 mm)', cells[1]):
-            continue
-        fs = [float(cells[i].split()[0])*1e9 for i in (2, 3)]
-        qs = [float(v.strip()) for v in cells[4].split('/')]
-        values[cells[1]] = mesh_values(fs, qs)
-        used[cells[1]] = line
+    with path.open() as stream:
+        for line, row in enumerate(csv.DictReader(stream), 2):
+            key = row["mesh_mm"] + " mm"
+            fs = [float(row[k])*1e9 for k in ("f120_GHz", "f210_GHz")]
+            qs = [float(row[k]) for k in ("Q120", "Q210")]
+            values[key] = mesh_values(fs, qs)
+            used[key] = line
     if len(values) != 3:
         raise ValueError('three mesh rows required')
     rounded = {k: {'halfwidth_MHz': [f'{x:.1f}' for x in v['halfwidth_MHz']],

@@ -8,6 +8,7 @@ import argparse
 import csv
 import io
 import json
+import math
 import os
 import subprocess
 import shutil
@@ -425,6 +426,30 @@ def derived(n11_content=None):
     return out
 
 
+RECOMPUTED = ('twopole_model/synthesis_designs.csv', 'd1_tm110_gradients.csv', 'energy_stop_cavity_extra.csv',
+              'two_pole_circ_scan.csv', 'two_pole_circ_optimum.csv')
+RECOMPUTED_TOLERANCE = 1e-6
+
+
+def numeric_difference(stored, fresh):
+    """Largest relative difference between two CSV tables, or None when a non-numeric cell or the shape differs."""
+    tables = [list(csv.reader(io.StringIO(content.decode()))) for content in (stored, fresh)]
+    if [len(row) for row in tables[0]] != [len(row) for row in tables[1]]:
+        return None
+    largest = 0.0
+    for old, new in zip(*(sum(table, []) for table in tables)):
+        if old == new:
+            continue
+        try:
+            x, y = float(old), float(new)
+        except ValueError:
+            return None
+        if not (math.isfinite(x) and math.isfinite(y)):
+            return None
+        largest = max(largest, abs(x - y) / max(abs(x), abs(y), 1e-6))
+    return largest
+
+
 FIGURES = (
     'fig_concept', 'fig_circ_cavity', 'fig_floor', 'fig_end_criteria',
     'fig_stops', 'fig_extrapolation', 'fig_optimum_pair', 'fig_synthesis',
@@ -448,7 +473,12 @@ def main():
         destination = DATA/name
         if args.check:
             same = destination.exists() and destination.read_bytes() == content
-            print(('OK ' if same else 'MISMATCH ') + 'data/' + name)
+            note = ''
+            if not same and destination.exists() and name in RECOMPUTED:
+                difference = numeric_difference(destination.read_bytes(), content)
+                same = difference is not None and difference <= RECOMPUTED_TOLERANCE
+                note = f' (recomputed on this platform; largest relative difference {difference:.1e})' if same else ''
+            print(('OK ' if same else 'MISMATCH ') + 'data/' + name + note)
             failures += not same
         else:
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -471,6 +501,7 @@ def main():
             print(('OK ' if same else 'MISMATCH ') + name)
             failures += not same
     scripts = [ROOT/'figures'/f'{name}.py' for name in FIGURES]
+    scripts += sorted((ROOT / "figures/letter").glob("r*.py"))
     scripts += sorted(path for path in (ROOT/'tables').glob('*.py') if not path.name.startswith('_'))
     for script in scripts:
         result = subprocess.run([sys.executable, str(script)], cwd=ROOT)

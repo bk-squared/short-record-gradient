@@ -1,7 +1,7 @@
 # Ring resonator field sensitivity
 
 Section VIII-D tests a point-field sensitivity in a Meep ring example. It is not a through-port S-parameter
-measurement. The narrowband mode quoted in the text has Q 1682 and agreement within 1.3 % over one to five decay times.
+measurement. The narrowband mode quoted in the text has Q 1682 and agreement within 1.4 % over one to five decay times.
 The distributed `data/n7_ring/curves.csv` includes all three tutorial modes, including Q 1682.
 For that mode, Q = pi frequency T / alphaT and the largest error-to-estimate departure at one to five decay times
 is 1.3334 %, which prints as 1.3 %. `tables/text_values.py` recomputes both from the measured columns.
@@ -20,22 +20,28 @@ export N7_SOURCE_COMMIT=$(git rev-parse HEAD)
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 python sim/n7_ring/n7_meep.py reproduce --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log-
-python sim/n7_ring/n7_meep.py run --name nominal --p 0 --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log-
+python sim/n7_ring/n7_meep.py run --name nominal --p 0 --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log- --duration 49141.6198734723
 ```
 
 The first command compares three tutorial mode frequencies to within 5e-4 and Q to within 1 %, then writes
-`reproduction.json` with a 16-decay-time reference duration. The second uses it and writes native `record.npz`,
+`reproduction.json` with a 16-decay-time reference duration. The second writes native `record.npz`,
 `metadata.json` and a `nominal.json` pointer. `N7_SOURCE_COMMIT` is the public companion revision; `JOB_ID` only
 names the local result. `--p` is ln-epsilon perturbation of the ring dielectric, not a source perturbation.
 The documented original nominal study uses epsilon_r=11.56, inner/outer radii 1/2, a 16 x 16 cell,
 PML thickness 2, resolution 10 and an Ez point monitor at (1.1,0), set in `n7_meep.py`.
 The Gaussian source has center 0.15 and fwidth 0.1 in Meep units.
 
+`--duration 49141.6198734723` is the record length of the published records. The duration that `reproduce` writes comes from a
+Harminv Q of the Q 1682 mode, which differs by a few tenths of a percent between reproductions (1679.9, 1681.3 and 1687.5
+in the records). A record set
+from it can fall just short of the 16 decay times that `n7_analyse.py` requires for that mode (15.99 in one rerun), and the
+analysis then stops. With the published length the mode has 16.05 decay times.
+
 The original signed step is 1e-5, checked explicitly by `n7_analyse.py`. Complete the acquisition in the same Meep environment:
 
 ```sh
-python sim/n7_ring/n7_meep.py run --name plus --p 1e-5 --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log-
-python sim/n7_ring/n7_meep.py run --name minus --p=-1e-5 --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log-
+python sim/n7_ring/n7_meep.py run --name plus --p 1e-5 --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log- --duration 49141.6198734723
+python sim/n7_ring/n7_meep.py run --name minus --p=-1e-5 --root runs/ring --n7-meep-input-1 runs/ring --n7-meep-input-2 runs/ring/log- --duration 49141.6198734723
 ```
 
 Each acquisition writes the pointer JSON consumed by the analysis. Then, in the separate CPU identification environment:
@@ -74,3 +80,22 @@ an incomplete reference as valid. The raw arrays are excluded; the acquisition s
 `n7b_calibrate.py` then compares point-field and modal responses. This is a separate geometry from the tutorial.
 The analysis scripts read `N7_RFX_COMMIT` and `N7_SOURCE_COMMIT` for provenance and `JOB_ID=local` for output naming.
 Use the pinned public identification source in the CPU environment. A revision string records provenance; it does not select or install that source.
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### VIII-D, ring tutorial
+
+Use separate Meep and identification interpreters. The tutorial checks three modes before recording the nominal and signed fields.
+
+```sh
+python tools/run_study.py --list ring
+python tools/run_study.py ring
+```
+
+This stage uses Meep 1.34.0 on CPU, rfx b56d5a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `n7_meep.py` → `n7_analyse.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `n7_ring/curves.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py ring --out data` installs these files for the readers.

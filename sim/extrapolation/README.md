@@ -7,9 +7,9 @@ matrix pencil with the derivative of a fitted exponential model at five wire dep
 
 Use JAX and jaxlib 0.10.2, NumPy 2.4.6 and SciPy in [the rfx analysis environment](../../environments/rfx.md).
 Acquisition uses float32 rfx `fdcbad7`; the later pole analysis uses a separate CPU float64 identification build.
-The later identification is public rfx `b56d5abaa7`; the earlier extrapolation implementation uses `f5271ac350`. The pencil source also loads a checksum-pinned `diagnose.py` that contains private machine paths.
-It cannot be rewritten while preserving its checksum, so that historical route remains unavailable.
-The analysis commands below describe the numerical stages and expected inputs, not an end-to-end validated chain.
+The later identification is public rfx `b56d5abaa7`; the earlier extrapolation implementation uses `f5271ac350`.
+The pencil and band checks verify the shared diagnosis module in `sim/common/`.
+Use the recipes below for complete command lines and environment settings.
 The distributed numerical checks are complete without these dependencies:
 
 ```sh
@@ -26,7 +26,7 @@ identification setting on each retained prefix; compare the fitted and pencil de
 samples along the saved tangent; and reduce the per-depth cells. The following sample acquisition is available:
 
 ```sh
-python sim/cavity_rfx/h_run.py --boards 1 2 --out runs/cavity --product-max-tau 0.5 --rfx-checkout software/rfx-cavity
+python sim/cavity_rfx/h_run.py --boards 1 2 --out runs/cavity --product-max-tau 0.2 --rfx-checkout software/rfx-cavity
 ```
 
 For the robustness analysis, `n3_arms.py --phase comparator` runs the nominal comparison;
@@ -40,9 +40,9 @@ comparison JSONs. `n3_reference.py` performs the reference identification in a s
 `n11_study.py` performs a comparison, acquires a depth case, or evaluates perturbed responses.
 `n11_readings.py` reduces those outputs to cells. No missing-input placeholder should be treated as a successful run.
 
-## Direct robustness chain
+## Whole-run robustness chain (large memory)
 
-In the CPU float64 environment, with public rfx `f5271ac350` on PYTHONPATH:
+For the original single-process sweep (188 GiB observed), use CPU float64 with public rfx `f5271ac350` on PYTHONPATH. For 64 GiB, use study 16 below.
 
 ```sh
 export JOB_ID=local
@@ -102,61 +102,86 @@ The two predecessor folders must remain present because these scripts import the
 | `--out` | New per-setting or per-depth results | Current analysis stage | Current companion scripts | `runs/extrapolation` |
 | `--n3-arms-rfx-sha` | Revision of the pole-fitting rfx source | External checkout | `f5271ac350` | `f5271ac350` |
 | `--n3-reference-ident-sha`, `--n3-rung-ident-sha` | Revision of the independent identification source | External checkout | `b56d5abaa7` | `b56d5abaa7` |
-| `--n3-rung-input-1` | Local log directory | Create before launching | Not applicable | `runs/logs` |
-| `--n3-rung-input-2` | Prepared robustness data | Missing preparation step | Same as `--data` | `runs/robustness-inputs` |
-| `--n3-rung-input-3` | Stored per-length nominal comparison | Original comparison analysis | Same identification source | `runs/reference-analysis.json` |
-| `--n3-rung-input-4` | Output root | Current per-length command | Current scripts | `runs/robustness` |
-| `--n3-rung-input-5` | Successful nominal comparison JSON | `n3_rung.py gate` with complete inputs | Same source | `runs/robustness-comparison.json` |
-| `--n3-rung-input-6` | Per-setting memory and duration plan | Supplied `n3_long_prediction.py` using actual memory measurements | Same source | `runs/robustness-plan.json` |
-| `--n11-study-input-1`, `--n11-comparator-input-1`, `--pf-primal-diag-input-1` | Original nominal comparison metadata and NPZs | Original analysis; complete input not distributed | Same later identification | `runs/reference-analysis` |
-| `--n11-study-input-2`, `--n11-comparator-input-3` | Reduced robustness results with per-prefix settings | Robustness analysis | Same later identification | `runs/robustness-results` |
-| `--n11-study-input-3` | Matched-pole finite-difference reference results | `n11_rn.py` | Same pencil source | `runs/pencil-reference` |
-| `--n11-comparator-input-2` | Wire-depth acquisition and analysis root | `native_stops/n8_run.py`, `n8_analyse.py` | rfx `fdcbad7` plus later identification | `runs/depths` |
-| `--n11-comparator-input-4`, `--n11-fd-check-input-1`, `--n11-rn-input-1`, `--pf-primal-diag-input-2` | Destination for comparisons and diagnostics | Current command | Current scripts | `runs/pencil-check` |
-| `--record-dir` in `n11_readings.py` | One named record and its results, repeated for depths | `n11_study.py record` | Same source | `d0.5=runs/depth-0.5` |
-| `--pe-dir` | Results of the perturbed-response calculation | `n11_study.py pe` | Same source | `runs/perturbed` |
-| `--n8-root` | Analysed wire-depth references | `n8_analyse.py` | Same source | `runs/depths` |
-| `--inputs` of the pencil checks | Original input manifest, raw records and comparison metadata | Preparation not distributed | Same source | `runs/pencil-inputs` |
-| `--round36`, `--round35` | Earlier numerical CSVs used only for comparison | Distributed data | Superseded implementation | `data/round36_pencilad/arm_a.csv`, `data/round35_extrapfd/arm_x.csv` |
-| `--root` | Root of acquired cavity and depth directories | Acquisition stages | Same source | `runs` |
-| `--rn-reference` | Matched-pole reference calculation | `n11_rn.py` | Same source | `runs/pencil-reference` |
-| `--stored` | Original nominal comparison metadata | Original analysis, not the public cell CSV | Preparation not distributed | `runs/reference-analysis` |
-| `--n3-results` | Robustness results | Robustness analysis | Same source | `runs/robustness-results` |
 
-For a local process the diagnostic scripts read `JOB_ID=local`, `COMPUTE_NODE=local` and
-`N11_HISTORY_HOME` (the root of imported predecessor inputs). `n11_rn.py` also requires
-`N11_RN_FORM=amended`; its alternative `as_written_sfun` evaluates the earlier formula.
-`N11_RN_STEP_DIVISORS` controls the perturbation sequence; use the original input's values rather than guessing.
-The supervised robustness runner also reads `MEMORY_CLASS` and `MEMORY_LIMIT` and checks for a 192 GiB memory
-allocation. Those variables describe actual resources; changing their strings cannot make a smaller machine valid.
-A complete local command for that supervised path cannot yet be given without its original measured planning receipts.
+## Run from a clean clone
 
-The default settings in `n3_arms.py` are five channels, relative singular-value threshold 1e-6,
-pencil parameter 0.33, four samples per highest-frequency period and window start at T/2.
-The noise study adds white noise to each channel, scaled by its RMS in the fitting window; the saved tangent
-is noise-free. Five seeds are used at each SNR. `data/extrapolation/settings.csv` retains the per-setting,
-per-prefix numerical results and `levels.csv` the noise summaries. Read the `rungs` JSON column for the exact
-sample times, error, model order and acceptance outcome. The `pole_accuracy` JSON column also retains the nearest-pole
-frequency discrepancy in modal half-widths (`df`) and relative decay-rate discrepancy (`da`);
-`window_error_comparison` retains window-check error divided by true sensitivity error. Their reduction to text is in `tables/text_values.py`.
-The compact summary does not retain every original per-pole frequency/decay comparison or the below-noise-threshold sweep.
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-Original hardware and wall time: the direct pencil check records Python 3.11.2, JAX/jaxlib 0.10.2 and NumPy 2.4.6
-on CPU, but its processor model and total time were not recorded. The larger robustness identifications requested
-192 GiB host RAM; their end-to-end wall time is not recorded here. A solver rerun must be followed by the numerical
-and pole-count checks, not just a successful process exit. Compare the corrected cell percentages at their printed
-precision and compare `e_lin` using the same retained-count condition.
+### VI-C, settings and noise
 
-## Numeric settings in the supplied inputs
+Study 16 runs the comparator, then launches serial workers for the settings, noise-matched thresholds
+and fixed thresholds. It identifies the reference independently and merges the results. The original
+`--phase arms` command above remains available on a large host.
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+Use Linux with cgroup v2 for the 25 long fixed-threshold fits. They need
+[memkind with libmemtier](https://github.com/memkind/memkind): `bash environments/setup.sh memtier` builds
+release 1.14.0 and sets `N3_MEMTIER` in `software/env.sh` (install `autoconf automake libtool make g++ libnuma-dev` first);
+or put a `libmemtier.so` of your own on the loader search path. Use a
+disk-backed filesystem with at least 256 GiB free for `N3_SCRATCH` (default
+`runs/robustness/scratch`). Avoid tmpfs. The scratch estimate allows about 30% above the
+largest observed allocation footprint. Each worker releases its file before the next starts.
+Paging can substantially increase runtime.
 
-| Definition | Value | File and line |
-|---|---|---|
-| `TIE_RATIO` | `1.1` | [`n11_readings.py:22`](n11_readings.py#L22) |
-| `STEPS` | `(5246, 7868, 10491, 13113, 15736, 20981, 26226, 27578, 55156)` | [`n11_study.py:29`](n11_study.py#L29) |
-| `BASEBAND_HZ` | `400000000.0` | [`n3_reference.py:20`](n3_reference.py#L20) |
-| `LONG_STEPS` | `137889` | [`n3_rung.py:29`](n3_rung.py#L29) |
-| `GATE_STEPS` | `27578` | [`n3_rung.py:30`](n3_rung.py#L30) |
-| `STEPS` | `5246` | [`pf_primal_diag.py:21`](pf_primal_diag.py#L21) |
+Run the analysis inside a job with a 56–64 GiB memory limit. If no limit of 64 GiB or less
+is visible, the long worker uses a user systemd scope with `MemoryMax=56G`, which requires a
+user systemd manager with memory control. Only those workers preload libmemtier. They check
+that a JAX CPU buffer resides in a shared mapping in the scratch directory before fitting.
+Use `--only 16` if study 1 has already acquired the records.
+
+On a host where one process may use about 200 GiB, set `N3_MEMORY=plain` to run the long fits in memory, as the published fits were run: one 137,889-step fixed-threshold fit reached 188 GiB by itself. Then neither libmemtier nor the scratch file is used.
+
+The disk-backed route has not yet completed a fit. Its first run (Linux, memkind 1.14.0, cgroup limit 64 GiB) ended with a segmentation fault in the first long fit, before any output, and the cause is not yet known. The December 2026 rerun ran with `N3_MEMORY=plain` under a 200 GiB limit; its long fits peaked at 189 GiB.
+
+```sh
+python tools/run_study.py --list 16
+python tools/run_study.py 16
+```
+
+The estimated per-process peak is **about 56 GiB** in a 56 GiB scope. Budget 64 GiB for the
+analysis. This is a planning estimate for the split run, not a measured peak. The comparator
+previously used 10.9 GiB, settings and short noisy fits reached 43.4 GiB, and the matched
+thresholds were projected below 25 GiB from the shorter fits. For the separate reference
+worker the identification estimate is about 54 GiB for the full-band window from 2 to 3.2
+decay times (about 15,730 decimated samples and five channels). Study 1 runs separately.
+
+One 137,889-step fixed-threshold noise case reached 188 GiB by itself. The noise raises
+the retained rank. In the second fit the 103,417 samples and five channels require about
+15 GiB per complex128 derivative array at 2,000 poles. The projection, QR factors and
+derivative temporaries coexist. Splitting the arms alone leaves those arrays in memory.
+The long workers use the same operations on file-backed allocations so Linux can reclaim
+pages under the memory limit. No samples, poles, seeds or witness fits are dropped.
+
+Use `python tools/run_study.py --list 16` to see the commands. Each `--phase pieces --group`
+invocation runs one arm per child. In the fixed group the first nine lengths and the longest
+length run in separate processes. Each regenerates the full seeded draw before slicing.
+Rerun the same command to resume completed rungs in the same environment. Use a fresh
+output directory for different inputs. The merge requires the comparator, a usable reference,
+and all ten lengths of all 72 arms.
+
+In `summary.json`, `arms[].T_1percent_ns` uses the first passing suffix, with infinity for
+no crossing. `median_T_1percent_ns` combines five seeds per level for each threshold.
+`noiseless_poles_at_T_1percent` gives the range of pole counts at those crossings.
+`accurate_noiseless_max` uses all accurate noiseless settings and lengths for the pole errors.
+
+The numerical outputs include `runs/robustness/comparator.json`, `runs/robustness/noise_80_seed0_noise.json`, `runs/robustness/reference_check.json`, `runs/robustness/summary.json`.
+
+A rerun from a clean clone on the lab cluster, on CPU, gave every value of VI-C and reply 1.6 as printed: 32 values match at printed precision, and the three crossings the text gives as absent are absent. Against the distributed `data/extrapolation/settings.csv` (42 arms, 420 lengths) its pole counts, ranks, check acceptances and pole-bar verdicts are equal, and the simulation times are identical. The errors ε_TM110 and ε_band and the check value agree within 4e-5 relative, and the pole errors within 3.4e-9 half-widths in frequency and 4.3e-10 in decay. The per-seed ranks and pole counts of `data/extrapolation/levels.csv` are equal.
+
+### VI-D, Table R1 and reply R4
+
+Generate nominal and perturbed comparisons on board 2. Use the original predecessor CSVs for the reference gates. Recompute six records and the perturbation series, then select judged cells from the readings. Use the paired pencil derivative for the paper.
+
+```sh
+python tools/run_study.py --list 17
+python tools/run_study.py 17
+```
+
+This stage uses rfx f5271a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 192 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (16, depths). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `n11_rn.py` → `n11_fd_check.py` → `n11_study.py` → `n11_readings.py` → `reduce_study.py`.
+
+`n11_rn.py` rewrites `runs/rn/rn_steps.json` after each of its 18 cells, and a rerun resumes from it. Once all 18 are done, it writes `runs/rn/rn.json`, from which `n11_study.py` takes the reference gradient of the six cells it reads as wrong.
+
+The projected files under `runs/reduced/data/` are `coupling/n11_cells.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 17 --out data` installs these files for the readers.
+
+A rerun from a clean clone on the lab cluster, on CPU, gave the same 215 cells with the same judged flags. Every value differs from the distributed `data/coupling/n11_cells.csv` only by round-off: the frozen route by at most 5.7e-10 in relative error, the pencil route, whose identification amplifies it, by at most 3.8e-6 (0.13 % of the value, board 1 with probes at 27,578 steps), and e_lin by at most 3.2e-8. On such a rerun `tools/regenerate.py --check` reports `data/coupling/n11_cells.csv` as MISMATCH. With the rerun's file in place, `tables/coupling_five_wires.py` (40 checks) and `tables/table3_cost.py` (20 checks) print the same values, and the six values of `tables/pencil_values.py` move in their fourth digit and match at printed precision. The rerun peaked at 32.2 GiB of host memory.

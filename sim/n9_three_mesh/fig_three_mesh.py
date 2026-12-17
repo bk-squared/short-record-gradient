@@ -128,4 +128,7 @@ def draw_three_mesh(png):
 
 
 if __name__ == '__main__':
-    draw_three_mesh(Path(sys.argv[1]))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("png", type=Path)
+    draw_three_mesh(parser.parse_args().png)

@@ -53,6 +53,25 @@ The identification helper also consumes `--n9-analyse-revision-1` (rfx `b56d5aba
 uses `N9_IDENT_PYTHONPATH`; it does not import the acquisition package. The noise-study
 input of `n9_analyse.py` is required only for that separate study, not for no-port identification.
 
-Repeat acquisition and identification at 0.25 mm with separate outputs. There is no missing small prepared input
+Repeat acquisition and identification at 0.25 mm with separate outputs. The summary reads the three record windows and the nested check. The full-band window from 0.625 to 2.5 predicted decay times only lists other passive poles between 5 and 11 GHz. Its planned pencil needs 116.7 GB at 0.5 mm and 118.8 GB at 0.25 mm, above the script's 100 GiB identification limit, so `R2.5_fullband.json` keeps the plan with status `planned`, `summary.json` records `full_band_status`, and `other_passive_poles` is empty, as in the original run. There is no missing small prepared input
 in these direct stages; the native arrays are regenerated. Historical summaries requiring an unavailable record
 remain outside this direct sequence.
+
+## Run from a clean clone
+
+Use the [solver setup](../../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### VIII-C, no-port control
+
+Inspect coefficients on three meshes, then acquire and identify the two supported no-port records at 0.5 and 0.25 mm.
+
+```sh
+python tools/run_study.py --list 32
+python tools/run_study.py 32
+```
+
+This stage uses rfx fdcbad7 on GPU, rfx b56d5a on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `noport_run.py`.
+
+The numerical outputs include `runs/no-port-0.5/coeff.json`, `runs/no-port-analysis-0.25/summary.json`, `runs/no-port-analysis-0.5/summary.json`, `runs/no-port-coefficients/dx0.125/coeff.json`, `runs/no-port-coefficients/dx0.25/coeff.json`, `runs/no-port-coefficients/dx0.5/coeff.json`.

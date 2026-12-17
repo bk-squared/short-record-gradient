@@ -138,7 +138,7 @@ def summarize(rows):
 def combine(work):
     """Read only stored JSON, applying the shared N-8 comparator once."""
     work = Path(work)
-    n1, n8 = work / 'n1-native-stops', work / 'n8-port-coupling'
+    n1, n8 = work / 'n1-native-stops', work / 'depths'
     rows, sources = [], []
     def load(path):
         sources.append(str(path))
@@ -151,8 +151,8 @@ def combine(work):
         if record != 'case3':
             revised = {r['criterion']: r for r in load(n1 / W_ROOT / record / 'w.json')['rows']}
         if record in ('case1', 'case2', 'case3'):
-            data = load(n1 / record / 'analysis.json')
-            meta_source = load(n1 / record / 'meta.json')
+            data = load(work / ('native-' + record) / 'analysis.json')
+            meta_source = load(work / ('native-' + record) / 'meta.json')
             comparator = meta_source['comparator']
             meta = dict(METADATA[record], Q=comparator['Q'], Q_source='meta.json comparator.Q')
         elif record in ('case4', 'case5'):
@@ -169,7 +169,7 @@ def combine(work):
         for stop in data['stops']:
             row = assemble_row(record, stop, meta, comparator, revised, windows.get(stop['criterion']) if record == 'case5' else None)
             row['source'] = str(n1 / CASES45 / 'cases45.json' if record in ('case4', 'case5') else
-                                (n8 if record in DEPTHS else n1) / record / 'analysis.json')
+                                (n8 / record if record in DEPTHS else work / ('native-' + record)) / 'analysis.json')
             rows.append(row)
     return dict(rules=RULES, sources=sources, rows=rows, summary=summarize(rows))
 
@@ -193,7 +193,7 @@ def write_outputs(result, out):
 def main():
     """Assemble into a fresh folder and print one completion line."""
     parser = argparse.ArgumentParser()
-    parser.add_argument('--work-root', type=Path, default=Path('/work'))
+    parser.add_argument('--work-root', type=Path, default=Path('runs'))
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     if not args.out.resolve().is_relative_to((args.work_root / 'n1-native-stops').resolve()) or not args.out.name.startswith('combined-'):

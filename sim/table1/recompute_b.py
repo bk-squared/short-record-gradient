@@ -238,16 +238,18 @@ def main():
     parser.add_argument('--cavity-summary', type=Path, required=True)
     parser.add_argument('--rfx-checkout', type=Path, required=True)
     parser.add_argument('--b2-only', action='store_true')
+    parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     os.environ['REPRO_RFX_CHECKOUT'] = str(args.rfx_checkout.resolve())
-    output = Path(__file__).with_name('recompute_b2.json') if args.b2_only else Path(__file__).with_suffix('.json')
+    output = args.output
     result = dict(status='running', B1=None, B2=None)
 
     def save():
         output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
         print(json.dumps(result, indent=2, allow_nan=False), flush=True)
 
-    subprocess.run(['sha256sum', '-c', 'SHA256SUMS'], cwd=args.inputs, check=True)
+    from record_manifest import verify
+    verify(args.inputs)
     result['input_manifest_sha256'] = hashlib.sha256((args.inputs / 'SHA256SUMS').read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory(prefix='recompute-b-') as temporary:
         temporary = Path(temporary)

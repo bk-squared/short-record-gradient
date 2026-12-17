@@ -48,7 +48,7 @@ def main():
     ax[0].axhline(0.01, color="0.75", lw=0.6)
     ax[0].text(7.9, 0.0115, "1 %", ha="right", va="bottom", fontsize=7, color="0.4")
     ax[0].set_xlim(0, 8); ax[0].set_ylim(1e-5, 1.5)
-    ax[0].set_xlabel(r"$\alpha_{110}T$"); ax[0].set_ylabel(r"Relative error at $f_{110}$")
+    ax[0].set_xlabel(r"Simulation time $\alpha T$"); ax[0].set_ylabel(r"Relative error at $f_{110}$")
     ax[0].legend(loc="lower left", fontsize=LEGEND_FS)
     r = rows("stop_spectra_cavity_fine.csv")
     g = lambda k: col(r, k)

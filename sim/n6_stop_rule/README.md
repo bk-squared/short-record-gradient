@@ -21,19 +21,19 @@ identification environment, the single-case replay command is:
 
 ```sh
 export PYTHONPATH="$PWD/software/rfx-identification"
-mkdir -p runs/n1-native-stops
-cp -a runs/native-case1 runs/n1-native-stops/case1
+
 export JOB_ID=local
 export JAX_PLATFORMS=cpu
 export JAX_ENABLE_X64=true
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
+
 python sim/n6_stop_rule/n6_replay.py --record n1-case1 --work-root runs --cache-root runs/stop-cache --out runs/stop-replay --memory-gib 88 --n6-rule-revision-1 b56d5abaa7 --s11-analyse-input-1 "$PWD/runs"
 ```
 
-The root must use the record layout read by `n6_replay.load_record`, not an arbitrary folder containing an NPZ.
-The original input tree also contains reduced identification and comparison metadata. A full preparation of that tree
-for all eight cases is not supplied, so this is a conditional analysis command, not a complete fresh-clone chain.
-It writes an identification cache and `n6_replay.csv` with every attempted prefix, candidate pole, window check,
+The runner reads cases 1–3 directly and five port-depth folders. The replay CSV records each candidate and accepted prefix.
+
+
+
 accepted time and sensitivity error. Compare its selected `epsilon_g` and `T_stop` with the matching distributed CSV.
 `tables/text_values.py` independently reads the selected errors from all eight distributed files.
 
@@ -53,9 +53,9 @@ accepted time and sensitivity error. Compare its selected `epsilon_g` and `T_sto
 | `--deadline` | Absolute wall-clock deadline in Unix seconds | Parent launcher | Not applicable | Omit for no explicit deadline |
 | `--mode` | Driver setup, initial evaluation, run or smoke | User setting | Same driver | `run` |
 
-The earlier square-filter driver reads the original square-filter qualification and checkpoint layout;
-that prepared layout is not fully generated here. It also reads `RFX_SOURCE_SHA=4c7bbf2...`,
-`N5_GPU=1`, `JAX_PLATFORMS=cuda` and `JAX_ENABLE_X64=false`. These belong to the driver;
+The square driver creates the plumbing and evaluation-zero checkpoints before the continuation. The runner sets the design revision and CUDA device.
+
+
 the worker uses CPU float64. `RUN_TIMEOUT` and `N6_JOB_STARTED` are optional timeout metadata.
 Do not mix the two rfx installations in one interpreter.
 
@@ -86,9 +86,9 @@ python sim/n6_stop_rule/a5_run.py --scene round23 --mode MODE --root runs/rule-s
 Run `smoke` (32 GiB), `plumb` (32 GiB), `step0` (96 GiB), then `R0` (96 GiB).
 The continuation modes `R`, `L`, `F` require the memory computed from `step0/step0.json`, not an arbitrary smaller limit.
 Run `a5_read.py --scene round23 --root runs/rule-single --out runs/rule-single/read` afterward.
-The required relocated arguments name the default output root and the two legacy scene-output roots; they are not calibration files.
-This source snapshot restores the implementation, but its committed numerical R/L/F outputs were not found.
-The 0.44 time-step fraction and path-accuracy claims therefore remain solver-only checks.
+Use `data/rule/R.csv`, `L.csv` and `F.csv` for the changing-loss paths. The earlier comparison is `square.csv`.
+
+
 
 
 ## Numeric settings in the supplied inputs
@@ -112,3 +112,46 @@ The imported `s11_analyse` DFT helper consumes `--s11-analyse-input-1` before th
 arguments. `"$PWD/runs"` is the absolute acquisition root: cavity and patch acquisitions write below it.
 These commands import only its transform functions and do not open this root; the native input paths
 remain those of the command's configuration or record loader.
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### V-C, eight records
+
+Run the same prefix identification and stop decision on cases 1–3 and all five depth records. Each replay has a separate result folder.
+
+```sh
+python tools/run_study.py --list 25
+python tools/run_study.py 25
+```
+
+This stage uses rfx b56d5a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 88 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (native1, native2, native3, depths). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `n6_replay.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `n6_stop_rule/parta_outputs/n1-case1/n6_replay.csv`, `n6_stop_rule/parta_outputs/n1-case2/n6_replay.csv`, `n6_stop_rule/parta_outputs/n1-case3/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d0p5/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d1p0/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d1p5/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d2p0/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d2p5/n6_replay.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 25 --out data` installs these files for the readers.
+
+### V-C and reply 2.3
+
+The square optimizer creates its own plumbing and iteration-zero checkpoints. For the changing-loss path, run the smoke and plumbing checks with 32 GiB, then the first two evaluations with 96 GiB. For continuations a zero memory argument requests the measured step-zero window bound. Compare the R, L and F evaluations and square path with data/rule.
+
+```sh
+python tools/run_study.py --list 26
+python tools/run_study.py 26
+```
+
+This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 96 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (11). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `n6_partb.py` → `a5_run.py` → `a5_read.py`.
+
+The numerical outputs include `runs/rule-single/R/checkpoint.json`, `runs/rule-single/plumb/comparison.json`, `runs/rule-single/smoke/smoke.json`, `runs/rule-single/step0/step0.json`, `runs/stop-optimizer/arm/checkpoint.json`, `runs/stop-optimizer/plumb/comparison.json`.
+
+### Square-filter endpoint differences in reply 2.3
+
+Study 26 uses the last ten designs (evaluations 71 through 80) of the stopping rule and study 11's
+fixed-duration arm B. For each, `square_endpoints.py` casts the mean design to float32 and runs the
+same 16τ forward evaluation as `n5_eval.py`. The two `evaluation.json` files under
+`runs/stop-optimizer/ends/{rule,fixed}/` give the pole coordinates. In
+`runs/stop-optimizer/ends/differences.json`, `rule_minus_fixed` gives signed differences and
+`absolute` gives the reported magnitudes in `split_frozen_alpha` and `centre_halfwidths`.

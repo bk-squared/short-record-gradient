@@ -541,6 +541,7 @@ def run(args):
         save(args.out,rows,n3,steps=True)
         print(stored['steps'],stored['channels'],'done',flush=True)
         jax.clear_caches()
+    save(args.out,rows,n3)
 
 
 def main():

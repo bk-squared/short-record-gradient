@@ -10,8 +10,8 @@ DATA = os.path.join(HERE, "..", "data")
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 TAU2_NS = 262.9
-EXTRAPOLATION = "#1f77b4"
-PENCIL = "#d95f02"
+EXTRAPOLATION = "#01665e"
+PENCIL = "#6a3d9a"
 
 
 def main():
@@ -39,7 +39,8 @@ def main():
     rr = sorted([r for r in cells if r["route"] == "pencil"], key=lambda r: float(r["T_ns"]))
     ax[0].loglog([float(r["T_ns"]) for r in rr], [float(r["relative_error"]) for r in rr], "--", marker=m, color=PENCIL,
                  mfc="white", ms=3.6, mew=0.8, lw=1.0, label="pencil derivative, port alone")
-    ax[0].axhline(1e-2, color="0.45", lw=0.6, ls="-.")
+    ax[0].axhline(1e-2, color="0.75", lw=0.6)
+    ax[0].text(150, 1.15e-2, "1 %", ha="center", va="bottom", fontsize=7, color="0.4")
     ax[0].set_ylim(1.2e-3, 40)
     ax[0].set_xlabel("Simulation time (ns)")
     ax[0].set_ylabel(r"Sensitivity error $\epsilon_g$ at TM$_{110}$", labelpad=3.44)

@@ -80,8 +80,9 @@ def child(args):
     from n10_prelim import port_signals
     from n10_scene import build
     started = time.monotonic()
-    marker = Path(rfx.__file__).resolve().parent.parent / 'N10_RFX_SHA'
-    commit = marker.read_text().strip()
+    import subprocess
+    checkout = Path(rfx.__file__).resolve().parent.parent
+    commit = subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD'],text=True).strip()
     if not commit.startswith(PINNED if args.route == 'A' else CURRENT):
         raise ValueError(f'wrong rfx tree: {commit}')
     record = args.pairs / f'records_{args.arm}_1024.npz'
@@ -121,7 +122,7 @@ def child(args):
         theta=receipt['theta'], bins_hz=receipt['bins_hz'], tau_s=receipt['tau_s'],
         seed=dict(alpha_per_s=seed['alpha_per_s'], f_hz=seed['f_hz']),
         prelim=str(args.prelim), prelim_sha256=digest(args.prelim), rfx_commit=commit,
-        source_tree=str(marker.parent), window_steps=[low, high], realized_bounds_s=[low*dt, high*dt],
+        source_tree=str(checkout), window_steps=[low, high], realized_bounds_s=[low*dt, high*dt],
         tm110=dict(index=index, f_hz=frequency, alpha_per_s=alpha, Q=np.pi*frequency/alpha, tracking=tracking),
         model=dict(rank=model.rank, s=model.s, kept_in_band=int(sum((model.s.imag > 0) & (model.s.imag < 2*np.pi*FREQ_MAX)))),
         wall_s=time.monotonic()-started, peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024))

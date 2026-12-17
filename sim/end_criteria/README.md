@@ -1,67 +1,22 @@
 # Cavity energy, port signal and DFT stopping rules
 
-Fig. 5 and Table II read several stopping rules on the Q 5025 cavity. In particular the -50 dB energy threshold
-leaves a 22.1 % sensitivity error despite only 0.08 dB reflection-magnitude error.
-Use rfx `fdcbad7`, JAX 0.10.2, NumPy 2.4.6 and SciPy with float32 fields on a CUDA GPU.
-The port-signal rule follows Meep 1.34.0. See [the environments](../../environments/README.md).
-Hardware model and total wall time of this acquisition: not recorded in the available job files.
+## Run from a clean clone
 
-From the repository root:
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### Table II and Fig. 5
+
+The notch capture retains the G8 geometry and adds read-only port saves. The cavity reference includes voltage, current, tangents, energy and the time step. Resolve the fine grid about the selected pole. The precision settings come from the solver environment and saved array types.
 
 ```sh
-export PYTHONPATH="$PWD/software/rfx-cavity"
-export REPRO_RFX_CHECKOUT=software/rfx-cavity
-export JAX_ENABLE_X64=false
-export XLA_PYTHON_CLIENT_PREALLOCATE=false
-python sim/end_criteria/energy_stop.py --out runs/energy-stop --s11-analyse-input-1 "$PWD/runs"
+python tools/run_study.py --list 15
+python tools/run_study.py 15
 ```
 
-This command records the cavity and its tangent and the staggered-field energy, checks that recording energy does
-not alter the native observables, identifies the mode on the reference, verifies at least 16 decay times, and
-locates the energy thresholds. It writes `reference.npz`, `acquisition.json`, reference-check JSON and energy/error
-CSVs. No scheduler variables are read. Compare the time, S11 error and sensitivity error at -30 and -40 dB with
-`data/energy_stop_cavity_stops.csv`. The additional -50/-60 dB rows are derived by
-`tools/regenerate.py` from the distributed energy and sensitivity curves. Compare the percentage errors at their
-printed precision and require the error-to-estimate agreement within 0.1 percentage point as in the manuscript.
+This stage uses rfx 7ae9716 on GPU, rfx fdcbad7 on CPU, rfx fdcbad7 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (1, 7). The first command displays the expanded sequence without starting a solver.
 
-The port-signal and spectrum analysis first needs the complete cavity acquisition from
-[cavity_rfx](../cavity_rfx/README.md), plus the original patch/notch acquisition if those cases are selected.
-`s11_analyse.py` reads this data and reconstructs port V/I and the sensitivity curve.
-`s12_port_signal_stop.py` applies the field-decay rule. `s13_fine.py` and `s11_gradient_curve.py`
-refine spectra and the time curve. The latter scripts retain original collection-layout assumptions, so a complete
-fresh-input sequence for the exact `stop_summary.csv` and fine spectra is not established in this folder.
+Order of operations follows `s11_capture.py` → `s12_port_signal_stop.py` → `s13_fine.py` → `energy_stop.py` → `s11_gradient_curve.py` → `dft_stop.py` → `reduce_study.py`.
 
-| Argument | Expected artifact and meaning | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--out` | New directory of acquisition or reduction results | Current command | Current scripts | `runs/energy-stop` |
-| `--rfx-checkout` | Public rfx source and geometry helpers | External checkout | `fdcbad7` for cavity; `7ae9716` for patch/notch | `software/rfx-cavity` |
-| `--s11-analyse-input-1` | Acquisition root | `cavity_rfx/h_run.py` and patch/notch acquisition | Matching structure revisions | `runs` |
-| `--s11-analyse-record-1` | Cavity folder containing `plan.json` and `reference.npz` | `cavity_rfx/h_run.py` | `fdcbad7` | `cavity/board_2` |
-| `--s11-analyse-record-2` | Patch folder containing `reference_broad.npz` and `reference_broad.json` | `patch_notch_rfx/g8_run.py --kind g2` | `7ae9716` | `patch` |
-| `--structure` | Cavity C, patch P, or notch N | User setting | Matching structure | `C` |
-| `--capture` | Optional saved notch port-channel acquisition | `s11_capture.py`, using the original notch run configuration | `7ae9716` | `runs/notch-capture` |
-| `--s12-port-signal-stop-record-1` | Cavity `plan.json` relative to the acquisition root | `h_run.py` | `fdcbad7` | `cavity/board_2/plan.json` |
-| `--npz` of `dft_stop.py` | Raw cavity signals, tangents and frequency grid | Fine cavity spectrum acquisition | Same rfx source | `runs/cavity-spectrum.npz` |
-| `--summary` of `dft_stop.py` | The companion JSON containing source timing and decay-rate metadata for that NPZ | Same spectrum acquisition | Same source | `runs/cavity-spectrum.json` |
+The projected files under `runs/reduced/data/` are `stop_summary.csv`, `stop_spectra_cavity_fine.csv`, `energy_stop_cavity_energy.csv`, `energy_stop_cavity_stops.csv`, `energy_stop_cavity_s11_gradient.csv`, `dft_stop_cavity.json`. After a successful run in a disposable clone, `python tools/reduce_study.py 15 --out data` installs these files for the readers.
 
-The last two exact artifacts do not follow directly from `energy_stop.py`; their complete preparation is missing.
-The already reduced result is `data/dft_stop_cavity.json`.
-The Yee energy uses E at integer time and the cross product of H at the two neighboring half times.
-`energy_stop.py` sets the 16.5-decay-time reference and samples energy at at least twenty points per TM110 period.
-The port rule uses ten periods and squared amplitude 1e-4; the DFT norm-change rule uses 1e-11.
-
-## Restored fine-spectrum inputs
-
-The patch/notch frozen frequency selections are supplied under `round8_results/g2/` and `g3/`.
-The earlier stopping-method calibration is in `round12_results/method_C.json`, at the location read by `s13_fine.py`.
-The sensitivity/spectrum reductions still require their regenerated native arrays; no solver result is fabricated
-by these small inputs. The historical precision-policy file was not found as a distributable committed configuration.
-
-The imported `s11_analyse` DFT helper consumes `--s11-analyse-input-1` before the entry point's
-arguments. `"$PWD/runs"` is the absolute acquisition root: cavity and patch acquisitions write below it.
-These commands import only its transform functions and do not open this root; the native input paths
-remain those of the command's configuration or record loader.
-
-The commands select installed rfx `fdcbad7` through `PYTHONPATH` pointing to
-`software/rfx-cavity`. `REPRO_RFX_CHECKOUT` supplies that source tree to geometry helpers
-imported after argument parsing; these entry points do not accept `--rfx-checkout`.
+A rerun on the lab cluster (H200 and CPU, December 2026) reproduced the stops and the sensitivity curve within 1e-7 relative, and the energy curve within 6e-8 on every sample both list. `energy_stop.py` lists every 100th energy sample and the samples next to each crossing. The distributed `energy_stop_cavity_energy.csv` also lists the 130 samples of the first nanosecond, during the excitation pulse, and a rerun does not. No table or figure reads those samples: `data/energy_stop_cavity_extra.csv`, recomputed from a rerun, agrees within 1e-10, and `tools/regenerate.py --check` compares it by value within 1e-6.

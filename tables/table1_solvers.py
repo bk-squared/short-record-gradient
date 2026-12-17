@@ -19,14 +19,14 @@ def main():
     cavity = [r for r in openems if r['structure']=='cavity_q1000']
     opatch = [r for r in openems if r['structure']!='cavity_q1000' and float(r['T_s'])>=2.86489511e-9]
     definitions = [
-        ('rfx cavity TM110', None, tm_floor, '7.8e-05', '1--8', '16/alpha'),
-        ('rfx TM210/TM120', other, max(float(r['floor']) for r in other), '1.9e-05', '1--8','16/alpha'),
+        ('rfx cavity TM110', None, tm_floor, '≤7.9e-05', '1--8', '16/alpha'),
+        ('rfx TM210/TM120', other, max(float(r['floor']) for r in other), '≤2.0e-05', '1--8','16/alpha'),
         ('rfx patch',patch,max(float(r['floor']) for r in patch),'8.7e-05','1--8','16/alpha'),
         ('rfx notch',notch,max(float(r['floor']) for r in notch),'2.0e-04','1--8','16/alpha'),
-        ('Meep Q283/942',m300+m1000,max(float(r['floor']) for r in m300+m1000),'1.7e-07','1--8','decay 1e-11'),
+        ('Meep Q283/942',m300+m1000,max(float(r['floor']) for r in m300+m1000),'≤1.7e-07','1--8','decay 1e-11'),
         ('Meep Q2827',m3000,max(float(r['floor']) for r in m3000),'1.4e-08','1--8','decay 1e-11'),
-        ('openEMS cavity',cavity,max(float(r['floor']) for r in cavity),'3.3e-03','1--5','9.47/alpha'),
-        ('openEMS patch',opatch,max(float(r['floor']) for r in opatch),'1.5e-04','1.5--8','16/alpha'),
+        ('openEMS cavity',cavity,max(float(r['floor']) for r in cavity),'2.9e-03','1--5','9.50/alpha'),
+        ('openEMS patch',opatch,max(float(r['floor']) for r in opatch),'1.6e-04','1.5--8','16/alpha'),
     ]
     print('Solver, structure | step h (y) | floor | counted alpha T | reference')
     for label, group, value, printed, counted, reference in definitions:

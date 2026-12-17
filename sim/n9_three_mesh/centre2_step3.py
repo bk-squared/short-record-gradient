@@ -359,7 +359,7 @@ def plain_rows(data, dt, freqs, alpha, steps, indices):
         np.savez(path, y=data['y'], dy0=data['dy0'], dt=dt, freqs=freqs,
                  alpha=alpha, steps=steps, indices=indices)
         subprocess.run([sys.executable, str(Path(__file__).resolve()), '--plain-worker', str(path)],
-                       env=dict(os.environ, PYTHONPATH=pythonpath), check=True)
+                       env=dict(os.environ, PYTHONPATH=pythonpath, REPRO_RFX_CHECKOUT=pythonpath), check=True)
         rows = json.loads(path.with_suffix('.json').read_text())
         with np.load(path.with_suffix('.reference.npz'), allow_pickle=False) as reference:
             value = reference['real']+1j*reference['imag']
@@ -755,7 +755,7 @@ def probe4_analysis(args):
                   scope_remarks=['Channel set changes only on the finest mesh.',
                                  'Gaussian noise matched in m3 is not the whole record tail.',
                                  'The five-channel route has no stored-record route check of its own.'],
-                  accepted_four_channel_route='2026-12-01 23:24, n9-centre2-step3-route-pcpb2; not rerun')
+                  accepted_four_channel_route=str(args.route_file))
     save = lambda: n9.write_json(path, result)
     save()
     try:
@@ -924,6 +924,8 @@ def main():
     parser.add_argument('--comparator-file', type=Path)
     parser.add_argument('--scale', type=int, choices=(1, 4), default=1)
     args = parser.parse_args()
+    if args.prepare_file and args.prepare_sha256 is None:
+        args.prepare_sha256 = n9.digest(args.prepare_file)
     args.out.mkdir(parents=True, exist_ok=True)
     if args.command == 'probe4':
         if args.mesh_dir is None:

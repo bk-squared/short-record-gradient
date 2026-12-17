@@ -67,6 +67,6 @@ def memory_request(windows):
     peak = max(w['peak_rss_bytes'] for w in windows) / 2**30
     gib = max(32, math.ceil(1.25 * peak) + 8)
     return dict(peak_gib=peak, memory_gib=gib,
-                resource_class='gpu-24gb' if gib <= 32 else 'gpu-a6000',
+                resource_class='GPU',
                 bound_bytes=(gib - 8) * 2**30,
                 formula='max(32, ceil(1.25 * P_GiB) + 8) GiB')

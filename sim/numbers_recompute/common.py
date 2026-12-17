@@ -12,13 +12,13 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(_public_input('common-record-root'))
-FIG = Path(_public_input('common-figure-data'))
+ROOT = HERE/'inputs'
+FIG = HERE.parents[1]/'data'
 
 
 def fingerprint(path):
     path = Path(path)
-    return {'file': str(path.relative_to(HERE)) if path.is_relative_to(HERE) else str(path.relative_to(ROOT.parent.parent)),
+    return {'file': str(path.relative_to(HERE.parents[1])) if path.is_relative_to(HERE.parents[1]) else str(path),
             'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
 
 

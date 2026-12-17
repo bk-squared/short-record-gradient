@@ -31,7 +31,7 @@ def main():
     ax_t.fill_between(t[m], 0, env_g[m], color=C_G, alpha=0.18, lw=0)
     ax_t.fill_between(t[m], 0, env_v[m], facecolor="none", edgecolor=C_V, hatch="////", lw=0)
     ax_t.axvline(T, color=C_REF, lw=0.8, ls="--")
-    ax_t.text(T + 0.1, 1.02, "simulation ends at $T$\n($S$ within 1 %)", fontsize=7.2, va="top")
+    ax_t.text(T + 0.1, 1.02, "simulation ends at $T$\n(resonant part of $S$\nwithin 1 %)", fontsize=7.2, va="top")
     ax_t.annotate("lost from $\\partial S/\\partial p$", xy=(5.0, 0.10), xytext=(7.75, 0.48), fontsize=7, color=C_G,
                   ha="right", va="center", arrowprops=dict(arrowstyle="->", lw=0.6, color=C_G))
     ax_t.annotate("lost from $S$", xy=(4.75, 0.004), xytext=(7.75, 0.25), fontsize=7, color=C_V, ha="right", va="center",
@@ -48,7 +48,7 @@ def main():
     ax_e.semilogy(TT, (1 + TT) * np.exp(-TT), color=C_G, lw=1.4, ls="-")
     ax_e.text(4.5, 8e-2, r"$\epsilon_g$ of $\partial S/\partial p$: $(1+\alpha T)\,e^{-\alpha T}$", color=C_G, fontsize=7.0, rotation=-23)
     ax_e.text(5.3, 3.2e-4, r"$\epsilon_{S,\mathrm{r}}$ of $S$: $e^{-\alpha T}$", color=C_V, fontsize=7.0, rotation=-29)
-    ax_e.axhline(1e-2, color="0.6", lw=0.6, ls=":")
+    ax_e.axhline(1e-2, color="0.75", lw=0.6)
     ax_e.plot([np.log(100)], [1e-2], "o", color=C_V, ms=3.5)
     ax_e.plot([6.638], [1e-2], "o", color=C_G, ms=3.5)
     ax_e.annotate("", xy=(6.55, 1e-2), xytext=(np.log(100) + 0.1, 1e-2),

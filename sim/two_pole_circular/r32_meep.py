@@ -726,8 +726,14 @@ def mode_m_gates(a):
         if prior_path is not None: raise ValueError('--prior requires --only M2')
         dump(); tutorial=a.out/'M0_tutorial'; tutorial.mkdir(parents=True,exist_ok=True)
         # M0 runs in its own process before build() or EdgeScene is ever called.
-        command=[sys.executable,str(HERE.parent/'tutorial_meep.py'),'--out',str(tutorial)]
-        start=time.monotonic(); rc=subprocess.run(command,cwd=tutorial).returncode
+        start=time.monotonic()
+        if a.tutorial is None:
+            receipt=HERE.parent/'meep_2d'/'inputs'/'tutorial.json'
+            write(tutorial/'tutorial.json',dict(json.loads(receipt.read_text()),receipt=str(receipt.relative_to(HERE.parent.parent))))
+            rc=0
+        else:
+            command=[sys.executable,str(HERE.parent/'meep_2d'/'tutorial_meep.py'),'--out',str(tutorial),'--tutorial',str(a.tutorial.resolve())]
+            rc=subprocess.run(command,cwd=tutorial).returncode
         out['section_wall_s']['M0']=time.monotonic()-start
         path=tutorial/'tutorial.json'
         m0=json.loads(path.read_text()) if path.exists() else dict(passed=False,error='tutorial result missing')
@@ -769,6 +775,7 @@ def parse_args(argv=None):
     p.add_argument('--scan',type=Path)
     p.add_argument('--line'); p.add_argument('--gates'); p.add_argument('--parallel',type=int,default=16)
     p.add_argument('--only',choices=['M2']); p.add_argument('--prior',type=Path)
+    p.add_argument('--tutorial',type=Path)
     a=p.parse_args(argv)
     if (a.only or a.prior) and a.mode != 'm_gates': p.error('--only/--prior require --mode m_gates')
     if bool(a.only) != bool(a.prior): p.error('--only M2 and --prior are required together')

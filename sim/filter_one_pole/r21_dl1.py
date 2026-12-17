@@ -15,7 +15,6 @@ import resource
 import time
 from dataclasses import asdict
 import numpy as np
-from r21_common import write,csvwrite,identify_mode
 from r21_segmented import segmented_exact_tail as exact_checkpoint_tail
 
 
@@ -51,6 +50,7 @@ def s21_record(raw,scene,f):
 class Solves:
     def __init__(self,scene,f,out):self.scene=scene;self.f=np.asarray(f,np.float32);self.out=out;self.cache={};self.compiles=[]
     def run(self,theta,n,completed=False,gradient=True):
+        from r21_common import write
         import jax
         import jax.numpy as jnp
         from rfx.ringdown import RingdownSpec
@@ -81,7 +81,13 @@ def power_objective(s):return float(abs(s[1])**2+.5*(abs(s[0])**2+abs(s[2])**2))
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--qualification',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    p = argparse.ArgumentParser(description="Run the original single-pole optimizer.")
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--qualification', type=Path)
+    p.add_argument('--detuning', action='store_true', help='run arm A through design 40 for the five off-resonance samples')
+    a = p.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    from r21_common import write, csvwrite, identify_mode
     import jax
     import jax.numpy as jnp
     from comparator import reference_check
@@ -101,7 +107,6 @@ def main():
     qual=Solves(scene,provisional,a.out);ntruth=chunked_steps(16.5*130e-9,dt)
     while True:
         if a.qualification:
-            import json
             q=json.loads((a.qualification/'qualification.json').read_text());z=np.load(a.qualification/'qualification.npz')
             assert np.array_equal(z['theta'],theta0) and float(z['dt'])==dt
             ntruth=q['steps'];r=dict(raw=z['raw'],S=z['S'],solve_s=q['solve_s']);a.qualification=None
@@ -121,6 +126,8 @@ def main():
     print('DL1_QUALIFIED',mode,'bins',f,flush=True)
     truths=[];arms={};a_comparisons=[];truth0norm=None
     resume=Path(os.environ['R21_RESUME']) if os.environ.get('R21_RESUME') else None
+    if a.detuning and (resume or os.environ.get('R21_MESH_ONLY') == '1'):
+        p.error('--detuning requires a fresh arm A')
     resume_rows=[];resume_designs=[];resume_grads=[]
     if resume:
         # Only atomically completed optimizer iterations are reused; reconstruct
@@ -194,7 +201,7 @@ def main():
             if arm=='C':
                 before=time.monotonic();host_report=r['rd'].report;report=asdict(host_report);report['completed']=bool(host_report.completed);report['ok']=bool(host_report.ok);row['completion_report_s']=time.monotonic()-before;row['completion_completed']=bool(report['completed']);write(a.out/f'C_{i:03d}_completion.json',report)
                 if not row['completion_completed']:raise RuntimeError(f'C {i}: product did not complete')
-            if arm=='A':
+            if arm=='A' and not a.detuning:
                 tr,tm=truth(theta,f'A_{i:03d}',gradient=True)
                 norm=float(np.linalg.norm(tr['g']));truth0norm=norm if truth0norm is None else truth0norm
                 error=float(np.linalg.norm(r['g']-tr['g'])/norm) if norm else None
@@ -202,12 +209,14 @@ def main():
                 a_comparisons.append(dict(iteration=i,truth_gradient_norm=norm,qualifies=norm>.1*truth0norm,relative_gradient_error=error,estimate=law,measured_over_estimate=error/law if error is not None else None))
                 csvwrite(a.out/'A_gradient_comparisons.csv',a_comparisons)
                 if i==0:write(a.out/'A_initial_value_witness.json',dict(target_magnitude_error_db=float(abs(20*np.log10(abs(r['S'][1,0,1])/abs(tr['S'][1,0,1])))),T_over_tau=n*dt/tau0))
-            elif i%10==0:truth(theta,f'{arm}_{i:03d}')
+            elif not a.detuning and i%10==0:truth(theta,f'{arm}_{i:03d}')
             rows.append(row);designs.append(theta.copy());grads.append(r['g'])
             g=r['g'];m=.9*m+.1*g;v=.999*v+.001*g*g
             theta=np.asarray(np.clip(theta+row['lr']*(m/(1-.9**(i+1)))/(np.sqrt(v/(1-.999**(i+1)))+1e-8),1,10),np.float32)
             csvwrite(a.out/f'arm_{arm}.csv',rows);np.savez(a.out/f'arm_{arm}.npz',designs=np.asarray(designs),gradients=np.asarray(grads),final_theta=theta)
             print('DL1_ITER',arm,i,row,flush=True)
+            if a.detuning and i == 40:
+                return
         tr,md=truth(theta,f'{arm}_final');arms[arm]=dict(theta=theta,truth=truths[-1],steps=n)
         write(a.out/'arms.json',arms)
     # Same-design cost measurement: B and C at C's final design, reported separately from optimization.

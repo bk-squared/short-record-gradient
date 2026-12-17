@@ -12,9 +12,15 @@ From the repository root, after installing rfx from `software/rfx-cavity`:
 ```sh
 export JAX_ENABLE_X64=false
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
-python sim/cavity_rfx/h_run.py --boards 2 --out runs/cavity --product-max-tau 0.5 --rfx-checkout software/rfx-cavity
+python sim/cavity_rfx/h_run.py --boards 2 --out runs/cavity --product-max-tau 0.2 --rfx-checkout software/rfx-cavity
 python sim/cavity_rfx/h_analyse.py --boards 2 --source runs/cavity --out runs/cavity-analysis --rfx-checkout software/rfx-cavity
 ```
+
+The published tables hold the results of the solver's extrapolation path up to 0.2 decay times. Board 2 was run with
+`--product-max-tau 0.2`; on board 1 the record of 0.5 decay times (71,547 steps) was refused for memory on a 24 GB card,
+and the table marks it as not run. `tools/chains.json` uses 0.2 for both boards, which computes every result the tables
+hold. With 0.5, a rerun on 2026-12-14 completed the board-1 record on a 48 GiB card and ran out of memory there on the
+board-2 record (137,889 steps).
 
 The first command selects the weakly coupled cavity, identifies its mode on a 48 ns pilot, fixes the frequency grid,
 measures the repeat-run floor, acquires a 16-decay-time reference and the finite-duration responses, and attempts
@@ -46,7 +52,7 @@ its additional path arguments are described below. `t_stage2.py` reads previousl
 | `--out` | Acquisition or analysis destination | New directory | Current command | Current companion scripts | `runs/cavity` |
 | `--source` | Read-only acquisition directory | `h_run.json` and `board_1` / `board_2` folders | `h_run.py` | Same acquisition | `runs/cavity` |
 | `--boards` | Cavity cases; 1 is Q 2607, 2 is Q 5025 | One or both integers | User setting | rfx `fdcbad7` | `1 2` |
-| `--product-max-tau` | Maximum duration for the solver's extrapolation path, in decay times | Number above zero and at most 0.5 | User setting | Current companion scripts | `0.5` |
+| `--product-max-tau` | Maximum duration for the solver's extrapolation path, in decay times | Number above zero and at most 0.5 | User setting | Current companion scripts | `0.2` in `tools/chains.json`; the script's default is `0.5` |
 | `--cpu-smoke` | Short nonphysical plumbing test | Flag | User setting | Same source | Omit for paper results |
 | `--worker`, `--steps` | Internal child acquisition case and step count | Case number and integer | Parent acquisition | Same source | Do not set in the parent command |
 | `--product-not-run` | Explicit missing extrapolation result with step count and reason | Two strings per occurrence | Existing acquisition status | Same source | Omit when all planned outputs exist |
@@ -75,62 +81,60 @@ product results, `declaration_tables` writes all five tables, and `--source` sep
 For the historical board-1 input, the `--product-not-run` option takes the step count and the exact saved status string
 as required by the script; a fresh acquisition must use its actual status. The original missing product calculation
 was a memory refusal, not a fabricated numerical result.
-The remaining historical D1 native replay loads a checksum-pinned diagnosis file containing private machine paths;
-it cannot be sanitized while retaining that checksum. Raw response arrays are excluded.
 
-## Numeric settings in the supplied inputs
+For a separate replay of that specific historical refusal only, use
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+```sh
+python sim/cavity_rfx/h_analyse.py --source runs/cavity --out runs/historical --boards 1 --rfx-checkout software/rfx-cavity --product-not-run 71547 'not run: out of memory on a 24 GB card (RTX 4090) at 71,547 steps; RESOURCE_EXHAUSTED allocating 1.35 GiB'
+```
 
-| Definition | Value | File and line |
-|---|---|---|
-| `F_MAX_DECIMATION_HZ` | `4000000000.0` | [`e1_completion.py:22`](e1_completion.py#L22) |
-| `SV_REL_RANK` | `1e-06` | [`e1_completion.py:23`](e1_completion.py#L23) |
-| `UNIT_CIRCLE_TOL` | `1e-06` | [`e1_completion.py:24`](e1_completion.py#L24) |
-| `PERIODS_DEFAULT` | `250.0` | [`e1_run.py:31`](e1_run.py#L31) |
-| `(F_LO_HZ, F_STEP_HZ, N_FREQS)` | `(1500000000.0, 10000000.0, 201)` | [`e1_run.py:32`](e1_run.py#L32) |
-| `W0_ACC_REL_BAR` | `1e-05` | [`e1_run.py:33`](e1_run.py#L33) |
-| `W0_S11_BAR` | `1e-05` | [`e1_run.py:34`](e1_run.py#L34) |
-| `PORT_IMPEDANCE_OHM` | `50.0` | [`e1_scene.py:22`](e1_scene.py#L22) |
-| `TUTORIAL_NUM_PERIODS_EXPECTED` | `125` | [`e1_scene.py:23`](e1_scene.py#L23) |
-| `FREQ_MAX_EXPECTED_HZ` | `4000000000.0` | [`e1_scene.py:24`](e1_scene.py#L24) |
-| `DX_EXPECTED_M` | `0.002` | [`e1_scene.py:25`](e1_scene.py#L25) |
-| `MM` | `0.001` | [`e1_scene.py:27`](e1_scene.py#L27) |
-| `H_REL` | `0.0001` | [`e2_gradient.py:22`](e2_gradient.py#L22) |
-| `H_DIVISOR` | `4.0` | [`e2_gradient.py:24`](e2_gradient.py#L24) |
-| `W0P_BAR` | `1e-05` | [`e2_run.py:32`](e2_run.py#L32) |
-| `NYQUIST_GUARD` | `0.9` | [`e3_completion_jax.py:28`](e3_completion_jax.py#L28) |
-| `INERT_LAMBDA` | `0.5` | [`e3_completion_jax.py:31`](e3_completion_jax.py#L31) |
-| `DFT_BLOCK` | `1024` | [`e3_completion_jax.py:33`](e3_completion_jax.py#L33) |
-| `K_PAD` | `8` | [`e4_method.py:27`](e4_method.py#L27) |
-| `TAU_S_RESIDUE_FRACTION` | `0.001` | [`e4_method.py:30`](e4_method.py#L30) |
-| `LADDER_TAU_S` | `(0.1, 0.2, 0.5, 1.0, 2.0)` | [`e4_method.py:32`](e4_method.py#L32) |
-| `LADDER_FLOOR_S` | `3e-09` | [`e4_method.py:33`](e4_method.py#L33) |
-| `W0_ACC_REL_BAR` | `1e-05` | [`e4_run.py:34`](e4_run.py#L34) |
-| `W0_S11_BAR` | `1e-05` | [`e4_run.py:35`](e4_run.py#L35) |
-| `W0P_BAR` | `1e-05` | [`e4_run.py:36`](e4_run.py#L36) |
-| `MM` | `0.001` | [`e4_scene.py:30`](e4_scene.py#L30) |
-| `EPS_R_FILL` | `2.2` | [`e4_scene.py:35`](e4_scene.py#L35) |
-| `F_LOSS_HZ` | `9500000000.0` | [`e4_scene.py:36`](e4_scene.py#L36) |
-| `Q_D_BOARDS` | `(300.0, 1000.0, 3000.0)` | [`e4_scene.py:37`](e4_scene.py#L37) |
-| `RECORD_TAU_D` | `8.0` | [`e4_scene.py:38`](e4_scene.py#L38) |
-| `PORT_IMPEDANCE_OHM` | `50.0` | [`e4_scene.py:41`](e4_scene.py#L41) |
-| `(F_LO_HZ, F_STEP_HZ, N_FREQS)` | `(5500000000.0, 20000000.0, 251)` | [`e4_scene.py:42`](e4_scene.py#L42) |
-| `BAND_HZ` | `(5500000000.0, 10500000000.0)` | [`e4_scene.py:43`](e4_scene.py#L43) |
-| `TM_MODES` | `((1, 1), (2, 1), (1, 2))` | [`e4_scene.py:44`](e4_scene.py#L44) |
-| `FREQ_MAX_HZ` | `12000000000.0` | [`e4_scene.py:47`](e4_scene.py#L47) |
-| `PULSE_F0_HZ` | `8000000000.0` | [`e4_scene.py:48`](e4_scene.py#L48) |
-| `PULSE_CUTOFF` | `4.5` | [`e4_scene.py:50`](e4_scene.py#L50) |
-| `QEXT2` | `70543.0` | [`h_run.py:31`](h_run.py#L31) |
-| `F2` | `6084571660.081446` | [`h_run.py:32`](h_run.py#L32) |
-| `COMPLETED_ABSOLUTE_NS` | `(5, 7.5, 10, 12.5, 15, 20, 25)` | [`h_run.py:36`](h_run.py#L36) |
-| `COMPLETED_RELATIVE_TAU` | `(0.1, 0.2, 0.5)` | [`h_run.py:37`](h_run.py#L37) |
-| `BAND` | `(5000000000.0, 10500000000.0)` | [`h_smoke.py:36`](h_smoke.py#L36) |
-| `TARGET_BAND` | `(5500000000.0, 7000000000.0)` | [`h_smoke.py:37`](h_smoke.py#L37) |
-| `APPLICABLE_EG` | `0.0001` | [`rg_common.py:24`](rg_common.py#L24) |
-| `SOURCE_OFF_TOL` | `1e-06` | [`rg_common.py:25`](rg_common.py#L25) |
-| `(RHO_LO, RHO_HI, RG_A_FRAC)` | `(0.5, 10.0, 0.8)` | [`rg_common.py:26`](rg_common.py#L26) |
-| `(RG_B_EG, RG_B_BAR, RG_B_FRAC)` | `(0.001, 0.01, 0.8)` | [`rg_common.py:27`](rg_common.py#L27) |
-| `K_PAD` | `8` | [`rg_common.py:28`](rg_common.py#L28) |
-| `RUNGS` | `(1, 1.5, 2, 3, 4, 5, 6, 7, 8)` | [`t_stage2.py:16`](t_stage2.py#L16) |
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### Fig. 4 and Tables I, III
+
+Acquire floor repeats, reference, plain rungs and completion products for both boards. Match the measured TM110 and duration grid before comparing the two H tables. The TM110 band holds the bins within five half-widths of the identified resonance. The bins at exactly five half-widths lie on that edge, so the last bit of the identified frequency decides whether they are included: a rerun on board 2 kept 61 bins where the distributed table has 59. The values at every common bin, including the resonance bin the figures read, are unchanged.
+
+```sh
+python tools/run_study.py --list 1
+python tools/run_study.py 1
+```
+
+This stage uses rfx fdcbad7 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `h_run.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `H_board1_h_tables.json`, `H_board2_h_tables.json`. After a successful run in a disposable clone, `python tools/reduce_study.py 1 --out data` installs these files for the readers.
+
+### Fig. 4 and Table I, higher modes
+
+Run E4 for dielectric Q of 300, 1000 and 3000. The frozen complex poles in e4_poles.json select the same higher modes for both directions. The reference witness determines which rungs count.
+
+```sh
+python tools/run_study.py --list 2
+python tools/run_study.py 2
+```
+
+This stage uses rfx fdcbad7 on GPU, rfx fdcbad7 on CPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (1). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `e4_run.py` → `g1_other_modes.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `cavity_other_modes.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 2 --out data` installs these files for the readers.
+
+### Table III, cavity and other structures
+
+Replay the two-channel and five-channel fits from H records with the shared diagnosis code. A fresh run records its own device status. The historical exception at 71547 steps is in data/H_board1_h_tables.json and applies only to a replay of that acquisition.
+
+```sh
+python tools/run_study.py --list 18
+python tools/run_study.py 18
+```
+
+This stage uses rfx f5271a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (1, 3, 7). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `diagnose.py` → `d1_summarize.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `d1_tm110_gradients.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 18 --out data` installs these files for the readers.
+
+The rows of `d1_tm110_gradients.csv` with method `stored_product_float32` come from the GPU completion products of study 1. Those products sum in float32, and the order of the sums differs between GPU models, so a fresh run does not repeat them bit for bit. Two reruns of study 1 on 2026-12-14 and 15, one on an NVIDIA H200 and one on an RTX A6000, gave product gradients that differ by up to 2e-3 of the largest gradient. A rerun of study 18 on the H200 products reproduced the rows with methods `P` and `P+F` within a relative difference of 4e-8. Its `stored_product_float32` gradients differ from the distributed ones by at most 2.1e-3 of the gradient magnitude. Because the check compares each cell by itself, a small component shows a larger relative change: the largest was 5.5 % in the real part of the board-1, 5246-step `ln_eps_r` gradient, 41.6 against 44.1 for a gradient of magnitude 1334, whose error against the reference is 98 %. `tools/regenerate.py --check` therefore reports `MISMATCH data/d1_tm110_gradients.csv` after such a rerun. Every table, figure and text value the paper takes from this file agreed at its printed precision.

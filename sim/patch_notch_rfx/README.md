@@ -12,6 +12,8 @@ export JAX_ENABLE_X64=false
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 python sim/patch_notch_rfx/g8_run.py --kind g2 --main software/rfx-patch --out runs/patch
 python sim/patch_notch_rfx/g8_run.py --kind g3 --main software/rfx-patch --out runs/notch
+python sim/patch_notch_rfx/declare_law.py --run runs/patch
+python sim/patch_notch_rfx/declare_law.py --run runs/notch
 ```
 
 The commands are independent. Each performs geometry and signal checks, identifies the relevant pole, obtains a
@@ -19,8 +21,9 @@ long reference, compares 12 and 16 decay times and a thicker absorbing layer, fi
 the duration sweep. The patch then attempts extrapolation. Each writes `law.csv`, `reference*.npz`,
 `reference*.json`, `frozen_bins.json`, `absorber.json` and `complete.json`; the patch also writes `completion.csv`.
 Compare these with `data/patch_law.csv`, `data/notch_law.csv` and `data/table3/patch_completion.csv`.
-The distributed law files have additional inclusion columns retained from their reductions; compare the
-unchanged numeric columns by `offset_halfwidths` and `requested_tau_multiple`.
+`declare_law.py` writes `declared_law.csv`, the form of the distributed law files: a row counts when the reference
+passes the declared bar (every relative difference of `reference_witness.json` below 0.01) and its error is at least ten
+times the reference floor; the run's own flags, judged against 0.001, are kept as `harness_counts` and `harness_reference_ok`.
 Use 0.02 absolute ratio for the resonance comparison. At the notch compare the reported error range at its printed precision;
 there is no single-mode accuracy claim there. No scheduler variables are required.
 
@@ -73,3 +76,22 @@ An original command can override a default. The commands above state the setting
 | `FREQ_MAX_EXPECTED_HZ` | `4000000000.0` | [`g8_e1_scene.py:24`](g8_e1_scene.py#L24) |
 | `DX_EXPECTED_M` | `0.002` | [`g8_e1_scene.py:25`](g8_e1_scene.py#L25) |
 | `MM` | `0.001` | [`g8_e1_scene.py:27`](g8_e1_scene.py#L27) |
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### Fig. 4, patch and notch
+
+The two G8 scenes use the patch tutorial and the notch cross-validation test in the patch checkout. Keep the broad records for port and floor reductions.
+
+```sh
+python tools/run_study.py --list 7
+python tools/run_study.py 7
+```
+
+This stage uses rfx 7ae9716 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `g8_run.py` → `reduce_study.py`.
+
+The projected files under `runs/reduced/data/` are `patch_law.csv`, `notch_law.csv`, `table3/patch_completion.csv`, `table3/patch_completed_1.json`, `table3/patch_completed_2.json`. After a successful run in a disposable clone, `python tools/reduce_study.py 7 --out data` installs these files for the readers.

@@ -84,15 +84,15 @@ def output_case(out, label, t, energy, alpha, te, stops, sources,
 def recompute(work, out):
     """Reuse the analyses' NPZ/log loaders without replaying or re-identifying."""
     work, out = Path(work).resolve(), Path(out).resolve()
-    n1_root, n8_root = work / 'n1-native-stops', work / 'n8-port-coupling'
-    patch = work / 'n2-residue/openems'
-    protected = [n1_root / name for name in ('case1', 'case2', CASES45)] + [n8_root, patch]
+    n1_root, n8_root = work / 'n1-native-stops', work / 'depths'
+    patch = work / 'residue/openems'
+    protected = [work / 'native-case1', work / 'native-case2', n1_root / CASES45] + [n8_root, patch]
     if any(out.is_relative_to(path) for path in protected):
         raise ValueError('output must be outside stored input folders')
     out.mkdir(parents=True, exist_ok=False)
     summary = []
     for case in ('case1', 'case2'):
-        root = n1_root / case
+        root = work / ('native-' + case)
         analysis, meta = read(root / 'analysis.json'), read(root / 'meta.json')
         alpha = analysis['identification']['windows'][0]['alpha_per_s']
         te = meta['source_end_s']

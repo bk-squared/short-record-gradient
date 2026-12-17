@@ -7,9 +7,13 @@ the source sets the figure title from the minimum-S11 bin. Reproduction and
 run/log paths are written to comparator.json before any sensitivity run.
 https://docs.openems.de/en/latest/python/openEMS/Tutorials/Simple_Patch_Antenna.html
 
-Cavity builder unchanged. Patch builder copied programmatically from the
-verified tutorial builder, changing only epsilon after baseline kappa and
-record length. Mesh, excitation, boundaries, port and NF2FF box unchanged.
+Cavity builder unchanged but for the record length. Patch builder copied
+programmatically from the verified tutorial builder, changing only epsilon
+after baseline kappa and record length. Every record a sensitivity is formed
+from runs a fixed number of time steps with the end criterion off: openEMS
+tests its end criterion at wall-clock intervals, so a record that ends by
+the criterion has a different length in each run. Mesh, excitation,
+boundaries, port and NF2FF box unchanged.
 Hand-ported sanity: smoke mesh-warning scan, mesh equality, finite nonzero
 port traces, native CalcPort agreement, cavity final port energy -80dB.
 Not ported: rfx CFL/material-dispatch/AD/reciprocity/subcell checks.
@@ -28,6 +32,9 @@ sys.path.insert(0,str(_public_sim/'cavity_rfx'))
 import e1_completion as ec
 ec.NYQUIST_GUARD=.9
 
+CAVITY_STEPS=202503
+PILOT_STEPS=13072
+
 def spectra(rec,f,T=None):
     v=dft(rec['u_time'],rec['voltage'],f,T);i=dft(rec['i_time'],rec['current'],f,T)
     return (v-50*i)/(v+50*i)
@@ -41,12 +48,12 @@ def patch(maker,n,end,theta):
 def run(maker,out,label,kind,theta=0.,n=None,end=None):
     dest=out/label
     if kind=='patch':fd,p=patch(maker,n or 30000,1e-4 if end is None else end,theta)
-    else:fd,p=base.build(int(kind),n or 2000000,theta)
+    else:fd,p=base.build(int(kind),n or 2000000,theta,1e-10 if end is None else end)
     lines={ax:np.asarray(fd.GetCSX().GetGrid().GetLines(ax)).tolist() for ax in 'xyz'}
     start=time.monotonic();log=base.capture(fd,dest,threads=8)
     maker._gate._scan_stdout_for_bad_patterns(log,label)
     if label.endswith('smoke'):return None,dict(mesh=lines)
-    if kind!='patch' and maker._gate._log_indicates_truncation(log):raise RuntimeError('cavity hit cap')
+    if kind!='patch' and end is None and maker._gate._log_indicates_truncation(log):raise RuntimeError('cavity hit cap')
     f=np.linspace(1e9,3e9,401) if kind=='patch' else np.linspace(5.5e9,10.5e9,251)
     p.CalcPort(str(dest),f);maker._gate._check_excitation_and_trace(p,str(dest),label)
     rec=dict(u_time=np.asarray(p.u_time),i_time=np.asarray(p.i_time),voltage=np.asarray(p.ut_tot),current=np.asarray(p.it_tot))
@@ -58,7 +65,7 @@ def run(maker,out,label,kind,theta=0.,n=None,end=None):
     edb=float(10*np.log10(max(energy[late].max()/energy.max(),1e-300)))
     if kind!='patch' and edb>-80:raise RuntimeError('cavity end port energy above -80 dB')
     np.savez(dest/'port_record.npz',**rec,freqs_hz=f,S=native)
-    meta=dict(kind=kind,theta=theta,kappa_fixed=True,wall_s=time.monotonic()-start,mesh=lines,
+    meta=dict(kind=kind,theta=theta,kappa_fixed=True,origin='run start',excitation='Simple_Patch_Antenna.py' if kind=='patch' else [8e9,4e9],wall_s=time.monotonic()-start,mesh=lines,
         end_port_energy_db=edb,record=str(dest/'port_record.npz'),record_end_s=float(min(rec['u_time'][-1],rec['i_time'][-1])),
         openems=maker._gate._openems_version(log),numpy_version=np.__version__,solver=maker._solver_run_summary(log,time.monotonic()-start),CalcPort_max_abs_difference=float(max(abs(ours-native))))
     write(dest/'record.json',meta);print('record',label,meta['record_end_s'],edb,flush=True)
@@ -89,10 +96,11 @@ def main():
             reproduced_hz=freq,depth_db=float(min(db)),relative_frequency_error=None if freq is None else abs(freq/2.43e9-1),passed=bool(freq is not None and abs(freq/2.43e9-1)<=.01),run_path=str(a.out),log=str(a.out/'tutorial/_openems_stdout.log'),metadata=meta)
         write(a.out/'comparator.json',gate);csvwrite(a.out/'comparator_spectrum.csv',[dict(f_hz=float(x),S_re=float(y.real),S_im=float(y.imag)) for x,y in zip(f,s)])
         if not gate['passed']:return
-        ident=pole(rec,'patch');write(a.out/'pilot_pole.json',ident);return
+        pilot,_=run(maker,a.out,'pilot','patch',n=PILOT_STEPS,end=1e-30);ident=pole(pilot,'patch');write(a.out/'pilot_pole.json',ident);return
     gate=json.loads((a.gate/'comparator.json').read_text());assert gate['passed']
     write(a.out/'comparator_provenance.json',dict(source=str(a.gate/'comparator.json'),gate=gate))
     kind=a.kind;n=None;end=None;window=None
+    if kind!='patch':n=CAVITY_STEPS;end=1e-30
     if kind=='patch':
         pilot=json.loads((a.gate/'pilot_pole.json').read_text());dt=float(gate['metadata']['solver']['dt_s'])
         # Port samples are decimated; NrTS must use the solver's timestep.

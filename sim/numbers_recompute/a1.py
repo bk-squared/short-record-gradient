@@ -13,7 +13,7 @@ def normalized(row):
 
 
 def run():
-    path = ROOT / 'round30d_results/per_pair.csv'
+    path = _PublicPath('runs/round30d_results/per_pair.csv')
     groups = defaultdict(list)
     for row in csv_rows(path):
         if truth(row['counted']) and 5 <= abs(float(row['delta_hwhm'])) <= 20:
@@ -30,5 +30,5 @@ def run():
         rounded[key] = ['–'.join(f'{v:.2f}' for v in values[key][name]) for name in ('normalized', 'r_over_eps')]
         used[key] = [r['csv_line'] for r in rows]
     return result('A1', expected, values, rounded, 'same' if rounded == expected else 'differs',
-                  [path, ROOT / 'round30d_results/d_offres_measure.py'], used,
+                  [path, _PublicPath(__file__).with_name('d_offres_measure.py')], used,
                   'Producer lines 50–55 and 75–80 define dS_ref_rel_fres_db=20log10(|dref(bin)|/|dref(resonance)|). Formula: (r/eps)*(1+delta²)*10^(dB/20).')

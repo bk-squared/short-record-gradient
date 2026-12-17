@@ -15,7 +15,7 @@ def run():
               'board_2_stored_absolute_difference': data['derivative_gate']['absolute_floor'],
               'board_2_prefix_tau_s': data['reference']['slowest_tau_s']}
     return result('A6', '3.6e-5', values, {'board_1': None, 'board_2': f'{value:.1e}', 'board_2_component_verdict': 'differs'},
-                  'not stored', [path, ROOT / 'mm_round17.py', ROOT / 'comparator.py', FIG / 'H_board1_h_tables.json', FIG / 'H_board2_h_tables.json'],
+                  'not stored', [path, _public_sim / 'table1/mm_round17.py', _public_sim / 'end_criteria/comparator.py', FIG / 'H_board1_h_tables.json', FIG / 'H_board2_h_tables.json'],
                   {'board_2': 'summary.reference.difference_12tau_16tau_relative; derivative_gate.absolute_floor; reference.slowest_tau_s'},
                   'Stored comparator formula is exactly |g12-g16|/|g16|. Prefixes use the slowest identified read-mode tau (262.8806957132335 ns), at TM110; no cavity repeat spread. This recovers an existing computed witness, not a new endpoint calculation. The complex g12/g16 pair is absent from these JSONs.',
                   [missing('H_board{1,2}_h_tables.json: H-a..H-e keys and per-bin floor fields; round18_results/cavity summary.json, reference_before_ladder.json; round12_results method_C.json; stored n1-native-stops/case4/inputs/board_1 file listing.',

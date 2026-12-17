@@ -99,8 +99,8 @@ def law_at_dips(pairs,h,alpha,frequencies,pole_rows):
 
 def main():
     """Save every signed long record before evaluating the original law rows."""
-    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-    base.REPO=Path(os.environ['N2_ACQUISITION']);maker=base.load_maker();started=time.monotonic()
+    ap=argparse.ArgumentParser();ap.add_argument('--openems-checkout',type=Path,default=Path('software/openEMS'));ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    base.REPO=Path(os.environ['N2_ACQUISITION']);maker=base.load_maker();maker._options.openems_checkout=a.openems_checkout;started=time.monotonic()
     info=maker._tutorial_source_in_image();write(a.out/'tutorial_source.json',info)
     refusal=maker._tutorial_source_refusal(info)
     if refusal:raise RuntimeError(refusal)

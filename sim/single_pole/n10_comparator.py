@@ -85,9 +85,6 @@ def arm_rule(f_hz, submitted_hz, target_hz, half_width):
 
 def main():
     """Stop on any comparator miss; do not launch or read stage 1."""
-    import numpy as np
-    from r23_dl1 import s21_record, power_objective
-    from r23_dl1_common import write
     p = argparse.ArgumentParser()
     p.add_argument('--inputs', type=Path, required=True)
     p.add_argument('--prelim', type=Path, required=True)
@@ -95,6 +92,9 @@ def main():
     p.add_argument('--forward-only', action='store_true')
     p.add_argument('--duration-s', type=float)
     a = p.parse_args()
+    import numpy as np
+    from r23_dl1 import s21_record, power_objective
+    from r23_dl1_common import write
     if a.duration_s is not None and not a.forward_only:
         p.error('--duration-s requires --forward-only')
     env = environment(True)

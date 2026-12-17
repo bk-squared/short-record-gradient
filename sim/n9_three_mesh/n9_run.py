@@ -99,8 +99,6 @@ def main():
     device = jax.local_devices()[0]
     if not a.build_only and device.platform != 'gpu':
         raise RuntimeError(f'acquisition requires a GPU; got {device}')
-    if not a.build_only and not a.smoke and not a.extra_probe and 'A6000' not in device.device_kind:
-        raise RuntimeError(f'acquisition requires A6000; got {device}')
     es.DX_M = a.dx_mm * 1e-3
     a.out.mkdir(parents=True, exist_ok=True)
     build_started = time.perf_counter()

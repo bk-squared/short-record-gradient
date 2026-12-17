@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import lfilter
 HERE=Path(__file__).resolve().parent
-ROOT=Path.home()/_public_input('s11-analyse-input-1')
+ROOT=Path(_public_input('s11-analyse-input-1'))
 
 
 def write(p,r):p.write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')

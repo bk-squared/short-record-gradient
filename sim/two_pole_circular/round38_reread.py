@@ -9,14 +9,11 @@ _public_input = _public_inputs(['round38-reread-input-1'])
 import json, math, sys
 from pathlib import Path
 import numpy as np
-H = Path(__file__).resolve().parent
-sys.path.insert(0, str(H.parent/'round32_results')); sys.path.insert(0, str(H.parent/'round29_results'))
-PH = Path(_public_input('round38-reread-input-1'))
 Z0 = 50.; KS = [1.0, 1.5, 2.0, 3.0, 6.6]; KNEW = 4.6
 zc = lambda x: complex(x['re'], x['im']) if isinstance(x, dict) else complex(x)
 def J3(z): return float(-np.sum(np.log(np.abs(z)**2)))
 
-# ---- rfx (round34 measure_rfx.py)
+
 def vi(raw, h):
     out = []
     for a in (0, 5):
@@ -48,7 +45,7 @@ def points_rfx():
                   for e in r['J_T'])
         yield r, chk, {k: (J3(sp(sb[N], fb, dt)[1]), float(np.min(abs(sp(spb[N], fp, dt)[1])**2))) for k, N in Ns.items()}
 
-# ---- openEMS (round34 measure_openems.py)
+
 def read_table(path): return np.loadtxt(path, comments='%')
 def dft(t, y, freqs, T=None):
     t = np.asarray(t, float); y = np.asarray(y, float); freqs = np.atleast_1d(np.asarray(freqs, float))
@@ -73,7 +70,7 @@ def points_openems():
                   for e in r['J_T'])
         yield r, chk, {k: (J3(s21(fb, tp+k*q['tau_q_s'])), float(np.min(abs(s21(fp, tp+k*q['tau_q_s']))**2))) for k in KS+[KNEW]}
 
-# ---- Meep, port form C (r32_meep_scan_forms.s21 / form_record)
+
 def points_meep():
     import r32_meep_scene as sc, r29_openems as ro
     def s21(rec, f, T=None):
@@ -92,10 +89,25 @@ def points_meep():
         Ts = {e['k']: e['T_absolute_s'] for e in r['J_T']}; Ts[KNEW] = tp+KNEW*q['tau_q_s']
         yield r, chk, {k: (J3(s21(rec, fb, T)), float(np.min(abs(s21(rec, fp, T))**2))) for k, T in Ts.items()}
 
-solver = sys.argv[1]; out = []
-for r, chk, vals in {'rfx': points_rfx, 'openems': points_openems, 'meep': points_meep}[solver]():
-    if chk > 1e-9: raise SystemExit(f"{r.get('label', r['u'])}: stored S21 not reproduced ({chk:.2e}); stop")
-    out.append(dict(u=r['u'], delta_over_alpha=r['delta_over_alpha'], reproduce_max_rel=chk,
-                    J={str(k): v[0] for k, v in vals.items()}, minS21sq={str(k): v[1] for k, v in vals.items()}))
-    print(solver, r['u'], f'reproduce {chk:.1e}', flush=True)
-(H/solver).mkdir(exist_ok=True); json.dump(out, open(H/solver/'points.json', 'w'), indent=1)
+def main():
+    import argparse
+    global PH
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("solver", choices=["rfx", "meep", "openems"])
+    args = parser.parse_args()
+    solver = args.solver
+    PH = Path(_public_input('round38-reread-input-1'))
+    H = PH.parent
+    out = []
+
+    for r, chk, vals in {'rfx': points_rfx, 'openems': points_openems, 'meep': points_meep}[solver]():
+        if chk > 1e-9: raise SystemExit(f"{r.get('label', r['u'])}: stored S21 not reproduced ({chk:.2e}); stop")
+        out.append(dict(u=r['u'], delta_over_alpha=r['delta_over_alpha'], reproduce_max_rel=chk,
+                        J={str(k): v[0] for k, v in vals.items()}, minS21sq={str(k): v[1] for k, v in vals.items()}))
+        print(solver, r['u'], f'reproduce {chk:.1e}', flush=True)
+    if len(out) != 18: raise ValueError('Expected 18 points')
+    (H/solver).mkdir(exist_ok=True); json.dump(out, open(H/solver/'points.json', 'w'), indent=1)
+
+
+if __name__ == "__main__":
+    main()

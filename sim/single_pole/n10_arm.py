@@ -43,7 +43,7 @@ def resume_config(args, source_dir=None):
         alpha_record=args.alpha_record, preliminary_sha256=digest(args.prelim),
         frozen_sha256=digest(args.inputs/'frozen.json'),
         helper_sha256={name: digest(source_dir/name) for name in HELPERS},
-        tree_marker_sha256={name: digest(tree/'N10_RFX_SHA') for name, tree in
+        tree_marker_sha256={name: hashlib.sha256(subprocess.check_output(['git','-C',str(tree),'rev-parse','HEAD'])).hexdigest() for name, tree in
                             (('old', args.old_tree), ('new', args.new_tree))},
         smoke=args.smoke, smoke_n=args.smoke_n, smoke_checkpoint_s=args.smoke_checkpoint_s)
 
@@ -242,8 +242,8 @@ def identify_child(args):
     from n10_identify import PINNED, CURRENT, FREQ_MAX, require_partial, partial_only, set_identify_memory_bound
     from n10_prelim import port_signals
     from n10_scene import build
-    marker = Path(rfx.__file__).resolve().parent.parent / 'N10_RFX_SHA'
-    if not marker.read_text().strip().startswith(PINNED if args.alpha_route == 'A' else CURRENT):
+    commit = subprocess.check_output(['git','-C',str(Path(rfx.__file__).resolve().parent.parent),'rev-parse','HEAD'],text=True).strip()
+    if not commit.startswith(PINNED if args.alpha_route == 'A' else CURRENT):
         raise ValueError('wrong identification tree')
     with np.load(args.identify_record, allow_pickle=False) as record:
         raw, dt = record['raw'], float(record['dt'])
@@ -268,7 +268,7 @@ def identify_child(args):
     if not 5e9 < f < 7.5e9 or alpha <= 0:
         raise RuntimeError('no passive TM110 near anchor')
     atomic_json(args.identify_result, dict(alpha_win=alpha, f_win=f, window_steps=[low, high],
-        tracking=tracking, rfx_commit=marker.read_text().strip(),
+        tracking=tracking, rfx_commit=commit,
         identify_memory_bound_bytes=rd.IDENTIFY_MEMORY_BOUND_BYTES,
         **blocks, model_poles=len(model.s), wall_s=time.monotonic()-started,
         peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024))

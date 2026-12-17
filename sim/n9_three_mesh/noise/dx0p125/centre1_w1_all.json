@@ -1,0 +1,26 @@
+{
+  "rank": 27,
+  "status": "measured",
+  "channels": [
+    {
+      "channel": "V_port",
+      "F": 7.192154681229396e-09
+    },
+    {
+      "channel": "I",
+      "F": 7.725457429559296e-09
+    },
+    {
+      "channel": "ez_far_antinode",
+      "F": 1.0228711791020924e-08
+    },
+    {
+      "channel": "ez_mid_centre",
+      "F": 3.4829225406798746e-09
+    },
+    {
+      "channel": "hy_corner",
+      "F": 8.720560131645832e-09
+    }
+  ]
+}

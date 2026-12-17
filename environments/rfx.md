@@ -18,14 +18,12 @@ These are external checkouts, not folders distributed here.
 | Double-precision AD and differences | `fdcbad7` plus the included coefficient routines | `JAX_ENABLE_X64=true`; see `sim/n13_ad_differences/` |
 | Later pole identification for adaptive stopping and refined meshes | `b56d5abaa7` | CPU float64, independently of the acquisition precision |
 
-```sh
-python -m pip install 'jax==0.10.2' 'jaxlib==0.10.2' 'numpy==2.4.6' scipy matplotlib
-python -m pip install --no-deps -e software/rfx-cavity
-```
-
-The first command describes the CPU analysis environment. For GPU acquisition install the CUDA 12 JAX build
-of the same version using JAX's installation instructions and record the resulting driver and plugin versions.
-The available records do not contain a portable GPU package lock.
+`environments/setup.sh cpu gpu` clones these revisions (`environments/rfx-revisions.tsv`) and installs
+`environments/rfx-cpu.txt` and `environments/rfx-gpu.txt`, the package versions of the verification runs.
+The GPU file takes the CUDA 12 build of the same JAX; the driver is the machine's own.
+The runner puts the selected checkout on the Python import path; rfx is not installed as a package.
+A GPU step needs both devices, `JAX_PLATFORMS=cuda,cpu`, which `tools/run_study.py` sets: the pole
+identification inside a completed record runs on the host. With `cuda` alone such a step stops in `jax.pure_callback`.
 
 ```sh
 export JAX_ENABLE_X64=false

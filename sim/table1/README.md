@@ -1,51 +1,7 @@
 # Reference lengths and numerical floors
 
-Table I reports feature frequencies, Q, finite-difference steps and numerical floors. This folder recomputes the cavity 12/16-decay-time reference difference and analyzes modal fits.
-
-Use rfx `fdcbad7` for acquisition and NumPy/SciPy for DFT reductions; some fits use the later identification environment. See [the environments](../../environments/README.md).
-
-From the repository root, the numerical table itself needs no solver:
-
-```sh
-python tables/table1_solvers.py
-```
-
-The native-record reduction is `recompute_b.py --b2-only` for the TM110 reference comparison.
-It requires an original input manifest and cavity summary, not only the distributed H tables.
-The acquisition is [cavity_rfx](../cavity_rfx/README.md); the additional manifest preparation is not fully distributed.
-`g2_round10.py` reduces the patch; `mm_round17.py` and `mm_round18.py` inspect fitted poles on multiple structures.
-Those modules retain original collection-layout dependencies. A complete fresh-clone native-input sequence is not established.
-
-## Restored small reference inputs
-
-The earlier frozen bins, patch step gate and reference metadata, Meep identification and selected law CSVs
-are restored under `round8_results/`, `round10_results/`, `round14_results/`, `round15_results/`,
-`round16_results/` and `round5_results/` at the paths the reductions read.
-These are numerical inputs, with execution metadata removed. They do not replace the native `modes.npz`
-arrays expected by the later reductions. Those arrays remain excluded.
-
-
-## Required inputs
-
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--inputs` | Prepared raw-record tree with SHA256SUMS | Original preparation after cavity acquisition | Same acquisition | `runs/reference-inputs` |
-| `--scene-modules` | Included cavity helper modules | Distributed source | Current scripts | `sim/cavity_rfx` |
-| `--cavity-summary` | Original cavity analysis with bin/reference definitions | Cavity analysis; complete original JSON not distributed | Same source | `runs/cavity-summary.json` |
-| `--rfx-checkout` | Public rfx source | External checkout | `fdcbad7` | `software/rfx-cavity` |
-| `--mm-round17-record-1`, `--mm-round17-record-2`, `--mm-round18-record-1` | Original saved rfx patch/notch time-series captures | Patch/notch acquisition and notch port capture | `7ae9716` | `runs/patch/reference.npz` or `runs/notch-capture` |
-| `--mm-round17-record-3`, `--mm-round18-record-2` | Native openEMS patch port-record directories | `openems/o2_openems.py --kind patch` | openEMS 0.37.0 | `runs/openems-patch` |
-| `--mm-round17-record-4`, `--mm-round18-record-3` | Meep signed reference traces | `meep_2d/xm_round4.py` | Meep 1.34.0 | `runs/meep-stage4/q1000_reference_modes.npz` |
-
-## Comparison and limitations
-
-Compare with `data/table1/cavity_tm110_floor.json` using B2.board_1/board_2.ln_eps_r.relative. The reference difference is about 7.8e-5. The per-bin repeat-run floor is a different quantity; do not substitute one normalization for another.
-
-The reported table transcription is checked by `tables/table1_solvers.py`; references explicitly marked as a transcription in that output are not newly acquired evidence. The original worker input tree and full argument sequence remain incomplete.
-
-Processor model and measured total wall time: not recorded in the available original files.
-
 ## Numeric settings in the supplied inputs
+
 
 These definitions identify the input locations; a solver output such as loaded Q is measured separately.
 An original command can override a default. The commands above state the settings for the documented calculation.
@@ -57,3 +13,24 @@ An original command can override a default. The commands above state the setting
 | `H` | `0.0003` | [`g2_round10.py:20`](g2_round10.py#L20) |
 | `EXPECTED_TM110` | `0.005102652795673775` | [`recompute_b.py:19`](recompute_b.py#L19) |
 | `EXPECTED_WITNESS` | `7.807839488425002e-05` | [`recompute_b.py:20`](recompute_b.py#L20) |
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### Table I, reference floors
+
+Generate the native SHA256SUMS list, then fit the five structures in two passes. The cavity summary from the second pass fixes the B2 frequency selection.
+
+```sh
+python tools/run_study.py --list 19
+python tools/run_study.py 19
+```
+
+This stage uses NumPy, SciPy and the plotting environment on CPU, rfx fdcbad7 on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (15, 3, 5). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `record_manifest.py` → `mm_round17.py` → `mm_round18.py` → `recompute_b.py` → `reduce_study.py`.
+
+On the openEMS patch, the fixed-K warm-start fits of the four perturbed records do not converge and their origin residues overflow. `mm_round18.py openems` then writes `runs/round18_results/openems/summary.json` with the status `not determined`, the warm fits and the 12-versus-16 decay-time reference check (1.3e-4 relative), and no counting ladder. The text uses only that reference check.
+
+The projected files under `runs/reduced/data/` are `table1/cavity_tm110_floor.json`. After a successful run in a disposable clone, `python tools/reduce_study.py 19 --out data` installs these files for the readers.

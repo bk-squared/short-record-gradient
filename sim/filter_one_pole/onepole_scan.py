@@ -4,8 +4,6 @@ import sys as _public_sys
 from pathlib import Path as _PublicPath
 _public_sim = next(p for p in _PublicPath(__file__).resolve().parents if p.name == "sim")
 _public_sys.path[:0] = [str(_PublicPath(__file__).resolve().parent), str(_public_sim)] + [str(p) for p in sorted(_public_sim.iterdir()) if p.is_dir()]
-from _paths import inputs as _public_inputs
-_public_input = _public_inputs(['onepole-scan-input-1'])
 import csv, hashlib, json, math, os, resource, time
 from pathlib import Path
 import numpy as np
@@ -15,9 +13,9 @@ from r23_dl1_common import identify_mode, write
 
 TAU = 1.3038788e-7
 LABELS = (1., 1.5, 2., 3., 4.6, 6.6, 16.)
-ROOT = Path(os.environ['R39_ROOT'])
+ROOT = Path(os.environ.get('R39_ROOT', 'runs/scan'))
 OUT = ROOT / 'results'
-OUT.mkdir(exist_ok=True)
+
 
 def digest(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -29,17 +27,21 @@ def save_csv(rows):
     p.replace(OUT / 'scan.csv')
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="Scan the single-pole design coordinate.")
+    parser.add_argument("--inputs", type=Path, default=Path(__file__).resolve().parents[1]/"single_pole/inputs")
+    inputs = parser.parse_args().inputs
+    OUT.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
     assert jax.__version__ == '0.10.2' and jax.default_backend() == 'gpu'
     jax.config.update('jax_enable_x64', False)
-    inputs = ROOT / 'inputs'
     frozen = json.loads((inputs/'frozen.json').read_text())
     theta_b = np.asarray(json.loads((inputs/'arms.json').read_text())['B']['theta'])
     assert theta_b.shape == (16,)
     scene = build(dx=.0005)
     dt = scene[1]['dt_s']; steps = math.ceil(16.5*TAU/dt)
     f = np.asarray(frozen['bins_hz'], np.float32)
-    # Independent scalar DFT oracle, using the scene's wire cell geometry.
+
     grid=scene[0]._build_nonuniform_grid()
     fixture=np.random.default_rng(39).normal(size=(37,scene[4][-1][1]+3)).astype(np.float32)
     expected=[]
@@ -62,8 +64,8 @@ def main():
     meta = dict(rfx_sha=os.environ['RFX_SOURCE_SHA'], harness_sha256=digest(__file__), dt=dt,
         steps=steps, tau_start_s=TAU, bins_hz=f.tolist(), T_labels=list(LABELS),
         truncation_steps={str(t):round(t*TAU/dt) for t in LABELS},
-        gpu_model=jax.devices()[0].device_kind, resource_choice=os.environ['RESOURCE_CHOICE'],
-        job_name=os.environ['JOB_ID'], log_path=f"{_public_input('onepole-scan-input-1')}/{os.environ['JOB_ID']}.log",
+        gpu_model=jax.devices()[0].device_kind, resource_choice=os.environ.get('RESOURCE_CHOICE', 'GPU'),
+        job_name=os.environ.get('JOB_ID', 'local'), log_path=f"{ROOT}/{os.environ.get('JOB_ID', 'local')}.log",
         run_log=str(ROOT/'job.log'), per_design=[], conclusion='')
     write(OUT/'run_meta.json', meta)
     if not (OUT/'smoke.json').exists():
@@ -103,7 +105,7 @@ def main():
                 row[f'S21_T_{t:.1f}_bin{b}_re']=float(z.real)
                 row[f'S21_T_{t:.1f}_bin{b}_im']=float(z.imag)
         assert np.isfinite(list(row.values())).all()
-        # Preserve full port and mode-probe records for independently repeatable readout.
+
         np.save(OUT/f'raw_{k:02d}.npy',r['raw'])
         np.savez(OUT/f'derived_{k:02d}.npz',**arrays)
         timing=dict(k=k,solve_s=r['solve_s'],wall_s=time.monotonic()-t0,raw_bytes=r['raw'].nbytes,

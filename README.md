@@ -1,7 +1,8 @@
 # Delayed Convergence of S-Parameter Sensitivities to Design Parameters in FDTD Simulations
 
 **Start with [the reproduction guide](REPRODUCE.md).** It gives the single command for the distributed data,
-solver instructions and the comparisons whose native-input chain is incomplete.
+solver setup, ordered [study commands](sim/README.md) and clean-clone rerun dates.
+The [letter figures](figures/letter/README.md) use only the numerical tables under `data/letter/`.
 
 Numerical data and scripts for the IEEE Transactions on Microwave Theory and Techniques paper by B. Kim,
 [arXiv:2610.28496](https://arxiv.org/abs/2610.28496).
@@ -22,7 +23,7 @@ Large time-domain responses are not distributed. Figures and tables can be regen
 | Table I, with the pole shift of each step, the simulation times counted and the reference of each case | `tables/table1_solvers.py` | `table1/cavity_tm110_floor.json` and Fig. 4 inputs | `sim/table1/` and Fig. 4 simulation inputs |
 | Table II | `tables/table2_stops.py` | `energy_stop_cavity_{stops,extra,energy,s11_gradient}.csv`, `stop_summary.csv`, `dft_stop_cavity.json` | `sim/end_criteria/` |
 | Table III | `tables/table3_cost.py` | `table1/cavity_tm110_floor.json`, `d1_tm110_gradients.csv`, `coupling/n11_cells.csv`, `table3/*completion*.csv` | `sim/cavity_rfx/`, `sim/extrapolation/`, `sim/meep_2d/`, `sim/patch_notch_rfx/` |
-| Run-parameter table (not printed) | `tables/run_parameters.py` | `run_parameters.csv` | run settings transcribed from the manuscript |
+| Run-parameter table (not printed) | `tables/run_parameters.py` | `run_parameters.csv` | run settings as stated in the paper and the response letter, collected in one table; not extracted from the simulation inputs |
 | Extra table: stops by record; not printed | `tables/stops_by_record.py` | `table2/{combined.csv,case2_samecount.json,samecount.json}` | `sim/native_stops/` |
 | Extra energy-stop table | `tables/energy_stops_extra.py` | `energy_stop_cavity_{stops,extra,energy}.csv` | `sim/end_criteria/` |
 | Extra port-coupling table (Section VI-D; not printed) | `tables/coupling_five_wires.py` | `coupling/n11_cells.csv`, `table2/combined.csv` | `sim/extrapolation/`, `sim/native_stops/n8_run.py` |

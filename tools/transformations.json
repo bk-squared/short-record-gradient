@@ -35,13 +35,6 @@
     "sanitize_metadata": true
   },
   {
-    "path": "data/openems_law.csv",
-    "drop_columns": [
-      "verdict"
-    ],
-    "sanitize_metadata": true
-  },
-  {
     "path": "data/energy_stop_cavity_stops.csv",
     "drop_columns": [
       "verdict"

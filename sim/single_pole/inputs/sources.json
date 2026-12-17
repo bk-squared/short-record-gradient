@@ -1,0 +1,10 @@
+{
+  "acquisition": {
+    "checkout": "software/rfx-design",
+    "revision": "4c7bbf2fb07ca139ed470b1353164e48cfa6386d"
+  },
+  "identification": {
+    "checkout": "software/rfx-partial",
+    "revision": "321ef5"
+  }
+}

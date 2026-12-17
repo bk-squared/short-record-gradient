@@ -63,10 +63,10 @@ RESPONSE_COLOR = "0.35"
 LEGEND_FS = 7
 
 
-def time_strip(fig, symbol=r"\alpha T"):
-    handles = [plt.Line2D([], [], color=ALPHA_T_COLOR[k], lw=1.2) for k in ALPHA_T]
-    fig.legend(handles, [rf"${symbol}={k:g}$" for k in ALPHA_T], loc="outside upper center", ncol=len(ALPHA_T),
-               fontsize=LEGEND_FS)
+def time_strip(fig, symbol=r"\alpha T", extra=()):
+    handles = [plt.Line2D([], [], color=ALPHA_T_COLOR[k], lw=1.2) for k in ALPHA_T] + [h for h, _ in extra]
+    labels = [rf"${symbol}={k:g}$" for k in ALPHA_T] + [label for _, label in extra]
+    fig.legend(handles, labels, loc="outside upper center", ncol=len(handles), fontsize=LEGEND_FS)
 
 
 def solver_handles(solvers=("rfx", "openEMS", "Meep"), color="k", ms=3.6):
@@ -75,4 +75,5 @@ def solver_handles(solvers=("rfx", "openEMS", "Meep"), color="k", ms=3.6):
 
 
 def color_handles(pairs):
-    return [plt.Line2D([], [], color=c, lw=2.0, label=label) for c, label in pairs]
+    from matplotlib.patches import Patch
+    return [Patch(facecolor=c, edgecolor="none", label=label) for c, label in pairs]

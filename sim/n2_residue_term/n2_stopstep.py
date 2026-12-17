@@ -15,8 +15,6 @@ import json
 import math
 from pathlib import Path
 import sys
-import tarfile
-import tempfile
 from types import SimpleNamespace
 
 import numpy as np
@@ -41,25 +39,16 @@ def definitions(path, names, namespace):
                 definitions={n.name: ast.get_source_segment(source, n) for n in nodes})
 
 
-def frozen_identification(folder):
-    """Load the archived acquisition harminv and the unchanged E1 identifier."""
-    with tarfile.open(folder / 'acquisition-complete-20261201.tar') as archive:
-        members = [m for m in archive.getmembers() if m.name.endswith('rfx/harminv.py') and m.isfile()]
-        if len(members) != 1:
-            raise RuntimeError('expected one acquisition harminv.py')
-        data = archive.extractfile(members[0]).read()
-    with tempfile.TemporaryDirectory() as scratch:
-        path = Path(scratch) / 'frozen_harminv.py'
-        path.write_bytes(data)
-        spec = importlib.util.spec_from_file_location('rfx.harminv', path)
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[spec.name] = module
-        spec.loader.exec_module(module)
-        sys.path.insert(0, str(_public_sim / 'cavity_rfx'))
-        import e1_completion as ec
-        ec.NYQUIST_GUARD = .9
-    return ec, dict(archive=str(folder / 'acquisition-complete-20261201.tar'),
-                    member=members[0].name, sha256=hashlib.sha256(data).hexdigest(),
+def frozen_identification(checkout):
+    """Use the patch acquisition harminv with the matching E1 pole selector."""
+    path = checkout / 'rfx/harminv.py'
+    spec = importlib.util.spec_from_file_location('rfx.harminv', path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    import e1_completion as ec
+    ec.NYQUIST_GUARD = .9
+    return ec, dict(member=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                     e1_sha256=hashlib.sha256(Path(ec.__file__).read_bytes()).hexdigest())
 
 
@@ -85,6 +74,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', type=Path, default=Path(_public_input('n2-stopstep-input-1')))
     parser.add_argument('--out', type=Path, default=Path(_public_input('n2-stopstep-input-2')))
+    parser.add_argument('--checkout', type=Path, default=Path('software/rfx-patch'))
     args = parser.parse_args()
     folder = args.root / 'openems'
     records, metadata = {}, {}
@@ -96,7 +86,7 @@ def main():
     dt = float(metadata['tutorial']['solver']['dt_s'])
     spectra, sources = load_spectra()
     frequencies = np.linspace(1e9, 3e9, 401)
-    stored = np.genfromtxt(ROOT / 'round14_results/comparator/comparator_spectrum.csv', delimiter=',', names=True)
+    stored = np.genfromtxt(Path(__file__).parent / 'inputs/round14_results/comparator/comparator_spectrum.csv', delimiter=',', names=True)
     np.testing.assert_array_equal(stored['f_hz'], frequencies)
     expected = stored['S_re'] + 1j * stored['S_im']
     equality = float(max(abs(spectra(count_cut(records['nominal'], 283), frequencies) - expected)))
@@ -105,15 +95,15 @@ def main():
     if equality > 1e-12:
         (args.out / 'stopstep.json').write_text(json.dumps(dict(nominal_stored_max_complex_difference=equality, conclusion=''), indent=2) + '\n')
         raise RuntimeError('nominal first 283 samples do not reproduce stored curve; stop')
-    ec, identification = frozen_identification(args.root)
+    ec, identification = frozen_identification(args.checkout)
     namespace = dict(np=np, ec=ec)
-    sources['pole'] = definitions(ROOT / 'o2_openems.py', ['pole'], namespace)
+    sources['pole'] = definitions(ROOT / 'openems/o2_openems.py', ['pole'], namespace)
     old = SimpleNamespace(spectra=spectra, pole=namespace['pole'])
     namespace = dict(np=np, old=old, minimize_scalar=minimize_scalar)
     sources['resonance_dip'] = definitions(Path(__file__).with_name('n2_openems_patch.py'), ['resonance_dip'], namespace)
     dip = namespace['resonance_dip']
     rung_namespace = dict(np=np)
-    tree = ast.parse((ROOT / 'round5_common.py').read_text())
+    tree = ast.parse((ROOT / 'common/round5_common.py').read_text())
     assignments = [n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'RUNGS' for t in n.targets)]
     exec(compile(ast.Module(body=assignments, type_ignores=[]), 'round5_common.py', 'exec'), rung_namespace)
     rungs = rung_namespace['RUNGS']

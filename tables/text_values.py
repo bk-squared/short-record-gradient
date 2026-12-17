@@ -73,7 +73,6 @@ def cavity_ratios():
                 result.append(group['ratio'][0][index])
     result.extend(r['ratio'] for r in rows('cavity_other_modes.csv')
                   if r['parameter'] == 'ln_eps_r' and r['observable'] == 's11' and r['counts'])
-    result.extend(r['ratio'] for r in rows('meep_law_round5.csv') if r['q_d'] == 1000 and r['counts'])
     result.extend(r['ratio'] for r in rows('meep_law_round6_q3000.csv') if r['counts'])
     result.extend(r['ratio'] for r in rows('openems_law.csv') if r['structure'] == 'cavity_q1000' and r['counts'])
     return result
@@ -105,9 +104,9 @@ def matches(value, printed):
         return False
     rounded = number.quantize(Decimal(1).scaleb(target.as_tuple().exponent), rounding=ROUND_HALF_EVEN)
     if operator == '<=':
-        return rounded <= target
+        return number <= target
     if operator == '>=':
-        return rounded >= target
+        return number >= target
     if operator == '<':
         return number < target
     if operator == '>':

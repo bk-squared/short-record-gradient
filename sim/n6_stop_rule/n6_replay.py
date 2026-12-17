@@ -29,8 +29,8 @@ from s11_analyse import dft, wire
 import n6_rule as rule
 
 
-RECORDS = tuple((f"n1-case{k}", "n1", f"n1-native-stops/case{k}") for k in (1, 2, 3)) + tuple(
-    (f"n8-d{d}", "n8", f"n8-port-coupling/d{d}") for d in ("0.5", "1.0", "1.5", "2.0", "2.5"))
+RECORDS = tuple((f"n1-case{k}", "n1", f"native-case{k}") for k in (1, 2, 3)) + tuple(
+    (f"n8-d{d}", "n8", f"depths/d{d}") for d in ("0.5", "1.0", "1.5", "2.0", "2.5"))
 
 
 @dataclass
@@ -339,7 +339,7 @@ def write_outputs(out, row):
 def main():
     """Run exactly one selected record using a job-independent per-record cache."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("--work-root", type=Path, default=Path("/work"))
+    parser.add_argument("--work-root", type=Path, default=Path("runs"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--record", choices=[r[0] for r in RECORDS], required=True)
     parser.add_argument("--memory-gib", type=int, required=True)

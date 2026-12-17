@@ -25,8 +25,8 @@ def energy_crossing(times, energies, alpha_mean):
 
 def run():
     return result('A5', 'domain energy down 30 dB at mean alpha*T ≈3.5', None, None,
-                  'not stored', [ROOT / 'round32_results/r32_meep.py', ROOT / 'round32_results/r32_rfx.py',
-                                 ROOT / 'two_pole_square/r28_tp2_solve.py'], [],
+                  'not stored', [_public_sim / 'two_pole_circular/r32_meep.py', _public_sim / 'two_pole_circular/r32_rfx.py',
+                                 _public_sim / 'two_pole_square/r28_tp2_solve.py'], [],
                   'Round32 end_port_energy_db is port energy, not domain energy. No domain-energy series was found; no port-energy substitution. Synthetic helper interpolates 10log10(E/Epeak) linearly in time after the global peak.',
                   [missing('two_pole_square and round32_results: filenames energy/domain/trace/raw_record and energy/domain fields in run/point metadata and producers; native_stops code and stored n1-native-stops/case1,case4,cont1 listings (case1 only meta.json/comparator.json; case4 board_1 records are the single-pole cavity).',
                            'The circular two-pole round32 long runs must supply a saved spatial-field/domain-energy trace plus mean alpha. Stored port traces cannot reconstruct domain energy. If spatial snapshots were not saved, a new acquisition with domain-energy recording would be required; none was launched.')])

@@ -6,6 +6,7 @@ has been calculated, exactly as in the finite-difference runs.
 """
 import ast
 import math
+import os
 import re
 import importlib.util
 import time
@@ -523,6 +524,7 @@ def _cfl_dt_s(lines: dict, unit_m: float) -> float:
     return unit_m / (C0 * math.sqrt(inv))
 
 PLAN_SPEED_MC_PER_S = 200.0
+SMOKE_NRTS, SMOKE_END_CRITERIA = 200, 0.0
 
 def _pulse_length_s(fc_hz: float) -> float:
     """openEMS's Gaussian pulse length, 2 * 9 / (2 pi fc) (FDTD/excitation.cpp)."""

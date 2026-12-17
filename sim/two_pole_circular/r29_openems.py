@@ -26,7 +26,7 @@ Z0 = 50.
 
 def capture(fdtd, sim_path, threads, **run_kw):
     """xo_openems.capture with optional Run keywords (debug_material for the preflight only)."""
-    path = Path(sim_path); path.mkdir(parents=True, exist_ok=True)
+    path = Path(sim_path).resolve(); path.mkdir(parents=True, exist_ok=True)
     log = path/'_openems_stdout.log'
     saved_out, saved_err = os.dup(1), os.dup(2)
     read_fd, write_fd = os.pipe()
@@ -38,11 +38,12 @@ def capture(fdtd, sim_path, threads, **run_kw):
                 f.write(data); f.flush(); os.write(saved_out, data)
         os.close(read_fd)
     t = threading.Thread(target=reader); t.start()
-    sys.stdout.flush(); sys.stderr.flush()
+    sys.stdout.flush(); sys.stderr.flush(); cwd = os.getcwd()
     try:
         os.dup2(write_fd, 1); os.dup2(write_fd, 2); os.close(write_fd)
         fdtd.Run(str(path), cleanup=True, verbose=1, numThreads=threads, **run_kw)
     finally:
+        os.chdir(cwd)
         sys.stdout.flush(); sys.stderr.flush()
         os.dup2(saved_out, 1); os.dup2(saved_err, 2)
         t.join(); os.close(saved_out); os.close(saved_err)

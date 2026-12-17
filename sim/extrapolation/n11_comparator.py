@@ -193,8 +193,8 @@ def main():
     parser.add_argument('--stored',type=Path,default=Path(_public_input('n11-comparator-input-1')))
     parser.add_argument('--n8',type=Path,default=Path(_public_input('n11-comparator-input-2')))
     parser.add_argument('--n3-results',type=Path,default=Path(_public_input('n11-comparator-input-3')))
-    parser.add_argument('--round36',type=Path,default=Path(__file__).resolve().parent.parent/'round36_pencilad/arm_a.csv')
-    parser.add_argument('--round35',type=Path,default=Path(__file__).resolve().parent.parent/'round35_extrapfd/arm_x.csv')
+    parser.add_argument('--round36',type=Path,default=Path(__file__).resolve().parents[2]/'data/round36_pencilad/arm_a.csv')
+    parser.add_argument('--round35',type=Path,default=Path(__file__).resolve().parents[2]/'data/round35_extrapfd/arm_x.csv')
     parser.add_argument('--out',type=Path,default=Path(_public_input('n11-comparator-input-4')))
     args = parser.parse_args()
     if args.smoke:

@@ -19,7 +19,7 @@ import time
 from n10_records import digest, record_source_end, verify_record, write_json
 
 PINNED = '4c7bbf2fb07ca139ed470b1353164e48cfa6386d'
-CURRENT = _public_input('n10-identify-current-commit')
+CURRENT = json.loads((Path(__file__).parent/'inputs/sources.json').read_text())['identification']['revision']
 FREQ_MAX = 12e9
 CHANNELS = 4
 COMPARISON_PATHS = {
@@ -126,8 +126,9 @@ def identify_record(record, expected_sha256, route, *, alpha, frequency, target_
     started = time.monotonic()
     sha = verify_record(record, expected_sha256)
     source_end = record_source_end(record, source_end)
-    marker = Path(rfx.__file__).resolve().parent.parent / 'N10_RFX_SHA'
-    commit = marker.read_text().strip()
+    import subprocess
+    checkout = Path(rfx.__file__).resolve().parent.parent
+    commit = subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD'], text=True).strip()
     expected = PINNED if route == 'A' else CURRENT
     if not commit.startswith(expected):
         raise ValueError(f'route {route} requires {expected}, source marker says {commit}')
@@ -188,7 +189,7 @@ def identify_record(record, expected_sha256, route, *, alpha, frequency, target_
     shares = abs(np.delete(terms, index, axis=0).sum(axis=0)) / denominator
     model_fields = {field.name: getattr(model, field.name) for field in fields(model)}
     result = dict(route=route, record=str(record), record_sha256=sha, rfx_commit=commit,
-                source_tree=str(marker.parent), seed=dict(alpha_per_s=alpha, f_hz=frequency),
+                source_tree=str(checkout), seed=dict(alpha_per_s=alpha, f_hz=frequency),
                 target_hz=target_hz, window=window, window_steps=[low, high], dt_s=dt,
                 realized_bounds_s=[low*dt, high*dt], model=model_fields,
                 tm110=dict(index=index, f_hz=f, alpha_per_s=decay, Q=np.pi*f/decay,

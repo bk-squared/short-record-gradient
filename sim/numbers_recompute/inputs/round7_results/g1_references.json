@@ -1,0 +1,242 @@
+[
+  {
+    "board": "H1",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": 7.433343196876219e-08
+  },
+  {
+    "board": "H1",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": 7.386786798747825e-08
+  },
+  {
+    "board": "H1",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": 3.7482149909503006e-06
+  },
+  {
+    "board": "H1",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": 3.7280645811742526e-06
+  },
+  {
+    "board": "H1",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": 7.069162061300627e-08
+  },
+  {
+    "board": "H1",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": 7.02985501997333e-08
+  },
+  {
+    "board": "H1",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": 3.7400985623719975e-06
+  },
+  {
+    "board": "H1",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": 3.719824216155451e-06
+  },
+  {
+    "board": "H2",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": 3.3122145816829564e-06
+  },
+  {
+    "board": "H2",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": 3.3130451965936205e-06
+  },
+  {
+    "board": "H2",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": 1.90412734461362e-05
+  },
+  {
+    "board": "H2",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": 1.9045003024303113e-05
+  },
+  {
+    "board": "H2",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": 3.312030307013758e-06
+  },
+  {
+    "board": "H2",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": 3.312860866221113e-06
+  },
+  {
+    "board": "H2",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": 1.9040938719422626e-05
+  },
+  {
+    "board": "H2",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": 1.9044668800557655e-05
+  },
+  {
+    "board": "E4-Q300",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q300",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q300",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q300",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q300",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q300",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q300",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q300",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q1000",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q1000",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q1000",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q1000",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q1000",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q1000",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q1000",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q1000",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q3000",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q3000",
+    "mode": "TM210",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q3000",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q3000",
+    "mode": "TM120",
+    "parameter": "ln_eps_r",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q3000",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q3000",
+    "mode": "TM210",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q3000",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  },
+  {
+    "board": "E4-Q3000",
+    "mode": "TM120",
+    "parameter": "ln_sigma",
+    "gradient_witness": null
+  }
+]

@@ -1,4 +1,4 @@
-"""N-3 arm harness; the read-only Design fixes the method and all bars."""
+"""Compare the nominal fits, sweep settings and noise, and check the reference pole."""
 from __future__ import annotations
 
 import sys as _public_sys
@@ -19,6 +19,8 @@ import math
 import os
 from pathlib import Path
 import resource
+import statistics
+import subprocess
 import time
 from types import SimpleNamespace
 
@@ -60,6 +62,11 @@ def arms():
     for snr in [math.inf,80.,60.,40.,30.,20.]:
         for seed in range(5):
             rows.append(dict(name=f'noise_{snr:g}_seed{seed}',family='noise',**{**DEFAULT,'snr':snr,'seed':seed}))
+    for snr in (80., 60., 40., 30., 20.):
+        for seed in range(5):
+            rows.append(dict(name=f'noise_matched_{snr:g}_seed{seed}', family='noise_matched',
+                             **{**DEFAULT, 'snr': snr, 'seed': seed,
+                                'sv_rel': float(np.float64(10.) ** (-np.float64(snr) / 20.))}))
     return rows
 
 
@@ -213,6 +220,9 @@ def run(a):
     """Resume atomic rung outputs, and refuse arms before a comparator receipt."""
     import jax
     jax.config.update('jax_enable_x64',True)
+    if a.disk:
+        from n3_storage import verify_storage
+        verify_storage(a.disk)
     began = time.perf_counter()
     out = a.out
     out.mkdir(parents=True,exist_ok=True)
@@ -243,6 +253,11 @@ def run(a):
             chosen = [r for r in chosen if r['name']==a.arm]
     else:
         raise ValueError(a.phase)
+    steps = plan['completed_steps']
+    if a.part == 'short':
+        steps = steps[:-1]
+    elif a.part == 'long':
+        steps = steps[-1:]
     for arm in chosen:
         yy = y[:,:arm['channels']]
         ddy = dy[:,:arm['channels']]
@@ -253,7 +268,7 @@ def run(a):
             write(out/(arm['name']+'_noise.json'),dict(sigma=sigma,seed=arm['seed'],snr=arm['snr'],draw_shape=y.shape,
                   calibration_steps=[round(27578/2),27578],tangent_noise=0))
             del noise
-        for n in plan['completed_steps']:
+        for n in steps:
             path = out/f"{arm['name']}_rung_{n}.json"
             if path.exists():
                 resume = os.environ.get('RESUME_MARK')
@@ -287,20 +302,71 @@ def run(a):
               wall_s=time.perf_counter()-began,peak_host_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024))
         if not all(gates.values()):
             raise RuntimeError('comparator differs from FACT; no varied arm may run')
-    summarize(out,plan)
+    if not a.part and not a.defer_summary:
+        summarize(out,plan)
 
 
-def summarize(out,plan):
+def group(arm):
+    if not math.isfinite(arm['snr']):
+        return 'settings'
+    return 'fixed' if arm['family'] == 'noise' else 'matched'
+
+
+def pieces(a):
+    """Run serial children so completed arms release all allocator and JAX state."""
+    from n3_storage import disk_command
+    if not json.loads((a.out/'comparator.json').read_text())['within_FACT_rounding']:
+        raise RuntimeError('comparator gate did not pass')
+    steps = json.loads((a.data/'plan.json').read_text())['completed_steps']
+    names = []
+    for arm in arms()[2:]:
+        if group(arm) != a.group:
+            continue
+        name = arm['name']
+        names.append(name)
+        parts = [('short', steps[:-1]), ('long', steps[-1:])] if a.group == 'fixed' else [('all', steps)]
+        for part, lengths in parts:
+            paths = [a.out/f'{name}_rung_{n}.json' for n in lengths]
+            if all(path.is_file() for path in paths):
+                continue
+            cmd = [_public_sys.executable, str(Path(__file__).resolve()), '--phase', 'arms',
+                   '--data', str(a.data), '--out', str(a.out), '--arm', name, '--part', part,
+                   '--n3-arms-rfx-sha', RFX_SHA]
+            if part == 'long':
+                cmd = disk_command(cmd, a.out)
+            subprocess.run(cmd, check=True)
+            for path in paths:
+                if not path.is_file():
+                    raise FileNotFoundError(path)
+    write(a.out/f'{a.group}.json', dict(arms=names, steps=steps))
+
+
+def summarize(out,plan,*,complete=False):
     """Write one arm summary, preserving infinite suffix failures."""
     rows = []
     refpath = out/'reference_check.json'
     refcheck = json.loads(refpath.read_text()) if refpath.exists() else {}
     reference_pole = refcheck.get('selected',{}).get('reference') if refcheck.get('P_b_reference_usable') else None
+    if complete:
+        if not json.loads((out/'comparator.json').read_text())['within_FACT_rounding']:
+            raise ValueError('Failed comparator gate')
+        if not reference_pole:
+            raise ValueError('A usable reference pole is required for the final summary')
+        for arm in arms():
+            for n in plan['completed_steps']:
+                path = out/f"{arm['name']}_rung_{n}.json"
+                if not path.is_file():
+                    raise FileNotFoundError(path)
+    accurate = []
     for arm in arms():
         files = [out/f"{arm['name']}_rung_{n}.json" for n in plan['completed_steps']]
-        if not all(p.exists() for p in files):
+        if not complete and not all(p.exists() for p in files):
             continue
         rungs = [json.loads(p.read_text()) for p in files]
+        if complete:
+            for path, n, r in zip(files, plan['completed_steps'], rungs):
+                if (r['arm'], r['steps'], r['product_commit']) != (arm['name'], n, RFX_SHA):
+                    raise ValueError(f'Inconsistent rung {path}')
         if reference_pole:
             for path,r in zip(files,rungs):
                 if r.get('poles'):
@@ -312,6 +378,8 @@ def summarize(out,plan):
                              pole_frequency_error_halfwidths=df,pole_decay_relative_error=da,
                              pole_within_P_b_bars=df<=.1 and da<=.01)
                     write(path,r)
+                    if not arm['family'].startswith('noise') and float(r['epsilon_tm110']) <= .01:
+                        accurate.append((df, da))
         t = t_one_percent(rungs)
         at = next((r for r in rungs if r['T_ns']==t),None)
         ratios = [float(r['check_value'])/float(r['epsilon_tm110']) for r in rungs
@@ -325,7 +393,24 @@ def summarize(out,plan):
     if rows:
         with (out/'arms.csv').open('w') as stream:
             writer = csv.DictWriter(stream,fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
-    write(out/'summary.json',dict(arms=rows))
+    summary = dict(arms=rows)
+    times = {r['arm']: r['T_1percent_ns'] for r in rows}
+    medians = {}
+    for family in ('noise', 'noise_matched'):
+        for level in (80, 60, 40, 30, 20):
+            label = f'{family}_{level}'
+            seeds = [f'{label}_seed{i}' for i in range(5)]
+            if all(name in times for name in seeds):
+                medians[label] = statistics.median(times[name] for name in seeds)
+    summary['median_T_1percent_ns'] = medians
+    counts = [r['poles_at_T_1percent'] for r in rows
+              if not r['family'].startswith('noise') and r['poles_at_T_1percent'] is not None]
+    if counts:
+        summary['noiseless_poles_at_T_1percent'] = dict(min=min(counts), max=max(counts))
+    if accurate:
+        summary['accurate_noiseless_max'] = dict(pole_frequency_error_halfwidths=max(x[0] for x in accurate),
+                                                pole_decay_relative_error=max(x[1] for x in accurate))
+    write(out/'summary.json',summary)
 
 
 def reference(a):
@@ -351,19 +436,35 @@ def reference(a):
     else:
         result['P_b_reference_usable'] = False
     write(a.out/'reference_check.json',result)
-    summarize(a.out,plan)
+    if not a.defer_summary:
+        summarize(a.out,plan)
 
 
 def main():
     """Dispatch comparator, varied arms, or the separate reference job."""
-    import n3_reference
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--n3-reference-ident-sha', default=os.environ.get('IDENT_REV'))
     p.add_argument('--data',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--phase',choices=['comparator','arms','reference'],required=True)
-    p.add_argument('--arm')
+    p.add_argument('--phase',choices=['comparator','arms','pieces','reference','merge'],required=True)
+    p.add_argument('--arm', choices=[r['name'] for r in arms()[2:]])
+    p.add_argument('--group', choices=['settings','matched','fixed'])
+    p.add_argument('--part', choices=['all','short','long'], help='write individual rungs without updating shared summaries')
+    p.add_argument('--disk', type=Path, help=argparse.SUPPRESS)
+    p.add_argument('--defer-summary', action='store_true')
     a = p.parse_args()
-    if a.phase=='reference':
+    if (a.phase == 'pieces') != bool(a.group):
+        p.error('--group is required only for pieces')
+    if (a.arm and a.phase != 'arms') or (a.part and not a.arm):
+        p.error('--arm is for the arms phase and --part requires --arm')
+    if a.phase == 'pieces':
+        pieces(a)
+    elif a.phase == 'merge':
+        summarize(a.out, json.loads((a.data/'plan.json').read_text()), complete=True)
+    elif a.phase=='reference':
+        if not a.n3_reference_ident_sha:
+            p.error('reference requires --n3-reference-ident-sha or IDENT_REV')
+        os.environ['IDENT_REV'] = a.n3_reference_ident_sha
         reference(a)
     else:
         run(a)

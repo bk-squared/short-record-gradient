@@ -1,9 +1,23 @@
-'Numerical simulation or post-processing.'
+"""Differentiate the matrix pencil on the saved cavity records."""
 
 import sys as _public_sys
 from pathlib import Path as _PublicPath
 _public_sim = next(p for p in _PublicPath(__file__).resolve().parents if p.name == "sim")
 _public_sys.path[:0] = [str(_PublicPath(__file__).resolve().parent), str(_public_sim)] + [str(p) for p in sorted(_public_sim.iterdir()) if p.is_dir()]
+
+if __name__ == "__main__":
+    import argparse
+    from _paths import DEFAULTS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--extrap-pencil-ad-output-root", help="default %(default)s", default=DEFAULTS["extrap-pencil-ad-output-root"])
+    parser.add_argument("--extrap-pencil-ad-rfx-checkout", help="default %(default)s", default=DEFAULTS["extrap-pencil-ad-rfx-checkout"])
+    parser.add_argument("--extrap-pencil-ad-predecessor-results", help="default %(default)s", default=DEFAULTS["extrap-pencil-ad-predecessor-results"])
+    parser.add_argument("--extrap-fd-output-root", help="default %(default)s", default=DEFAULTS["extrap-fd-output-root"])
+    parser.add_argument("--extrap-fd-rfx-checkout", help="default %(default)s", default=DEFAULTS["extrap-fd-rfx-checkout"])
+    parser.add_argument("--extrap-fd-record-root", help="default %(default)s", default=DEFAULTS["extrap-fd-record-root"])
+    parser.add_argument("--extrap-fd-revision-4", help="defaults to EXTRAP_REV")
+    parser.parse_args()
+
 from _paths import inputs as _public_inputs
 _public_input = _public_inputs(['extrap-pencil-ad-output-root', 'extrap-pencil-ad-rfx-checkout', 'extrap-pencil-ad-predecessor-results'])
 import os
@@ -122,9 +136,9 @@ def main():
         with (OUT/'arm_a.csv').open('w') as stream:
             w=csv.DictWriter(stream,fieldnames=fields); w.writeheader(); w.writerows(rows)
     try:
-        assert platform.system()=='Darwin'
-        assert subprocess.check_output(['git','-C',str(PRODUCT),'rev-parse','HEAD'],text=True).strip()==x35.COMMIT
-        assert Path(rd.__file__).resolve()==PRODUCT/'rfx/ringdown.py'
+        OUT.mkdir(parents=True, exist_ok=True)
+        assert subprocess.check_output(['git','-C',str(PRODUCT),'rev-parse','HEAD'],text=True).strip().startswith(x35.COMMIT)
+        assert Path(rd.__file__).resolve()==PRODUCT.resolve()/'rfx/ringdown.py'
         assert jax.config.jax_enable_x64 and all(d.platform=='cpu' for d in jax.devices())
         test=jnp.array([[.8,.1],[-.2,.7]])
         p,t=jax.jvp(jnp.linalg.eigvals,(test,),(jnp.ones_like(test),))
@@ -135,7 +149,7 @@ def main():
         if not gates['synthetic']['passed']: raise RuntimeError('Synthetic tangent gate exceeded 1e-6')
         ms=list(csv.DictReader((PREV/'arm_m_check.csv').open()))
         xs=list(csv.DictReader((PREV/'arm_x.csv').open()))
-        path=d1.SOURCES[2]; plan=json.loads((path/'plan.json').read_text()); dt=plan['dt']
+        path=Path(os.environ.get('CAVITY_ROOT','runs/cavity'))/'board_2'; plan=json.loads((path/'plan.json').read_text()); dt=plan['dt']
         f=np.loadtxt(path/'bins_hz.txt')[[int(xs[0]['bin_index'])]]
         for m in ms:
             tick=time.monotonic(); n=int(m['steps']); C=int(m['n_channels']); a=round(n*.5)

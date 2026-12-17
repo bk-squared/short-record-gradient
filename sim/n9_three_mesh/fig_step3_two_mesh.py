@@ -133,4 +133,7 @@ def draw_two_mesh(png):
 
 
 if __name__ == '__main__':
-    draw_two_mesh(Path(sys.argv[1]))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('png', type=Path)
+    draw_two_mesh(parser.parse_args().png)

@@ -1,5 +1,8 @@
 # Software environments
 
+`bash environments/setup.sh` prepares all of the following inside `software/` except openEMS itself and a GPU driver;
+`bash environments/setup.sh --help` lists its parts. The table says what each specification records.
+
 | Calculation | Specification | What is known |
 |---|---|---|
 | Plotting and tables | [plotting.txt](plotting.txt) | Versions of the analysis environment used for the distribution; SciencePlots version not recorded |

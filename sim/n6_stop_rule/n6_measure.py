@@ -203,7 +203,7 @@ def write_synthetic(out):
 def main():
     """Read the eight unchanged loaders; identify synthetic inputs only."""
     parser = argparse.ArgumentParser()
-    parser.add_argument('--work-root', type=Path, default=Path('/work'))
+    parser.add_argument('--work-root', type=Path, default=Path('runs'))
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)

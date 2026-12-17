@@ -22,4 +22,4 @@ def run():
                   'not stored', [path, FIG / 'H_board2_h_tables.json'], [r['csv_line'] for r in rows],
                   'TM110 formula |gx-gr|/|gr|. H tables store aggregate metrics for product/lane_multichannel, not the P+F complex band spectra required here; no route substitution.',
                   [missing('Fig.6 inputs H_board{1,2}_h_tables.json and d1_tm110_gradients.csv; round21b_results (s11_gradient_curve.csv, check.json); round6*_results (completion*.csv/json): complex band S11/gradient, phase, P+F at steps 27578.',
-                           'Re-analyse the stored H board_2 27578-step record plus reference.npz with the original three-probe P+F completion; export per-bin complex Sx,Sref,gx,gref. Source family acc-hd-smoke-20260930T101719Z/H/board_2. No solver acquisition is needed if those records remain.')])
+                           'Re-analyse the stored H board_2 27578-step record plus reference.npz with the original three-probe P+F completion; export per-bin complex Sx,Sref,gx,gref. Use runs/cavity/board_2. No solver acquisition is needed if those records remain.')])

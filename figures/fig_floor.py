@@ -11,7 +11,7 @@ OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 bound = lambda x: (1 + x) * np.exp(-x)
 OPENEMS_PATCH_EXCITATION_END_S = 2.86489511e-9
-HIGH_Q, LOW_Q_CAVITY, PATCH, NOTCH = "k", "C2", "C1", "C3"
+HIGH_Q, LOW_Q_CAVITY, PATCH, NOTCH = "k", "#8c510a", "#c51b7d", "#b8860b"
 
 
 def cavity_tm110():
@@ -63,7 +63,9 @@ def main():
         (rows("notch_law.csv", lambda r: float(r["offset_halfwidths"]) == 0), "rfx", NOTCH),
     ]
     for (T, e), solver, c in points:
-        ax.semilogy(T, e, SOLVER_MARK[solver], color=c, mfc="white", ms=3.4, mew=0.8)
+        on_top = c == LOW_Q_CAVITY
+        ax.semilogy(T, e, SOLVER_MARK[solver], color=c, mfc="none" if on_top else "white", ms=4.6 if on_top else 3.4,
+                    mew=0.8, zorder=4 if on_top else 3)
     ax.set_xlabel(r"Simulation time $\alpha T$")
     ax.set_ylabel(r"Sensitivity error $\epsilon_g$ at resonance or notch", labelpad=3.44)
     first = ax.legend(handles=color_handles([(HIGH_Q, r"cavity, $Q\geq580$"), (LOW_Q_CAVITY, r"2-D cavity, $Q=283$"),
@@ -78,7 +80,7 @@ def main():
     d, meas = 2 * g("dw_over_linewidth"), g("r")
     xx = np.linspace(-120, 120, 2401)
     est = lambda a: np.exp(-a) * np.abs(1 + a * (1 + 1j * xx))
-    axd.fill_between(xx, est(2.0), est(2.14), color="0.8", lw=0, label="estimate (3)")
+    axd.fill_between(xx, est(2.0), est(2.14), color="0.8", lw=0, label=r"estimate (3), $\alpha T$ = 2.00–2.14")
     axd.semilogy(d, meas, SOLVER_MARK["rfx"], color=HIGH_Q, mfc="white", ms=3.4, mew=0.8, label="rfx")
     axd.set_xlim(-70, 110); axd.set_ylim(0.2, 60)
     axd.set_xlabel(r"Detuning $(f-f_{110})/\Delta f_{1/2}$")

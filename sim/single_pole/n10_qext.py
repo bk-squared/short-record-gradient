@@ -5,7 +5,7 @@ from pathlib import Path as _PublicPath
 _public_sim = next(p for p in _PublicPath(__file__).resolve().parents if p.name == "sim")
 _public_sys.path[:0] = [str(_PublicPath(__file__).resolve().parent), str(_public_sim)] + [str(p) for p in sorted(_public_sim.iterdir()) if p.is_dir()]
 from _paths import inputs as _public_inputs
-_public_input = _public_inputs(['n10-qext-input-1', 'n10-qext-record-1', 'n10-qext-record-2', 'n10-qext-record-3', 'n10-qext-record-4', 'n10-qext-record-5', 'n10-qext-record-6'])
+_public_input = (lambda name: name) if __name__ != '__main__' else _public_inputs(['n10-qext-input-1', 'n10-qext-record-1', 'n10-qext-record-2', 'n10-qext-record-3', 'n10-qext-record-4', 'n10-qext-record-5', 'n10-qext-record-6'])
 import argparse
 import contextlib
 import hashlib

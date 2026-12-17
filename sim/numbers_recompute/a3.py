@@ -33,7 +33,7 @@ def run():
     bracket = [rows[i]['csv_line'] for i in value['bracket']]
     return result('A3', '1.6–1.8 us', {'board_2': value, 'board_1': None},
                   {'board_2_us': None if value['time_us'] is None else f"{value['time_us']:.1f}", 'board_1_us': None},
-                  'not stored', [path, FIG / 'PROVENANCE.md'],
+                  'not stored', [path, _public_sim/'end_criteria/s11_gradient_curve.py'],
                   {'board_2': {'all_lines': [r['csv_line'] for r in rows], 'crossing_lines': bracket}},
                   'CSV is one record, board 2 per round21b/check.json. Crossing is the last downward crossing, sustained through the final stored sample; no assertion beyond the record.',
                   [missing('energy_stop_cavity_s11_gradient.csv has no board column and one T series; round21b_results/check.json identifies board_2.',

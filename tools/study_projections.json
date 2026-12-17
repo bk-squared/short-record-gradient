@@ -742,6 +742,10 @@
     "sanitize_metadata": true
   },
   {
+    "path": "sim/two_pole_circular/qualification_openems_qc.json",
+    "sanitize_metadata": true
+  },
+  {
     "path": "sim/single_pole/inputs/frozen.json",
     "sanitize_metadata": true
   },
@@ -784,7 +788,9 @@
   },
   {
     "path": "sim/meep_2d/inputs/tutorial.json",
-    "sanitize_metadata": true
+    "drop_fields": [
+      "log_path"
+    ]
   },
   {
     "path": "sim/table1/round8_results/g2/frozen_bins.json",

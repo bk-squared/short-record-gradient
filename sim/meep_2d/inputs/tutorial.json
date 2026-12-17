@@ -1,4 +1,6 @@
 {
+  "meep_version": "1.34.0",
+  "numpy_version": "1.26.4",
   "documented_fd": -0.00284452,
   "documented_adjoint": -0.0025247,
   "documented_relative_error": 0.112432,

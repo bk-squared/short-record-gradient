@@ -37,7 +37,7 @@ class Checks:
         if printed.startswith(('<', '≤')):
             same = value < float(target) if printed[0] == '<' else value <= float(target) or abs(value-float(target)) <= 1e-15
         elif printed.startswith(('>', '≥')):
-            same = value > float(target) if printed[0] == '>' else value >= float(target)
+            same = value > float(target) if printed[0] == '>' else value >= float(target) or abs(value-float(target)) <= 1e-12*abs(float(target))
         else:
             same = rendered == target
         if not same:

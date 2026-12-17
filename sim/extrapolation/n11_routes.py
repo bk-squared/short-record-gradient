@@ -31,8 +31,8 @@ def load_module(name, path):
 def historical():
     """Load N-3 and round 36 under the job's pinned source bootstrap."""
     n3 = load_module('n11_n3', BASE/'extrapolation/n3_arms.py')
-    with patch.object(Path,'home',return_value=Path(os.environ['N11_HISTORY_HOME'])):
-        x36 = load_module('n11_round36', BASE/'round36_pencilad/extrap_pencil_ad.py')
+    predecessor = BASE/'round36_pencilad/extrap_pencil_ad.py'
+    x36 = load_module('n11_round36', predecessor)
     return n3, x36
 
 

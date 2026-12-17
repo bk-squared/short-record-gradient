@@ -73,3 +73,22 @@ The imported `s11_analyse` DFT helper consumes `--s11-analyse-input-1` before th
 arguments. `"$PWD/runs"` is the absolute acquisition root: cavity and patch acquisitions write below it.
 These commands import only its transform functions and do not open this root; the native input paths
 remain those of the command's configuration or record loader.
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### II and V, decay from record
+
+Use config.json to combine the two boards, two regenerated Meep records and two native cases. The single alpha invocation processes all admitted structures together.
+
+```sh
+python tools/run_study.py --list 24
+python tools/run_study.py 24
+```
+
+This stage uses Meep 1.34.0 on CPU, rfx b56d5a on CPU. Allow 64 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (1, native2, native3). The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `n12_meep_recompute.py` → `n12_alpha.py`.
+
+The numerical outputs include `runs/alpha-analysis/alpha.json`, `runs/alpha-analysis/comparator.json`, `runs/alpha-inputs/meep_q1000/meta.json`, `runs/alpha-inputs/meep_q300/meta.json`.

@@ -13,7 +13,8 @@ import comparator as cp
 from g2_round10 import write
 from round5_common import RUNGS,csvwrite,dft as native_dft
 from x16_common import reflected
-from s11_analyse import inputs,dft,ROOT,HERE
+from s11_analyse import inputs,dft,ROOT
+HERE = Path(__file__).resolve().parent
 from o2_openems import ec,spectra
 
 
@@ -47,7 +48,7 @@ def identify(y,dt,lo,hi,fmax,public_band=None):
         info=dict(method='unchanged E1 multichannel pencil; rank relative threshold 1e-6; Nyquist guard .9',
                   pencil_rank=model.pencil.rank,decimation=model.D,notes=model.notes)
     else:
-        source=ROOT/_public_input('mm-round17-record-1')
+        source=Path.cwd()/_public_input('mm-round17-record-1')
         spec=importlib.util.spec_from_file_location('mm_public_harminv',source);hm=importlib.util.module_from_spec(spec);sys.modules[spec.name]=hm;spec.loader.exec_module(hm)
         saved={};orig=hm._fit_mode_amplitudes
         def capture(y,s,dt):
@@ -219,7 +220,7 @@ def meep(out):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('structure',choices=['patch','notch','cavity','openems','meep']);p.add_argument('--out',type=Path);a=p.parse_args();out=a.out or HERE/'round17_results'/a.structure;out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
+    p=argparse.ArgumentParser();p.add_argument('structure',choices=['patch','notch','cavity','openems','meep']);p.add_argument('--out',type=Path);a=p.parse_args();out=a.out or ROOT/'round17_results'/a.structure;out.mkdir(parents=True,exist_ok=True);start=time.monotonic()
     if a.structure=='openems':openems(out)
     elif a.structure=='meep':meep(out)
     else:rfx(a.structure,out)

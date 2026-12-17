@@ -115,7 +115,8 @@ def main():
     dt = float(sim.fields.dt)
     assert np.allclose(np.diff(times), dt, rtol=1e-8, atol=dt * 1e-7)
     assert np.isfinite(values).all() and np.max(abs(values)) > 0
-    meta = dict(**provenance, p=args.p, epsilon=11.56 * float(np.exp(args.p)),
+    meta = dict(**provenance, p=args.p, origin="run start", mesh=[list(sim.cell_size), sim.resolution],
+                excitation=[0.15, 0.1, list(point)], epsilon=11.56 * float(np.exp(args.p)),
                 duration_override=args.duration, requested_duration=duration if args.mode == "run" else None,
                 dt=dt, samples=len(t), final_time=t[-1], run_wall_s=wall,
                 steps_per_s=(len(t) - 1) / wall, source_t_p=tp, source_end=source_end,

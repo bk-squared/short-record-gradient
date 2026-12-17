@@ -5,6 +5,10 @@ NumPy, SciPy and Matplotlib are required. Their versions in the original openEMS
 The binding build options, compiler version and native dependency versions were not recorded.
 The scripts use float64 host arithmetic. openEMS uses its installed native solver arithmetic.
 
+A public image holds this build: `ghcr.io/bk-squared/rfx-openems@sha256:ea8df42dbf1bdcbc93479cfe0618c33695dc5266363b4873d392d10f813264ff`,
+made from `docker/openems-lane/Dockerfile` of [rfx](https://github.com/bk-squared/rfx). Its `python` imports `openEMS` and `CSXCAD`;
+`environments/setup.sh openems` checks that import, clones the tutorial checkout below and sets `OPENEMS_PYTHON`.
+
 The tutorial is an external [openEMS checkout](https://github.com/thliebig/openEMS) at
 `2000574e8785667a4ad107ad32a304a5034d872a`. Place it at `software/openEMS` in the examples.
 `python/Tutorials/Simple_Patch_Antenna.py` is read at run time and its checksum is verified.

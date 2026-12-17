@@ -81,3 +81,22 @@ An original command can override a default. The commands above state the setting
 | `LOSS_TANGENT_L2` | `0.05` | [`meep_fdadjoint.py:49`](meep_fdadjoint.py#L49) |
 | `LATE_ENERGY_LIMIT` | `1e-08` | [`meep_fdadjoint.py:50`](meep_fdadjoint.py#L50) |
 | `MIN_DECAY_RUN` | `20000.0` | [`meep_fdadjoint.py:52`](meep_fdadjoint.py#L52) |
+
+## Run from a clean clone
+
+Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
+
+### Meep adjoint, Qd = 1000
+
+The dated rerun covers the Qd = 1000 board with eight CPU workers.
+
+```sh
+python tools/run_study.py --list 4
+python tools/run_study.py 4
+```
+
+This stage uses Meep 1.34.0 on CPU. Allow 16 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+
+Order of operations follows `meep_fdadjoint.py`.
+
+The numerical outputs include `runs/meep-adjoint/board_q1000.json`.

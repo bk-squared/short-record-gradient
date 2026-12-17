@@ -212,8 +212,8 @@ def load_record(root, label, kind, frequency, config):
             from n1_analyse import integral
             response = lambda stop: integral(clocks[0], data['Ez'].real[:, None], frequency, stop, 1)[0]
     meta = read(meta_path)
-    for t in clocks:
-        if len(t) < 2 or not np.isfinite(t).all() or not np.all(np.diff(t) > 0):
+    for clock in clocks:
+        if len(clock) < 2 or not np.isfinite(clock).all() or not np.all(np.diff(clock) > 0):
             raise ValueError(f'invalid record clock: {path}')
     extra = config.get('evidence', {}).get(str(meta_path), {})
     ev = evidence(meta, meta_path, clocks, extra)
@@ -245,7 +245,7 @@ def cavity_loader(config, kind, q=None):
     work = Path(config['work'])
     if kind.startswith('openems'):
         patch = kind == 'openems_patch'
-        root = work/('n2-residue/openems' if patch else 'n1-native-stops/case2')
+        root = work/('residue/openems' if patch else 'native-case2')
         rows, law = manuscript(config, 'openems_law.csv',
                                lambda r: r['structure'] == ('patch' if patch else 'cavity_q1000'))
         tags = ('h_plus', 'h_minus', 'half_plus', 'half_minus') if patch else ('plus', 'minus', 'half_plus', 'half_minus')
@@ -253,7 +253,7 @@ def cavity_loader(config, kind, q=None):
         ends = None if patch else [read(COMMON/'round14_results/1000'/f'h_{s}_record.json')['record_end_s'] for s in ('plus', 'minus')]
         note = 'd'
     else:
-        root = work/('n1-native-stops/case3' if q == 2827 else f'n12-alpha/inputs/meep_q{q}')
+        root = work/('native-case3' if q == 2827 else f'alpha-inputs/meep_q{q}')
         small_root = work/f'n13-differences/meep_q{q}'
         rows, law = manuscript(config, 'meep_law_round6_q3000.csv' if q == 2827 else 'meep_law_round5.csv',
                               lambda r: int(r['q_d']) == (3000 if q == 2827 else q))
@@ -319,7 +319,7 @@ def load_meep_q2827(config):
 
 def load_tutorial_ring(config):
     """E4 tutorial ring, Q 1682 mode and 80 requested alphaT samples."""
-    root = Path(config['work'])/'n7-ring'
+    root = Path(config['work'])/'ring'
     pointer = read(root/'analysis.json')
     analysis = read(Path(pointer['directory'])/'analysis.json')
     modes = [c for c in analysis['curves'] if c['kind'] == 'resonance']
@@ -349,10 +349,10 @@ def pole_shifts(row, pairs):
             from n2_residue_term.n2_analyse import fit_record, source_timing
             nominal = load_record(row['root'], 'nominal', kind, row['frequency'], {})
             timing = source_timing(row['root'], meta, 'reference')
-            m = dict(meta, source_t_p_s=timing['source_t_p_s'])
+            patch_meta = dict(meta, source_t_p_s=timing['source_t_p_s'])
             def fit(r):
                 d = r.data
-                value = fit_record((d['u_time'], d['voltage'], d['i_time'], d['current'], None), m, (0, 4), row['frequency'])
+                value = fit_record((d['u_time'], d['voltage'], d['i_time'], d['current'], None), patch_meta, (0, 4), row['frequency'])
                 return dict(frequency=float(value['s'].imag/(2*np.pi)), alpha=float(-value['s'].real), window=value['window_s'])
         else:
             import rfx.ringdown as rd
@@ -510,13 +510,13 @@ def main():
     parser.add_argument('--row', choices=ROWS, action='append')
     args = parser.parse_args()
     config = read(args.config)
-    args.out.mkdir(parents=True, exist_ok=False)
+    args.out.mkdir(parents=True, exist_ok=True)
     for kind in args.row or ROWS:
         try:
             row = globals()['load_'+kind](config)
             result = analyse(row, config)
         except FileNotFoundError as exc:
-            result = dict(row=kind, status='waiting for records or evidence', reason=str(exc), verdict=EMPTY_NOTE)
+            raise FileNotFoundError(f"{kind} requires {exc}") from exc
         emit(args.out, kind, result)
         print(kind, result.get('status', result.get('comparator', {}).get('status')), flush=True)
 

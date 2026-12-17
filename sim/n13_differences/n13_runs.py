@@ -84,8 +84,8 @@ def main(argv=None):
         target = args.root / f'{name}-{os.environ["JOB_ID"]}'
         if target.exists() or (args.root / f'{name}.json').exists():
             raise FileExistsError(target)
-        subprocess.run([sys.executable, '-u', str(args.driver), 'run', '--p',
-                        '2e-5' if args.sign == 'plus' else '-2e-5',
+        subprocess.run([sys.executable, '-u', str(args.driver), 'run',
+                        '--p=2e-5' if args.sign == 'plus' else '--p=-2e-5',
                         '--duration', repr(duration), '--name', name,
                         '--root', str(args.root)], check=True)
         return

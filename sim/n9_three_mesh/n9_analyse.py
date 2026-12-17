@@ -159,8 +159,8 @@ def identify_window(y, dt, te, alpha0, bounds, centre, out, label, full_band=Fal
             win[start-lo:stop-lo] = values
         win.flush()
         del win
-        env = dict(os.environ, PYTHONPATH=os.environ['N9_IDENT_PYTHONPATH'])
-        command = [sys.executable, str(Path(__file__).resolve()), '--worker-input', str(path),
+        env = dict(os.environ, PYTHONPATH=os.environ['N9_IDENT_PYTHONPATH'], JAX_ENABLE_X64="true")
+        command = [os.environ.get('IDENTIFICATION_PYTHON', sys.executable), str(Path(__file__).resolve()), '--worker-input', str(path),
                    '--worker-output', str(target), '--n9-analyse-revision-1', IDENT_SHA,
                    '--n9-analyse-revision-2', SCENE_SHA, '--dt', str(dt), '--freq-max', str(12e9 if full_band else BASEBAND_HZ)]
         if full_band:
@@ -194,7 +194,7 @@ def noise_targets(root=None):
     names = [('V','I','probe1','probe2','probe3'),
              ('V_port','I','ez_far_antinode','ez_mid_centre','hy_corner')]
     measured, sources = [], []
-    for ri, job in enumerate(('n9-real-noise-7ppdh','n9-real-noise-dx0p25-dhsvt')):
+    for ri, job in enumerate(('stored','dx0p25')):
         windows = []
         for wi in range(2):
             path = root/job/f'centre1_w{wi+1}_all.json'

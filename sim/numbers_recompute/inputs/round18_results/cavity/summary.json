@@ -1,0 +1,9 @@
+{
+  "reference": {
+    "difference_12tau_16tau_relative": 7.807839488425002e-05,
+    "slowest_tau_s": 2.628806957132335e-07
+  },
+  "derivative_gate": {
+    "absolute_floor": 0.05603120590167255
+  }
+}

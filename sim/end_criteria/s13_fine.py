@@ -4,19 +4,29 @@ import sys as _public_sys
 from pathlib import Path as _PublicPath
 _public_sim = next(p for p in _PublicPath(__file__).resolve().parents if p.name == "sim")
 _public_sys.path[:0] = [str(_PublicPath(__file__).resolve().parent), str(_public_sim)] + [str(p) for p in sorted(_public_sim.iterdir()) if p.is_dir()]
+
+if __name__ == "__main__":
+    import argparse
+    from _paths import DEFAULTS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--s11-analyse-input-1", help="default %(default)s", default=DEFAULTS["s11-analyse-input-1"])
+    parser.add_argument("--s11-analyse-record-1", help="default %(default)s", default=DEFAULTS["s11-analyse-record-1"])
+    parser.add_argument("--s11-analyse-record-2", help="default %(default)s", default=DEFAULTS["s11-analyse-record-2"])
+    parser.parse_args()
+
 import hashlib,json,platform,resource,subprocess,time
 from pathlib import Path
 import numpy as np
-import s11_analyse as base
 
 def main():
+    import s11_analyse as base
     start=time.monotonic();commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-    out=base.HERE/'round13_results';out.mkdir(exist_ok=True)
+    out=base.ROOT/'fine';out.mkdir(exist_ok=True)
     y,dy,dt,oldf,f0,tau,se,mapper,_,__,src,v=base.inputs('C',None)
     polepath=Path(src).with_name('plan.json');pole=json.loads(polepath.read_text())['identification']['selected']
     halfwidth=pole['decay_per_s']/(2*np.pi)
     f=f0+np.linspace(-10,10,801)*halfwidth
-    prior=json.loads((base.HERE/'round12_results/method_C.json').read_text())
+    prior=json.loads((base.ROOT/'port/method_C.json').read_text())
     cuts={'ref':len(y),'T40':prior['envelope']['T40_steps'],'short':int(np.floor(26.3e-9/dt))}
     spectra=base.dft(y,dy,dt,f,set(cuts.values()))
     mapped={label:mapper(*spectra[n],f,dt) for label,n in cuts.items()}

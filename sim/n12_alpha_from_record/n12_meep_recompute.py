@@ -49,7 +49,7 @@ def run(out, label, q, theta, frequency, end_time):
         versions = dict(meep_version=mp.__version__, numpy_version=np.__version__)
         trace = np.asarray(samples, complex)
         np.savez(out/(label+'.npz'), time_meep=trace[:, 0].real, Ez=trace[:, 1], **versions)
-        metadata = dict(label=label, q_d=q, theta=theta, E=native,
+        metadata = dict(label=label, origin='run start',mesh=[list(sim.cell_size),sim.resolution],excitation=[list(sim.sources[0].center),float(sim.fields.last_source_time())],q_d=q, theta=theta, E=native,
             forward_end_meep=float(sim.meep_time()), source_end_meep=float(sim.fields.last_source_time()),
             frequency_hz=frequency, wall_s=time.monotonic()-start, verdict='', **versions)
         write(out/(label+'.json'), metadata)

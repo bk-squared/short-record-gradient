@@ -47,7 +47,7 @@ def run(out,label,theta,rule='fixed',setting=None,T=None,record=True):
     try:
         opt([np.full(13*12,theta)],need_gradient=False)
         E=complex(np.asarray(opt.results_list[0]).squeeze())
-        rec=dict(label=label,theta=theta,E=E,forward_end_meep=float(sim.meep_time()),source_end_meep=float(sim.fields.last_source_time()),registered_dft_objects=registered,criterion_events=criterion_trace,rule=rule,setting=setting,wall_s=time.monotonic()-start,**VERSIONS)
+        rec=dict(label=label,theta=theta,origin='run start',mesh=[list(sim.cell_size),sim.resolution],excitation=[list(sim.sources[0].center),float(sim.fields.last_source_time())],E=E,forward_end_meep=float(sim.meep_time()),source_end_meep=float(sim.fields.last_source_time()),registered_dft_objects=registered,criterion_events=criterion_trace,rule=rule,setting=setting,wall_s=time.monotonic()-start,**VERSIONS)
         if record:
             tr=np.asarray(samples,complex);np.savez(out/(label+'.npz'),time_meep=tr[:,0].real,Ez=tr[:,1],**VERSIONS)
         else:tr=None

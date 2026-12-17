@@ -22,7 +22,7 @@ jax.config.update('jax_enable_x64',False)
 p=argparse.ArgumentParser();p.add_argument('--kind',choices=['g2','g3'],required=True);p.add_argument('--main',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 from rfx import harminv
 from rfx.ringdown import RingdownSpec
-V=dict(jax_version=jax.__version__,numpy_version=np.__version__,rfx_main_commit=(a.main.parent/'main_commit.txt').read_text().strip())
+V=dict(jax_version=jax.__version__,numpy_version=np.__version__,rfx_main_commit=__import__('subprocess').check_output(['git','-C',str(a.main),'rev-parse','HEAD'],text=True).strip())
 assert jax.__version__=='0.10.2' and jax.default_backend()=='gpu'
 def emit(name,d):write(a.out/name,dict(**V,**d))
 def module(path,name):
