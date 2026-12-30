@@ -53,7 +53,7 @@ def checkpoint_during_run(path, state):
 
 
 def initial_state(frozen, arm, config):
-    """Start the same submitted t0,t1, with zero ell and three Adam moments."""
+    """Start the same base t0,t1, with zero ell and three Adam moments."""
     if frozen.get('scene') == 'round23':
         return dict(config=config, arm=arm, params=[*frozen['initial_theta'], 0.],
             m=[0.] * 17, v=[0.] * 17, evaluation=0, evaluations=[], runs=[], total_steps=0,

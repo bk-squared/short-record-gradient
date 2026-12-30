@@ -1,4 +1,4 @@
-"""Render response letter Fig. R3 from reduced numerical data."""
+"""Plot the single-pole optimum on three meshes from reduced numerical data."""
 from types import SimpleNamespace
 import csv
 import json
@@ -318,7 +318,7 @@ def main():
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "out")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    root = Path(__file__).resolve().parents[2] / "data" / "letter" / 'r3'
+    root = Path(__file__).resolve().parents[2] / "data" / "supplementary" / 'single_pole_meshes'
 
     paths = SimpleNamespace(**{name: [root / m / (name + suffix) for m in MESHES]
                                for name, suffix in (("fit", ".json"), ("readout", ".csv"), ("diagnosis", ".csv"))},
@@ -328,7 +328,7 @@ def main():
         fig, _ = draw_reply(load_inputs(paths), [root / "A.csv", root / "B.csv"])
 
     for suffix in ("png", "pdf"):
-        fig.savefig(args.out / f"R3.{suffix}", dpi=300)
+        fig.savefig(args.out / f"single_pole_meshes.{suffix}", dpi=300)
     plt.close(fig)
 
 

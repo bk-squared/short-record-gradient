@@ -2,7 +2,6 @@
 
 ## Numeric settings in the supplied inputs
 
-
 These definitions identify the input locations; a solver output such as loaded Q is measured separately.
 An original command can override a default. The commands above state the settings for the documented calculation.
 

@@ -2,7 +2,6 @@
 
 ## Numeric settings in the supplied inputs
 
-
 These definitions identify the input locations; a solver output such as loaded Q is measured separately.
 An original command can override a default. The commands above state the settings for the documented calculation.
 
@@ -24,7 +23,7 @@ An original command can override a default. The commands above state the setting
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### Response letter Fig. R4, cavity
+### Forward AD and Richardson differences on the cavity
 
 Use CPU float64 for A and the coefficient twin for A32. Recheck nominal, amplitude probe and both signs at 29, 58 and 116 increments before Richardson extrapolation. The original float32 GPU coefficient test stopped before the difference comparison.
 
@@ -39,4 +38,4 @@ This stage uses rfx fdcbad7 on CPU, NumPy, SciPy and the plotting environment on
 
 Order of operations follows `n13a_runner.py` → `n13a_ca_readout.py` → `n13a_coeffs.py` → `n13a_analysis.py` → `reduce_study.py`.
 
-The projected files under `runs/reduced/data/` are `letter/r4/n13a_analysis_A.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 21 --out data` installs these files for the readers.
+The projected files under `runs/reduced/data/` are `supplementary/ad_and_differences/n13a_analysis_A.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 21 --out data` installs these files for the readers.

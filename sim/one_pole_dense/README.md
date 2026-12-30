@@ -23,7 +23,7 @@ run `python tools/run_study.py --only 37`. The mesh names are `0p5`, `0p25` and 
    times used in study 10 and at the end of the record. Each design gives one file in `runs/one_pole_dense/`.
    The script reuses existing NPZ files, so use a fresh directory when changing inputs.
 2. `judge.py` uses NumPy on a CPU. It reads those nine files per mesh and compares the objectives and shifts at
-   the seven times with `data/letter/r3/<mesh>/readout.csv` and `fit.csv`. It evaluates the shift from 1 to 6.6
+   the seven times with `data/supplementary/single_pole_meshes/<mesh>/readout.csv` and `fit.csv`. It evaluates the shift from 1 to 6.6
    decay times. The three- and five-point quadratic fits each use their own full-record maximum as reference.
 3. `cause.py` uses the same records on a CPU. For each design and frequency it fits S21 with a constant
    plus the TM110 term. This comparison alone does not establish why the shift grows with refinement.

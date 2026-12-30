@@ -18,7 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mesh', choices=('0p5', '0p25', '0p167'))
     parser.add_argument('--out', type=Path, default=Path('runs/one_pole_dense'))
-    parser.add_argument('--controls', type=Path, default=Path('data/letter/r3'))
+    parser.add_argument('--controls', type=Path, default=Path('data/supplementary/single_pole_meshes'))
     args = parser.parse_args()
     mesh, root = args.mesh, args.out
     controls = args.controls / mesh

@@ -4,7 +4,7 @@
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### Reply 2.4, comb sum
+### Sum over the comb
 
 Read the tutorial nominal and signed records, identify the comb, then sum the differentiated pole terms. The curves retain the between-mode samples behind the 2.1 percent comparison.
 

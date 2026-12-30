@@ -38,7 +38,7 @@ The additional supervised process requires measured memory receipts; it is disti
 `n3_rung.py` performs individual settings and lengths and additionally requires the original memory-planning and
 comparison JSONs. `n3_reference.py` performs the reference identification in a separate process.
 `n11_study.py` performs a comparison, acquires a depth case, or evaluates perturbed responses.
-`n11_readings.py` reduces those outputs to cells. No missing-input placeholder should be treated as a successful run.
+`n11_readings.py` reduces those outputs to cells.
 
 ## Whole-run robustness chain (large memory)
 
@@ -70,8 +70,6 @@ machine whose cross-machine comparison is required, and its `--stored`, `--per-r
 and `--analysis-revision` (the clean companion revision). It runs on Linux, reads N9_IDENT_PYTHONPATH,
 MEMORY_LIMIT and the original execution-label environment key, and retains actual RSS measurements.
 Its analytical `--estimate` mode does not require native data paths.
-No full historical supervised sequence is claimed without the original guarded receipts and native samples.
-
 
 ## Pole pairing
 
@@ -92,7 +90,7 @@ evaluating the derivative. The fitted-model derivative with probes does not diff
 
 ## Inputs to the analysis
 
-Every path below is relative to the working directory of its command. A missing preparation step is stated explicitly.
+Every path below is relative to the working directory of its command.
 The two predecessor folders must remain present because these scripts import their functions.
 
 | Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
@@ -167,7 +165,7 @@ The numerical outputs include `runs/robustness/comparator.json`, `runs/robustnes
 
 Study 16 was rerun on CPU from a clean clone on 2026-12-17. Against the distributed `data/extrapolation/settings.csv` (42 arms, 420 lengths) its pole counts, ranks, check acceptances and pole-bar verdicts are equal, and the simulation times are identical. The errors ε_TM110 and ε_band and the check value agree within 4e-5 relative, and the pole errors within 3.4e-9 half-widths in frequency and 4.3e-10 in decay. The per-seed ranks and pole counts of `data/extrapolation/levels.csv` are equal.
 
-### VI-D and response letter Tables R1 and R3
+### Section VI-D, port signals and field probes
 
 Generate nominal and perturbed comparisons on board 2. Use the original predecessor CSVs for the reference gates. Recompute six records and the perturbation series, then select judged cells from the readings. Use the paired pencil derivative for the paper.
 

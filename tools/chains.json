@@ -3,7 +3,7 @@
     {
       "id": "1",
       "folder": "cavity_rfx",
-      "item": "Fig. 4 and Tables I, III",
+      "item": "Fig. 4, Tables I and III: rfx cavities, TM110",
       "requires": [],
       "steps": [
         {
@@ -88,7 +88,7 @@
     {
       "id": "2",
       "folder": "cavity_rfx",
-      "item": "Fig. 4 and Table I, higher modes, and added cavities for IV-A",
+      "item": "Fig. 4, Table I: rfx cavities, TM210 and TM120, and a slower neighboring mode",
       "requires": [
         "1"
       ],
@@ -159,7 +159,7 @@
     {
       "id": "3",
       "folder": "meep_2d",
-      "item": "Fig. 4, Meep cavity",
+      "item": "Fig. 4, Tables I and III: 2-D cavities in Meep",
       "requires": [],
       "steps": [
         {
@@ -273,7 +273,7 @@
     {
       "id": "4",
       "folder": "meep_fd_adjoint",
-      "item": "Meep adjoint, Qd = 1000",
+      "item": "IV-D, Appendix A: frequency-domain adjoint in Meep",
       "requires": [],
       "steps": [
         {
@@ -291,7 +291,7 @@
     {
       "id": "5",
       "folder": "openems",
-      "item": "Fig. 4, openEMS",
+      "item": "Fig. 4, Table I: cavity and patch in openEMS",
       "requires": [],
       "steps": [
         {
@@ -353,7 +353,7 @@
     {
       "id": "6",
       "folder": "numbers_recompute",
-      "item": "IV-C, off-resonance bins",
+      "item": "IV-C: off-resonance comparison",
       "requires": [
         "3",
         "5"
@@ -396,7 +396,7 @@
     {
       "id": "7",
       "folder": "patch_notch_rfx",
-      "item": "Fig. 4, patch and notch",
+      "item": "Fig. 4, Tables I and III: patch and notch filter in rfx",
       "requires": [],
       "steps": [
         {
@@ -475,7 +475,7 @@
     {
       "id": "8",
       "folder": "filter_one_pole",
-      "item": "VII-A, objective optimization",
+      "item": "Figs. 4(b) and 8(c): single pole, optimization",
       "requires": [],
       "steps": [
         {
@@ -516,7 +516,7 @@
     {
       "id": "9",
       "folder": "filter_one_pole",
-      "item": "Fig. 8(a), single-pole scan",
+      "item": "Fig. 8(a): single pole, scan of the objective",
       "requires": [],
       "steps": [
         {
@@ -546,7 +546,7 @@
     {
       "id": "10",
       "folder": "single_pole",
-      "item": "VII-A, VIII-B and response letter Fig. R3",
+      "item": "VII-A, VIII-B: single pole on three meshes",
       "requires": [],
       "steps": [
         {
@@ -1173,38 +1173,38 @@
             "runs/single/0p167/1tau-table/readout.csv",
             "runs/single/0p167/1.5tau-table/readout.csv",
             "runs/single/0p167/2tau-table/readout.csv",
-            "data/letter/r3/0p5/readout.csv",
-            "data/letter/r3/0p5/fit.csv",
-            "data/letter/r3/0p5/diagnosis.csv",
-            "data/letter/r3/0p25/readout.csv",
-            "data/letter/r3/0p25/fit.csv",
-            "data/letter/r3/0p25/diagnosis.csv",
-            "data/letter/r3/0p167/readout.csv",
-            "data/letter/r3/0p167/fit.csv",
-            "data/letter/r3/0p167/diagnosis.csv",
-            "data/letter/r3/0p167/refit.csv",
-            "data/letter/r3/A.csv",
-            "data/letter/r3/B.csv",
-            "data/letter/r3/0p167/refinement.csv"
+            "data/supplementary/single_pole_meshes/0p5/readout.csv",
+            "data/supplementary/single_pole_meshes/0p5/fit.csv",
+            "data/supplementary/single_pole_meshes/0p5/diagnosis.csv",
+            "data/supplementary/single_pole_meshes/0p25/readout.csv",
+            "data/supplementary/single_pole_meshes/0p25/fit.csv",
+            "data/supplementary/single_pole_meshes/0p25/diagnosis.csv",
+            "data/supplementary/single_pole_meshes/0p167/readout.csv",
+            "data/supplementary/single_pole_meshes/0p167/fit.csv",
+            "data/supplementary/single_pole_meshes/0p167/diagnosis.csv",
+            "data/supplementary/single_pole_meshes/0p167/refit.csv",
+            "data/supplementary/single_pole_meshes/A.csv",
+            "data/supplementary/single_pole_meshes/B.csv",
+            "data/supplementary/single_pole_meshes/0p167/refinement.csv"
           ],
           "outputs": [
-            "runs/reduced/data/letter/r3/0p5/readout.csv",
-            "runs/reduced/data/letter/r3/0p5/fit.json",
-            "runs/reduced/data/letter/r3/0p5/fit.csv",
-            "runs/reduced/data/letter/r3/0p5/diagnosis.csv",
-            "runs/reduced/data/letter/r3/0p25/readout.csv",
-            "runs/reduced/data/letter/r3/0p25/fit.json",
-            "runs/reduced/data/letter/r3/0p25/fit.csv",
-            "runs/reduced/data/letter/r3/0p25/diagnosis.csv",
-            "runs/reduced/data/letter/r3/0p167/readout.csv",
-            "runs/reduced/data/letter/r3/0p167/fit.json",
-            "runs/reduced/data/letter/r3/0p167/fit.csv",
-            "runs/reduced/data/letter/r3/0p167/diagnosis.csv",
-            "runs/reduced/data/letter/r3/0p167/refit.json",
-            "runs/reduced/data/letter/r3/0p167/refit.csv",
-            "runs/reduced/data/letter/r3/A.csv",
-            "runs/reduced/data/letter/r3/B.csv",
-            "runs/reduced/data/letter/r3/0p167/refinement.csv"
+            "runs/reduced/data/supplementary/single_pole_meshes/0p5/readout.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p5/fit.json",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p5/fit.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p5/diagnosis.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p25/readout.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p25/fit.json",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p25/fit.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p25/diagnosis.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p167/readout.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p167/fit.json",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p167/fit.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p167/diagnosis.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p167/refit.json",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p167/refit.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/A.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/B.csv",
+            "runs/reduced/data/supplementary/single_pole_meshes/0p167/refinement.csv"
           ]
         }
       ]
@@ -1212,7 +1212,7 @@
     {
       "id": "11",
       "folder": "two_pole_square",
-      "item": "VII-B, square optimization",
+      "item": "Fig. 8(c): two poles, square cavity, optimization",
       "requires": [],
       "steps": [
         {
@@ -1400,7 +1400,7 @@
     {
       "id": "12",
       "folder": "twopole_square",
-      "item": "Fig. R1, starts and step sizes",
+      "item": "VII-B: two poles, other initial designs and step sizes",
       "requires": [
         "11"
       ],
@@ -1442,7 +1442,7 @@
         },
         {
           "environment": "design-gpu",
-          "command": "python sim/twopole_square/n5_arm.py --record A1 --factor 0.2 --start submitted --out runs/starts/a1_half",
+          "command": "python sim/twopole_square/n5_arm.py --record A1 --factor 0.2 --start base --out runs/starts/a1_half",
           "inputs": [
             "runs/square/start/start_gate.json",
             "runs/starts/comparator/comparator.json"
@@ -1454,7 +1454,7 @@
         },
         {
           "environment": "design-gpu",
-          "command": "python sim/twopole_square/n5_continue.py --record A1 --factor 0.2 --start submitted --arm runs/starts/a1_half --out runs/continued/a1_half",
+          "command": "python sim/twopole_square/n5_continue.py --record A1 --factor 0.2 --start base --arm runs/starts/a1_half --out runs/continued/a1_half",
           "inputs": [
             "runs/starts/a1_half/arm_A1.csv",
             "runs/starts/a1_half/checkpoint.json"
@@ -1465,7 +1465,7 @@
         },
         {
           "environment": "design-gpu",
-          "command": "python sim/twopole_square/n5_arm.py --record A1 --factor 0.8 --start submitted --out runs/starts/a1_double",
+          "command": "python sim/twopole_square/n5_arm.py --record A1 --factor 0.8 --start base --out runs/starts/a1_double",
           "inputs": [
             "runs/square/start/start_gate.json",
             "runs/starts/comparator/comparator.json"
@@ -1523,7 +1523,7 @@
         },
         {
           "environment": "design-gpu",
-          "command": "python sim/twopole_square/n5_arm.py --record B --factor 0.2 --start submitted --out runs/starts/b_half",
+          "command": "python sim/twopole_square/n5_arm.py --record B --factor 0.2 --start base --out runs/starts/b_half",
           "inputs": [
             "runs/square/start/start_gate.json",
             "runs/starts/comparator/comparator.json"
@@ -1535,7 +1535,7 @@
         },
         {
           "environment": "design-gpu",
-          "command": "python sim/twopole_square/n5_continue.py --record B --factor 0.2 --start submitted --arm runs/starts/b_half --out runs/continued/b_half",
+          "command": "python sim/twopole_square/n5_continue.py --record B --factor 0.2 --start base --arm runs/starts/b_half --out runs/continued/b_half",
           "inputs": [
             "runs/starts/b_half/arm_B.csv",
             "runs/starts/b_half/checkpoint.json"
@@ -1546,7 +1546,7 @@
         },
         {
           "environment": "design-gpu",
-          "command": "python sim/twopole_square/n5_arm.py --record B --factor 0.8 --start submitted --out runs/starts/b_double",
+          "command": "python sim/twopole_square/n5_arm.py --record B --factor 0.8 --start base --out runs/starts/b_double",
           "inputs": [
             "runs/square/start/start_gate.json",
             "runs/starts/comparator/comparator.json"
@@ -1603,30 +1603,30 @@
             "runs/continued/b_over/arm_B.csv",
             "runs/continued/b_half/arm_B.csv",
             "runs/starts/b_double/arm_B.csv",
-            "data/letter/r1/ends.csv",
-            "data/letter/r1/submitted_A1.csv",
-            "data/letter/r1/a1_under.csv",
-            "data/letter/r1/a1_over.csv",
-            "data/letter/r1/a1_half.csv",
-            "data/letter/r1/a1_double.csv",
-            "data/letter/r1/submitted_B.csv",
-            "data/letter/r1/b_under.csv",
-            "data/letter/r1/b_over.csv",
-            "data/letter/r1/b_half.csv",
-            "data/letter/r1/b_double.csv"
+            "data/supplementary/optimizer_starts/ends.csv",
+            "data/supplementary/optimizer_starts/base_A1.csv",
+            "data/supplementary/optimizer_starts/a1_under.csv",
+            "data/supplementary/optimizer_starts/a1_over.csv",
+            "data/supplementary/optimizer_starts/a1_half.csv",
+            "data/supplementary/optimizer_starts/a1_double.csv",
+            "data/supplementary/optimizer_starts/base_B.csv",
+            "data/supplementary/optimizer_starts/b_under.csv",
+            "data/supplementary/optimizer_starts/b_over.csv",
+            "data/supplementary/optimizer_starts/b_half.csv",
+            "data/supplementary/optimizer_starts/b_double.csv"
           ],
           "outputs": [
-            "runs/reduced/data/letter/r1/ends.csv",
-            "runs/reduced/data/letter/r1/submitted_A1.csv",
-            "runs/reduced/data/letter/r1/a1_under.csv",
-            "runs/reduced/data/letter/r1/a1_over.csv",
-            "runs/reduced/data/letter/r1/a1_half.csv",
-            "runs/reduced/data/letter/r1/a1_double.csv",
-            "runs/reduced/data/letter/r1/submitted_B.csv",
-            "runs/reduced/data/letter/r1/b_under.csv",
-            "runs/reduced/data/letter/r1/b_over.csv",
-            "runs/reduced/data/letter/r1/b_half.csv",
-            "runs/reduced/data/letter/r1/b_double.csv"
+            "runs/reduced/data/supplementary/optimizer_starts/ends.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/base_A1.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/a1_under.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/a1_over.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/a1_half.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/a1_double.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/base_B.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/b_under.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/b_over.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/b_half.csv",
+            "runs/reduced/data/supplementary/optimizer_starts/b_double.csv"
           ]
         }
       ]
@@ -1634,7 +1634,7 @@
     {
       "id": "13",
       "folder": "two_pole_circular",
-      "item": "Fig. 8, circular scan",
+      "item": "Fig. 8(b) and (c): two poles, circular cavity in three solvers",
       "requires": [],
       "steps": [
         {
@@ -1781,7 +1781,7 @@
     {
       "id": "23",
       "folder": "n2_residue_term",
-      "item": "IV-B and reply 1.2",
+      "item": "IV-B: excitation delay and the residue term",
       "requires": [],
       "steps": [
         {
@@ -1964,7 +1964,7 @@
     {
       "id": "native1",
       "folder": "native_stops",
-      "item": "Fig. 6, case 1",
+      "item": "Fig. 6: criteria as implemented in the solvers, case 1",
       "requires": [],
       "steps": [
         {
@@ -1994,7 +1994,7 @@
     {
       "id": "native2",
       "folder": "native_stops",
-      "item": "Fig. 6, case 2",
+      "item": "Fig. 6: criteria as implemented in the solvers, case 2",
       "requires": [],
       "steps": [
         {
@@ -2034,7 +2034,7 @@
     {
       "id": "native3",
       "folder": "native_stops",
-      "item": "Fig. 6, case 3",
+      "item": "Fig. 6: criteria as implemented in the solvers, case 3",
       "requires": [
         "3"
       ],
@@ -2074,7 +2074,7 @@
     {
       "id": "depths",
       "folder": "native_stops",
-      "item": "Fig. 6, port coupling",
+      "item": "Fig. 6: five port couplings",
       "requires": [
         "1"
       ],
@@ -2319,7 +2319,7 @@
     {
       "id": "14",
       "folder": "native_stops",
-      "item": "Fig. 6, 63 stopping times",
+      "item": "Fig. 6: errors at the 63 stopping times",
       "requires": [
         "1",
         "native1",
@@ -2750,7 +2750,7 @@
     {
       "id": "15",
       "folder": "end_criteria",
-      "item": "Table II and Fig. 5",
+      "item": "Fig. 5, Table II: common criteria on the cavity",
       "requires": [
         "1",
         "7"
@@ -2910,7 +2910,7 @@
     {
       "id": "16",
       "folder": "extrapolation",
-      "item": "VI-C, settings and noise",
+      "item": "VI-C: settings and noise",
       "requires": [
         "1"
       ],
@@ -3036,7 +3036,7 @@
     {
       "id": "17",
       "folder": "extrapolation",
-      "item": "VI-D and response letter Tables R1 and R3",
+      "item": "Fig. 7, VI-D: port signals alone and with field probes",
       "requires": [
         "16",
         "depths"
@@ -3489,7 +3489,7 @@
     {
       "id": "18",
       "folder": "cavity_rfx",
-      "item": "Fig. 7, cavity extrapolation",
+      "item": "Fig. 7: cavity with and without extrapolation",
       "requires": [
         "1",
         "3",
@@ -3617,7 +3617,7 @@
     {
       "id": "19",
       "folder": "table1",
-      "item": "Table I, reference floors",
+      "item": "Table I: error floors of the reference simulations",
       "requires": [
         "15",
         "3",
@@ -3944,7 +3944,7 @@
     {
       "id": "20",
       "folder": "n9_three_mesh",
-      "item": "Fig. R2 and VIII-B",
+      "item": "VIII-B: TM110 on three meshes",
       "requires": [
         "1"
       ],
@@ -4138,7 +4138,7 @@
     {
       "id": "higher",
       "folder": "n9_three_mesh",
-      "item": "VIII-B, TM210 and TM120",
+      "item": "VIII-B: TM210 and TM120 on two meshes",
       "requires": [
         "20",
         "2"
@@ -4302,7 +4302,7 @@
     {
       "id": "21",
       "folder": "n13_ad_differences",
-      "item": "Response letter Fig. R4, cavity",
+      "item": "Forward AD and Richardson differences in double precision",
       "requires": [
         "depths"
       ],
@@ -4626,10 +4626,10 @@
           "command": "python tools/reduce_study.py 21",
           "inputs": [
             "runs/ad-differences/analysis/n13a_analysis_A.csv",
-            "data/letter/r4/n13a_analysis_A.csv"
+            "data/supplementary/ad_and_differences/n13a_analysis_A.csv"
           ],
           "outputs": [
-            "runs/reduced/data/letter/r4/n13a_analysis_A.csv"
+            "runs/reduced/data/supplementary/ad_and_differences/n13a_analysis_A.csv"
           ]
         }
       ]
@@ -4637,7 +4637,7 @@
     {
       "id": "24",
       "folder": "n12_alpha_from_record",
-      "item": "II and V, decay from record",
+      "item": "V-C: decay rate identified from a record",
       "requires": [
         "1",
         "native2",
@@ -4826,7 +4826,7 @@
     {
       "id": "ring",
       "folder": "n7_ring",
-      "item": "Appendix B, ring tutorial",
+      "item": "Appendix B: ring resonator",
       "requires": [],
       "steps": [
         {
@@ -4910,7 +4910,7 @@
     {
       "id": "22",
       "folder": "n13_differences",
-      "item": "III-C, finite-difference steps",
+      "item": "III-C: step size of the central differences",
       "requires": [
         "24",
         "ring",
@@ -5222,7 +5222,7 @@
     {
       "id": "25",
       "folder": "n6_stop_rule",
-      "item": "V-C, eight records",
+      "item": "V-C: simulation time from the identified pole, eight records",
       "requires": [
         "native1",
         "native2",
@@ -5395,7 +5395,7 @@
     {
       "id": "26",
       "folder": "n6_stop_rule",
-      "item": "V-C and reply 2.3",
+      "item": "V-C: simulation time from the identified pole, in a design loop",
       "requires": [
         "11"
       ],
@@ -5610,7 +5610,7 @@
     {
       "id": "27",
       "folder": "ring_comb",
-      "item": "Reply 2.4, comb sum",
+      "item": "Ring resonator between two resonances, sum over the comb",
       "requires": [
         "ring"
       ],
@@ -5643,7 +5643,7 @@
     {
       "id": "28",
       "folder": "cavity_sum",
-      "item": "Reply 1.12, 28-pole sum",
+      "item": "Cavity between two resonances, sum over 28 poles",
       "requires": [
         "20"
       ],
@@ -5676,7 +5676,7 @@
     {
       "id": "29",
       "folder": "near_degenerate",
-      "item": "Reply 1.12, PEC boxes",
+      "item": "Boxes with two close modes, rfx and openEMS",
       "requires": [],
       "steps": [
         {
@@ -6206,7 +6206,7 @@
     {
       "id": "30",
       "folder": "twopole_model",
-      "item": "Fig. 9, two-pole synthesis",
+      "item": "Fig. 9: two-pole Chebyshev synthesis",
       "requires": [],
       "steps": [
         {
@@ -6241,7 +6241,7 @@
     {
       "id": "31",
       "folder": "numbers_recompute",
-      "item": "Corrections 9 and 10",
+      "item": "Checks of the reference and full-band errors from stored records",
       "requires": [
         "6",
         "19"
@@ -6308,7 +6308,7 @@
     {
       "id": "32",
       "folder": "n9_three_mesh/noport",
-      "item": "VIII-B, no-port control",
+      "item": "VIII-B: cavity without a port on three meshes",
       "requires": [],
       "steps": [
         {
@@ -6370,7 +6370,7 @@
     {
       "id": "33",
       "folder": "coupled_resonator_filters",
-      "item": "V-C, coupled-resonator filters",
+      "item": "V-C: coupled-resonator filters of order 2 to 10",
       "requires": [],
       "steps": [
         {
@@ -6397,7 +6397,7 @@
     {
       "id": "34",
       "folder": "extrapolation",
-      "item": "VI-D, restored second term",
+      "item": "VI-D: second term of the variable-projection Jacobian",
       "requires": [
         "17"
       ],
@@ -6429,7 +6429,7 @@
     {
       "id": "35",
       "folder": "openems",
-      "item": "Additional openEMS port comparison",
+      "item": "Extrapolation from the port signals in openEMS",
       "requires": [
         "5"
       ],
@@ -6461,7 +6461,7 @@
     {
       "id": "36",
       "folder": "error_every_step",
-      "item": "IV-A, sensitivity error at every time step",
+      "item": "IV-A: error at every time step",
       "requires": [
         "1",
         "2",
@@ -6618,7 +6618,7 @@
     {
       "id": "37",
       "folder": "one_pole_dense",
-      "item": "VII-A and VIII-B, single-pole optimum on three meshes",
+      "item": "VII-A, VIII-B: single pole, closely spaced simulation times on three meshes",
       "requires": [
         "10"
       ],
@@ -6655,8 +6655,8 @@
             "runs/one_pole_dense/0p5_s2_06.npz",
             "runs/one_pole_dense/0p5_s2_07.npz",
             "runs/one_pole_dense/0p5_s2_08.npz",
-            "data/letter/r3/0p5/readout.csv",
-            "data/letter/r3/0p5/fit.csv"
+            "data/supplementary/single_pole_meshes/0p5/readout.csv",
+            "data/supplementary/single_pole_meshes/0p5/fit.csv"
           ],
           "outputs": [
             "runs/one_pole_dense/judge_0p5.json",
@@ -6676,7 +6676,7 @@
             "runs/one_pole_dense/0p5_s2_06.npz",
             "runs/one_pole_dense/0p5_s2_07.npz",
             "runs/one_pole_dense/0p5_s2_08.npz",
-            "data/letter/r3/0p5/readout.csv"
+            "data/supplementary/single_pole_meshes/0p5/readout.csv"
           ],
           "outputs": [
             "runs/one_pole_dense/cause_0p5.json"
@@ -6714,8 +6714,8 @@
             "runs/one_pole_dense/0p25_s2_06.npz",
             "runs/one_pole_dense/0p25_s2_07.npz",
             "runs/one_pole_dense/0p25_s2_08.npz",
-            "data/letter/r3/0p25/readout.csv",
-            "data/letter/r3/0p25/fit.csv"
+            "data/supplementary/single_pole_meshes/0p25/readout.csv",
+            "data/supplementary/single_pole_meshes/0p25/fit.csv"
           ],
           "outputs": [
             "runs/one_pole_dense/judge_0p25.json",
@@ -6735,7 +6735,7 @@
             "runs/one_pole_dense/0p25_s2_06.npz",
             "runs/one_pole_dense/0p25_s2_07.npz",
             "runs/one_pole_dense/0p25_s2_08.npz",
-            "data/letter/r3/0p25/readout.csv"
+            "data/supplementary/single_pole_meshes/0p25/readout.csv"
           ],
           "outputs": [
             "runs/one_pole_dense/cause_0p25.json"
@@ -6773,8 +6773,8 @@
             "runs/one_pole_dense/0p167_s2_06.npz",
             "runs/one_pole_dense/0p167_s2_07.npz",
             "runs/one_pole_dense/0p167_s2_08.npz",
-            "data/letter/r3/0p167/readout.csv",
-            "data/letter/r3/0p167/fit.csv"
+            "data/supplementary/single_pole_meshes/0p167/readout.csv",
+            "data/supplementary/single_pole_meshes/0p167/fit.csv"
           ],
           "outputs": [
             "runs/one_pole_dense/judge_0p167.json",
@@ -6794,7 +6794,7 @@
             "runs/one_pole_dense/0p167_s2_06.npz",
             "runs/one_pole_dense/0p167_s2_07.npz",
             "runs/one_pole_dense/0p167_s2_08.npz",
-            "data/letter/r3/0p167/readout.csv"
+            "data/supplementary/single_pole_meshes/0p167/readout.csv"
           ],
           "outputs": [
             "runs/one_pole_dense/cause_0p167.json"
@@ -6832,7 +6832,7 @@
     {
       "id": "38",
       "folder": "extrapolation_dense",
-      "item": "VI-B to VI-E and Table III",
+      "item": "Table III, VI-B to VI-E: closely spaced simulation times",
       "requires": [
         "34",
         "3",
@@ -7182,7 +7182,7 @@
     {
       "id": "39",
       "folder": "patch_methods",
-      "item": "IV-D, three differentiation methods on the patch",
+      "item": "IV-D: forward AD, discrete adjoint, and central differences on the patch",
       "requires": [
         "23"
       ],
@@ -7205,81 +7205,81 @@
       ]
     },
     {
-      "id": "R1",
-      "folder": "../figures/letter",
-      "item": "Letter Fig. R1",
+      "id": "S1",
+      "folder": "../figures/supplementary",
+      "item": "Plot of study 12",
       "requires": [],
       "steps": [
         {
           "environment": "analysis",
-          "command": "python figures/letter/r1.py",
+          "command": "python figures/supplementary/optimizer_starts.py",
           "inputs": [
-            "data/letter/r1/a1_double.csv",
-            "data/letter/r1/a1_half.csv",
-            "data/letter/r1/a1_over.csv",
-            "data/letter/r1/a1_under.csv",
-            "data/letter/r1/b_double.csv",
-            "data/letter/r1/b_half.csv",
-            "data/letter/r1/b_over.csv",
-            "data/letter/r1/b_under.csv",
-            "data/letter/r1/ends.csv",
-            "data/letter/r1/submitted_A1.csv",
-            "data/letter/r1/submitted_B.csv"
+            "data/supplementary/optimizer_starts/a1_double.csv",
+            "data/supplementary/optimizer_starts/a1_half.csv",
+            "data/supplementary/optimizer_starts/a1_over.csv",
+            "data/supplementary/optimizer_starts/a1_under.csv",
+            "data/supplementary/optimizer_starts/b_double.csv",
+            "data/supplementary/optimizer_starts/b_half.csv",
+            "data/supplementary/optimizer_starts/b_over.csv",
+            "data/supplementary/optimizer_starts/b_under.csv",
+            "data/supplementary/optimizer_starts/ends.csv",
+            "data/supplementary/optimizer_starts/base_A1.csv",
+            "data/supplementary/optimizer_starts/base_B.csv"
           ],
           "outputs": [
-            "figures/out/R1.pdf"
+            "figures/out/optimizer_starts.pdf"
           ]
         }
       ]
     },
     {
-      "id": "R3",
-      "folder": "../figures/letter",
-      "item": "Letter Fig. R3",
+      "id": "S2",
+      "folder": "../figures/supplementary",
+      "item": "Plot of study 10",
       "requires": [],
       "steps": [
         {
           "environment": "analysis",
-          "command": "python figures/letter/r3.py",
+          "command": "python figures/supplementary/single_pole_meshes.py",
           "inputs": [
-            "data/letter/r3/0p167/diagnosis.csv",
-            "data/letter/r3/0p167/fit.csv",
-            "data/letter/r3/0p167/fit.json",
-            "data/letter/r3/0p167/readout.csv",
-            "data/letter/r3/0p167/refinement.csv",
-            "data/letter/r3/0p167/refit.csv",
-            "data/letter/r3/0p167/refit.json",
-            "data/letter/r3/0p25/diagnosis.csv",
-            "data/letter/r3/0p25/fit.csv",
-            "data/letter/r3/0p25/fit.json",
-            "data/letter/r3/0p25/readout.csv",
-            "data/letter/r3/0p5/diagnosis.csv",
-            "data/letter/r3/0p5/fit.csv",
-            "data/letter/r3/0p5/fit.json",
-            "data/letter/r3/0p5/readout.csv",
-            "data/letter/r3/A.csv",
-            "data/letter/r3/B.csv"
+            "data/supplementary/single_pole_meshes/0p167/diagnosis.csv",
+            "data/supplementary/single_pole_meshes/0p167/fit.csv",
+            "data/supplementary/single_pole_meshes/0p167/fit.json",
+            "data/supplementary/single_pole_meshes/0p167/readout.csv",
+            "data/supplementary/single_pole_meshes/0p167/refinement.csv",
+            "data/supplementary/single_pole_meshes/0p167/refit.csv",
+            "data/supplementary/single_pole_meshes/0p167/refit.json",
+            "data/supplementary/single_pole_meshes/0p25/diagnosis.csv",
+            "data/supplementary/single_pole_meshes/0p25/fit.csv",
+            "data/supplementary/single_pole_meshes/0p25/fit.json",
+            "data/supplementary/single_pole_meshes/0p25/readout.csv",
+            "data/supplementary/single_pole_meshes/0p5/diagnosis.csv",
+            "data/supplementary/single_pole_meshes/0p5/fit.csv",
+            "data/supplementary/single_pole_meshes/0p5/fit.json",
+            "data/supplementary/single_pole_meshes/0p5/readout.csv",
+            "data/supplementary/single_pole_meshes/A.csv",
+            "data/supplementary/single_pole_meshes/B.csv"
           ],
           "outputs": [
-            "figures/out/R3.pdf"
+            "figures/out/single_pole_meshes.pdf"
           ]
         }
       ]
     },
     {
-      "id": "R4",
-      "folder": "../figures/letter",
-      "item": "Letter Fig. R4",
+      "id": "S3",
+      "folder": "../figures/supplementary",
+      "item": "Plot of study 21",
       "requires": [],
       "steps": [
         {
           "environment": "analysis",
-          "command": "python figures/letter/r4.py",
+          "command": "python figures/supplementary/ad_and_differences.py",
           "inputs": [
-            "data/letter/r4/n13a_analysis_A.csv"
+            "data/supplementary/ad_and_differences/n13a_analysis_A.csv"
           ],
           "outputs": [
-            "figures/out/R4.pdf"
+            "figures/out/ad_and_differences.pdf"
           ]
         }
       ]
@@ -7287,7 +7287,7 @@
     {
       "id": "fd",
       "folder": "round35_extrapfd",
-      "item": "VI-D, earlier differences",
+      "item": "Extrapolation of perturbed records",
       "requires": [
         "18"
       ],
@@ -7355,7 +7355,7 @@
     {
       "id": "pencil",
       "folder": "round36_pencilad",
-      "item": "VI-D, earlier pencil comparison",
+      "item": "Matrix-pencil derivative, first implementation",
       "requires": [
         "fd"
       ],
@@ -7480,94 +7480,94 @@
       ]
     },
     "10": {
-      "letter/r3/0p5/readout.csv": [
+      "supplementary/single_pole_meshes/0p5/readout.csv": [
         "runs/single/0p5/s2-table/readout.csv"
       ],
-      "letter/r3/0p5/fit.json": [
+      "supplementary/single_pole_meshes/0p5/fit.json": [
         "runs/single/0p5/fit/fit.json"
       ],
-      "letter/r3/0p5/fit.csv": [
+      "supplementary/single_pole_meshes/0p5/fit.csv": [
         "runs/single/0p5/fit/fit.csv"
       ],
-      "letter/r3/0p5/diagnosis.csv": [
+      "supplementary/single_pole_meshes/0p5/diagnosis.csv": [
         "runs/single/0p5/diagnosis/diagnosis.csv"
       ],
-      "letter/r3/0p25/readout.csv": [
+      "supplementary/single_pole_meshes/0p25/readout.csv": [
         "runs/single/0p25/s2-table/readout.csv"
       ],
-      "letter/r3/0p25/fit.json": [
+      "supplementary/single_pole_meshes/0p25/fit.json": [
         "runs/single/0p25/fit/fit.json"
       ],
-      "letter/r3/0p25/fit.csv": [
+      "supplementary/single_pole_meshes/0p25/fit.csv": [
         "runs/single/0p25/fit/fit.csv"
       ],
-      "letter/r3/0p25/diagnosis.csv": [
+      "supplementary/single_pole_meshes/0p25/diagnosis.csv": [
         "runs/single/0p25/diagnosis/diagnosis.csv"
       ],
-      "letter/r3/0p167/readout.csv": [
+      "supplementary/single_pole_meshes/0p167/readout.csv": [
         "runs/single/0p167/s2-table/readout.csv"
       ],
-      "letter/r3/0p167/fit.json": [
+      "supplementary/single_pole_meshes/0p167/fit.json": [
         "runs/single/0p167/fit/fit.json"
       ],
-      "letter/r3/0p167/fit.csv": [
+      "supplementary/single_pole_meshes/0p167/fit.csv": [
         "runs/single/0p167/fit/fit.csv"
       ],
-      "letter/r3/0p167/diagnosis.csv": [
+      "supplementary/single_pole_meshes/0p167/diagnosis.csv": [
         "runs/single/0p167/diagnosis/diagnosis.csv"
       ],
-      "letter/r3/0p167/refit.json": [
+      "supplementary/single_pole_meshes/0p167/refit.json": [
         "runs/single/0p167/refit/fit.json"
       ],
-      "letter/r3/0p167/refit.csv": [
+      "supplementary/single_pole_meshes/0p167/refit.csv": [
         "runs/single/0p167/refit/fit.csv"
       ],
-      "letter/r3/A.csv": [
+      "supplementary/single_pole_meshes/A.csv": [
         "runs/single/arms/0p25-A/readout/readout.csv"
       ],
-      "letter/r3/B.csv": [
+      "supplementary/single_pole_meshes/B.csv": [
         "runs/single/arms/0p25-B/readout/readout.csv"
       ],
-      "letter/r3/0p167/refinement.csv": [
+      "supplementary/single_pole_meshes/0p167/refinement.csv": [
         "runs/single/0p167/1tau-table/readout.csv",
         "runs/single/0p167/1.5tau-table/readout.csv",
         "runs/single/0p167/2tau-table/readout.csv"
       ]
     },
     "12": {
-      "letter/r1/ends.csv": [
+      "supplementary/optimizer_starts/ends.csv": [
         "runs/ends80/ends.csv",
         "runs/ends120/ends.csv",
         "runs/starts/comparator/comparator.json"
       ],
-      "letter/r1/submitted_A1.csv": [
+      "supplementary/optimizer_starts/base_A1.csv": [
         "runs/square/arm_A1/arm_A1.csv"
       ],
-      "letter/r1/a1_under.csv": [
+      "supplementary/optimizer_starts/a1_under.csv": [
         "runs/starts/a1_under/arm_A1.csv"
       ],
-      "letter/r1/a1_over.csv": [
+      "supplementary/optimizer_starts/a1_over.csv": [
         "runs/starts/a1_over/arm_A1.csv"
       ],
-      "letter/r1/a1_half.csv": [
+      "supplementary/optimizer_starts/a1_half.csv": [
         "runs/continued/a1_half/arm_A1.csv"
       ],
-      "letter/r1/a1_double.csv": [
+      "supplementary/optimizer_starts/a1_double.csv": [
         "runs/starts/a1_double/arm_A1.csv"
       ],
-      "letter/r1/submitted_B.csv": [
+      "supplementary/optimizer_starts/base_B.csv": [
         "runs/square/arm_B/arm_B.csv"
       ],
-      "letter/r1/b_under.csv": [
+      "supplementary/optimizer_starts/b_under.csv": [
         "runs/continued/b_under/arm_B.csv"
       ],
-      "letter/r1/b_over.csv": [
+      "supplementary/optimizer_starts/b_over.csv": [
         "runs/continued/b_over/arm_B.csv"
       ],
-      "letter/r1/b_half.csv": [
+      "supplementary/optimizer_starts/b_half.csv": [
         "runs/continued/b_half/arm_B.csv"
       ],
-      "letter/r1/b_double.csv": [
+      "supplementary/optimizer_starts/b_double.csv": [
         "runs/starts/b_double/arm_B.csv"
       ]
     },
@@ -7634,7 +7634,7 @@
       ]
     },
     "21": {
-      "letter/r4/n13a_analysis_A.csv": [
+      "supplementary/ad_and_differences/n13a_analysis_A.csv": [
         "runs/ad-differences/analysis/n13a_analysis_A.csv"
       ]
     },

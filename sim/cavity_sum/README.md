@@ -4,7 +4,7 @@
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### Reply 1.12, 28-pole sum
+### Sum over 28 poles
 
 Reuse the stored-board full-band fit on the same window. The 28-pole sum is evaluated between TM210 and TM120. Inspect the pairing status at the transmission zero.
 

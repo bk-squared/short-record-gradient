@@ -511,7 +511,7 @@ def main():
             print(('OK ' if same else 'MISMATCH ') + name)
             failures += not same
     scripts = [ROOT/'figures'/f'{name}.py' for name in FIGURES]
-    scripts += sorted((ROOT / "figures/letter").glob("r*.py"))
+    scripts += sorted((ROOT / "figures/supplementary").glob("*.py"))
     scripts += sorted(path for path in (ROOT/'tables').glob('*.py') if not path.name.startswith('_'))
     for script in scripts:
         result = subprocess.run([sys.executable, str(script)], cwd=ROOT)

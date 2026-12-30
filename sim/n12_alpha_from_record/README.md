@@ -40,7 +40,6 @@ python sim/n12_alpha_from_record/n12_alpha.py merge --out runs/alpha-analysis --
 
 The original configuration was emitted by a shell heredoc; only its path values were relocated here.
 
-
 ## Required inputs
 
 | Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
@@ -57,7 +56,7 @@ Compare `data/n12_alpha_from_record/n12_table.csv` byte for byte in the analysis
 
 N12_SOURCE_COMMIT names the clean public companion revision for provenance. The solver commands need original native records, not the figure table.
 
-One Q 3000 Meep specification requests 8 CPU cores, 64 GiB RAM, 3 GiB scratch and a 24-hour limit. Processor model and measured total wall time were not recorded.
+One Q 3000 Meep specification requests 8 CPU cores, 64 GiB RAM, 3 GiB scratch and a 24-hour limit.
 
 ## Numeric settings in the supplied inputs
 

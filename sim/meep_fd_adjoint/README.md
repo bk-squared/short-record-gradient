@@ -6,8 +6,7 @@ The nominal dielectric Q 1000 calculation is the shortest complete comparison in
 
 Use [the Meep environment](../../environments/meep.yml): Meep 1.34.0, NumPy 1.26.4, SciPy 1.11.4,
 Autograd, h5py and Matplotlib. Unrecorded dependency versions are described in [the environment notes](../../environments/README.md).
-The original allocation was 8 CPU cores, 16 GiB RAM and 20 GiB scratch; processor model and total wall time were not recorded
-in the available run files. The allocation had a four-hour limit, which is not a measured runtime.
+The original allocation was 8 CPU cores, 16 GiB RAM and 20 GiB scratch. The allocation had a four-hour limit, which is not a measured runtime.
 The distributed ladder contains per-duration times; for example the Q 1000, one-decay-time calculation took 15.38 s.
 
 Run from the repository root, with the Meep environment active:

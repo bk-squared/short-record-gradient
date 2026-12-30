@@ -124,8 +124,8 @@ def adam_step(params, m, v, gradient, iteration, maxlr):
 
 
 def start_params(frozen, start):
-    """Use the frozen linear maps relative to the submitted start and calibration."""
-    split, centre_change = {'submitted': (1., 0.), 'over': (2.5, 0.), 'under': (.5, 4.)}[start]
+    """Use the frozen linear maps relative to the base start and calibration."""
+    split, centre_change = {'base': (1., 0.), 'over': (2.5, 0.), 'under': (.5, 4.)}[start]
     return np.array([
         frozen['s0'] + centre_change * frozen['alpha_q_per_s'] / frozen['domega_c_ds_per_s'],
         frozen['u0'] + (split * frozen['alpha_q_per_s'] - frozen['delta0_measured_per_s']) /
@@ -226,7 +226,7 @@ def run(args):
                    invalid_objective=invalid, solve_s=r['solve_s'], device_kind=device_kind)
         state['rows'].append(row)
         write(out / f'identification_{iteration}.json', ident)
-        stopped = invalid or (args.start != 'submitted' and row['step_bound_exceeded'])
+        stopped = invalid or (args.start != 'base' and row['step_bound_exceeded'])
         if not stopped and args.record == 'A1' and iteration in [0, 20, 40, 60, 80]:
             state['gradients'].append(gradient_checkpoint(solver, params, n, md, frozen, dt, out, iteration, args.record, r['g']))
         state.update(params=new.tolist(), m=m.tolist(), v=v.tolist(), previous=md,
@@ -253,7 +253,7 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--record', choices=['A1', 'B'], required=True)
-    parser.add_argument('--start', choices=['submitted', 'over', 'under'], required=True)
+    parser.add_argument('--start', choices=['base', 'over', 'under'], required=True)
     parser.add_argument('--factor', type=float, choices=[.2, .4, .8], required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--evaluations', type=int)

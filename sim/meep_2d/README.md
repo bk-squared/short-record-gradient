@@ -3,8 +3,7 @@
 Fig. 4, Table I and Table III use a 24 x 23 mm cavity at dielectric Q 300, 1000 and 3000, with a central
 material-weight design block. Use [Meep 1.34.0](../../environments/meep.yml), NumPy 1.26.4, SciPy 1.11.4,
 Autograd and Matplotlib. Native samples and field DFTs are float64; no JAX solver is used.
-The original completion calculations used 8 CPU cores and 32 GiB RAM. Processor model and measured total wall time:
-not recorded in the available job files.
+The original completion calculations used 8 CPU cores and 32 GiB RAM.
 
 The intended sequence, from the repository root, is:
 
@@ -69,7 +68,6 @@ python sim/meep_2d/lm_round5_adjoints.py --law runs/meep-stage5 --out runs/meep-
 
 The old completion route then uses `--adjoints runs/meep-adjoints`. This separate calculation records the adjoint
 source timing; it does not modify the saved finite-difference law.
-
 
 ## Numeric settings in the supplied inputs
 

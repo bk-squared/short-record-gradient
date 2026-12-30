@@ -52,7 +52,6 @@ R27_OUT=runs/square-qualification/qualification_finish python sim/two_pole_squar
 The second command writes `frozen.json`. Compare its numerical fields and qualification conditions with the
 supplied `frozen_r27.json`; a failed condition stops the chain. The frozen optimizer input is not silently replaced.
 
-
 ## Required inputs
 
 | Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
@@ -67,8 +66,6 @@ supplied `frozen_r27.json`; a failed condition stops the chain. The frozen optim
 The reduced result is `data/two_pole_square_loop.csv`; its source projection is `data/sources/square_predictions.csv`. Compare the split difference to the same 6.6-decay-time reference and compare the re-evaluated model prediction. Do not interpret that finite-reference difference as the shift from an untruncated optimum.
 
 The optimizer uses two parameters, mean insert epsilon and its signed difference over 4 x 4 blocks. `r28_tp2_arm.py` sets 80 updates, a step limit of 0.15 linewidth and a log-transmission objective at three fixed frequencies. A successful process exit does not replace the pole-pair, reference-duration and step checks. The commands above supply the qualification and all numerical stages; native execution has not been verified in this pass.
-
-Processor model and measured total wall time: not recorded in the available original files.
 
 ## Numeric settings in the supplied inputs
 

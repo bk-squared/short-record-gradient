@@ -35,7 +35,7 @@ The numerical records are `data/n2_residue_term/meep_rows.json`, `openems/law_at
 
 The runner sets N2_ROOT, N2_COMMON and N2_ACQUISITION and stages the comparison files before acquisition.
 
-The retained CPU analysis specification requests 8 cores, 16 GiB RAM, 2 GiB scratch and a one-hour limit. Acquisition processor/GPU model and total measured wall time were not recorded there.
+The retained CPU analysis specification requests 8 cores, 16 GiB RAM, 2 GiB scratch and a one-hour limit.
 
 ## Numeric settings in the supplied inputs
 
@@ -103,7 +103,7 @@ Study 23 ran both solvers and the reductions from a clean clone on 2026-12-14.
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### IV-B and reply 1.2
+### Section IV-B, excitation delay and residue term
 
 The preparation step stages the four law tables and the patch checkout’s differentiated-fit module. Keep the two solver outputs separate until both reference comparators pass.
 

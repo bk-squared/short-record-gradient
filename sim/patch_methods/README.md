@@ -1,8 +1,7 @@
 # Study 39 · Three differentiation methods on the patch
 
 Section IV-D compares forward-mode AD, the discrete adjoint and central differences at
-the same simulation time. The response letter tabulates the comparison at one, two,
-three and four decay times.
+the same simulation time, at one, two, three and four decay times.
 
 Run from the repository root after the [environment setup](../../REPRODUCE.md).
 

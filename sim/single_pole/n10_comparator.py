@@ -71,13 +71,13 @@ def objective_rule(actual_2tau, actual_full, frozen_2tau, frozen_full):
                 passed=bool(all(math.isfinite(e) and e <= 1e-3 for e in errors)))
 
 
-def arm_rule(f_hz, submitted_hz, target_hz, half_width):
+def arm_rule(f_hz, base_hz, target_hz, half_width):
     """Comparator (c): frozen f_hz positions; both offsets use mesh HWHM."""
-    delta = f_hz - submitted_hz
-    return dict(f_hz=f_hz, submitted_f_hz=submitted_hz, target_hz=target_hz,
+    delta = f_hz - base_hz
+    return dict(f_hz=f_hz, base_f_hz=base_hz, target_hz=target_hz,
                 half_width_hz=half_width, round23_HWHM_start_hz=ROUND23_HWHM_HZ,
                 identified_offset_halfwidths=(f_hz - target_hz) / half_width,
-                submitted_offset_halfwidths=(submitted_hz - target_hz) / half_width,
+                base_offset_halfwidths=(base_hz - target_hz) / half_width,
                 difference_hz=delta, difference_halfwidths=delta / half_width,
                 tolerance_hz=.01 * half_width,
                 passed=bool(math.isfinite(delta) and abs(delta) <= .01 * half_width))

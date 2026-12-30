@@ -1,4 +1,4 @@
-# Near-degenerate PEC boxes · reply 1.12
+# Near-degenerate PEC boxes
 
 The TM120 and TM210 modes of C1 are about 14 mean half-widths apart, with
 loaded Q near 300. On the two finer meshes, the completed S11 met the 1%
@@ -6,11 +6,8 @@ criterion at the first eligible record (2.41 ns). The extrapolated sensitivity
 of the band mean of |S11|² met it from 7.15 ns, a factor of 2.96. The
 well-separated control C0 gave a factor of 1.16.
 
-The acquisition, pole identification, completion, ladder and decision rules
-are the original calculations. The local command sequence, input checksums
-and JSON-to-CSV projection are new. The two distributed CSVs are reference
-tables. No time traces are needed from outside the repository. Study 29 reran the
-rfx and openEMS acquisitions from a clean clone on 2026-12-16.
+Study 29 acquires the records in rfx and openEMS, identifies the poles, completes the
+responses, and writes the two distributed tables.
 
 ## Run from the companion root
 

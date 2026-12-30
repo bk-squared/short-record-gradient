@@ -7,7 +7,7 @@ Use openEMS 0.37.0, CSXCAD 0.7.0 and their Python bindings, NumPy, SciPy and Mat
 see [the environment specification](../../environments/openems.md). The tutorial source checkout must be at `2000574e`.
 The separate rfx checkout supplies a tutorial comparison helper; no rfx simulation is run here.
 The original allocation had 8 CPU cores and 32 GiB RAM, with an estimated 4 GiB peak RAM and 4 GiB output.
-The processor model and measured total wall time were not recorded. The original command had a two-hour limit per calculation.
+The original command had a two-hour limit per calculation.
 
 From the repository root, first reproduce the tutorial, then run the cavity:
 

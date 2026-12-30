@@ -7,7 +7,6 @@ acquisition, public solver revisions and missing original intermediate analyses.
 
 Use CPU float64 rfx `b56d5abaa7`, JAX 0.10.2, NumPy 2.4.6 and SciPy.
 The numerical pole summary is `data/n9_three_mesh/diag_rank/fig_centre2_poles.json`.
-Original processor model, allocation and measured total wall time: not recorded in the available local input files.
 
 | Argument | Expected artifact | Earlier writer | Required revision | Example relative path |
 |---|---|---|---|---|

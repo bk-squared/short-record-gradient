@@ -148,7 +148,7 @@ def run(args):
                    invalid_objective=invalid, solve_s=r['solve_s'], device_kind=device_kind)
         state['rows'].append(row)
         write(out / f'identification_{iteration}.json', ident)
-        stopped = invalid or (args.start != 'submitted' and row['step_bound_exceeded'])
+        stopped = invalid or (args.start != 'base' and row['step_bound_exceeded'])
         state.update(params=new.tolist(), m=m.tolist(), v=v.tolist(), previous=md,
                      next_iteration=iteration+1, schedule_position=iteration+1, stopped=stopped)
         save_state(state_path, state)
@@ -171,7 +171,7 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--record', choices=['A1', 'B'], required=True)
-    parser.add_argument('--start', choices=['submitted', 'over', 'under'], required=True)
+    parser.add_argument('--start', choices=['base', 'over', 'under'], required=True)
     parser.add_argument('--factor', type=float, choices=[.2, .4, .8], required=True)
     parser.add_argument('--arm', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)

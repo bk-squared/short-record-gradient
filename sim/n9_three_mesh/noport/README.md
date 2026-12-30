@@ -4,7 +4,7 @@ This auxiliary calculation separates dielectric loss and wire-port loading in th
 `noport_run.py` acquires the field response, reads the realized loss coefficients, and identifies its pole.
 The parent [mesh instructions](../README.md) describe the geometry and comparison.
 Use float32 rfx `fdcbad7` for acquisition and CPU float64 rfx `b56d5abaa7` for identification, with JAX 0.10.2,
-NumPy 2.4.6 and SciPy. Processor model and measured total wall time: not recorded.
+NumPy 2.4.6 and SciPy.
 
 | Argument | Expected artifact | Earlier writer | Required revision | Example relative path |
 |---|---|---|---|---|

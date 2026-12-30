@@ -96,7 +96,7 @@ def task(n, phase, cause):
 
 def initial_state(frozen, first_n, config):
     'Numerical simulation or post-processing.'
-    return dict(config=config, params=n5().start_params(frozen, 'submitted').tolist(),
+    return dict(config=config, params=n5().start_params(frozen, 'base').tolist(),
                 m=[0., 0.], v=[0., 0.], evaluation=0, evaluations=[], runs=[], total_steps=0,
                 pending=None, task=task(first_n, 3, 'geometric check'), step4_count=0,
                 stopped=None, devices=[], timing=dict(seconds_per_step=None, compile_s=None,

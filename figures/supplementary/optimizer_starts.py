@@ -1,4 +1,4 @@
-"""Render response letter Fig. R1 from reduced numerical data."""
+"""Plot the optimizer paths from other starts and step sizes from reduced numerical data."""
 import csv
 from pathlib import Path
 
@@ -57,13 +57,13 @@ def build_figure(paths, table):
         ax.contourf(c, d, values, levels=levels, cmap=cmap, norm=LogNorm(.01, 30), extend='both')
         ax.contour(c, d, values, levels=levels, colors='#8595a1', linewidths=.22, alpha=.55)
         ends.plot(0, optimum, '*', mfc='none', mec='k', ms=9, mew=.8, zorder=2)
-        submitted_end = by_arm[f'submitted_{group}']
-        ends.plot(submitted_end['end_centre_halfwidths'], submitted_end['end_delta_over_alpha'],
+        base_end = by_arm[f'base_{group}']
+        ends.plot(base_end['end_centre_halfwidths'], base_end['end_delta_over_alpha'],
                   's', mfc='none', mec='k', ms=5, mew=.8, zorder=3)
         ends.annotate('closed form', (0, optimum),
                       xytext=(-.09, optimum + .029), fontsize=7,
                       arrowprops={'arrowstyle': '-', 'lw': .5})
-        ends.annotate('submitted', (submitted_end['end_centre_halfwidths'], submitted_end['end_delta_over_alpha']),
+        ends.annotate('base', (base_end['end_centre_halfwidths'], base_end['end_delta_over_alpha']),
                       xytext=(-.09, optimum - .031), fontsize=7,
                       arrowprops={'arrowstyle': '-', 'lw': .5})
         for pair, color in zip(PAIRS, COLORS):
@@ -80,16 +80,16 @@ def build_figure(paths, table):
             ax.plot(end['end_centre_halfwidths'], end['end_delta_over_alpha'], 'o', color=color, ms=3.5)
             ends.plot(end['end_centre_halfwidths'], end['end_delta_over_alpha'], 'o',
                       mfc=color, mec='k', mew=.4, ms=5 if panel == 0 else 4, zorder=4)
-        submitted = paths[f'submitted_{group}']
-        ax.plot([2 * float(row['centre_minus_fc_linewidths']) for row in submitted],
-                [float(row['delta_over_alpha']) for row in submitted], 'k--', lw=.7)
-        shared = submitted[0]
+        base = paths[f'base_{group}']
+        ax.plot([2 * float(row['centre_minus_fc_linewidths']) for row in base],
+                [float(row['delta_over_alpha']) for row in base], 'k--', lw=.7)
+        shared = base[0]
         shared_xy = (2 * float(shared['centre_minus_fc_linewidths']), float(shared['delta_over_alpha']))
         ax.plot(*shared_xy, '^', mfc='white', mec='k', ms=4, zorder=6)
-        ax.annotate('start (submitted; step limit ×0.5, ×2)', shared_xy,
+        ax.annotate('start (base; step limit ×0.5, ×2)', shared_xy,
                     xytext=(.04, .11), textcoords='axes fraction', fontsize=6,
                     arrowprops={'arrowstyle': '-', 'lw': .5})
-        ax.plot(submitted_end['end_centre_halfwidths'], submitted_end['end_delta_over_alpha'], 'ks', ms=3)
+        ax.plot(base_end['end_centre_halfwidths'], base_end['end_delta_over_alpha'], 'ks', ms=3)
         ax.plot(0, optimum, 'k*', ms=6)
         ring = by_arm[f'{prefix}_{ranked["pair"]}']
         ends.plot(ring['end_centre_halfwidths'], ring['end_delta_over_alpha'], 'o',
@@ -107,7 +107,7 @@ def build_figure(paths, table):
                         transform=target.transAxes)
     handles = [Line2D([], [], color=color, marker='.', lw=.7, label=label) for color, label in zip(
         COLORS, ('start over-coupled', 'start under-coupled', 'step limit ×0.5', 'step limit ×2'))]
-    handles += [Line2D([], [], color='k', ls='--', marker='s', ms=3, label='submitted'),
+    handles += [Line2D([], [], color='k', ls='--', marker='s', ms=3, label='base'),
                 Line2D([], [], color='0.4', ls='', marker='o', ms=3.5,
                        label='mean of last 10 (80 or 120)'),
                 Line2D([], [], color='k', ls='', marker='*', mfc='none', ms=9, label='closed-form optimum')]
@@ -122,7 +122,7 @@ def main():
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "out")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    root = Path(__file__).resolve().parents[2] / "data" / "letter" / 'r1'
+    root = Path(__file__).resolve().parents[2] / "data" / "supplementary" / 'optimizer_starts'
 
     table = read_csv(root / "ends.csv")
     paths = {}
@@ -138,7 +138,7 @@ def main():
     fig = build_figure(paths, table)
 
     for suffix in ("png", "pdf"):
-        fig.savefig(args.out / f"R1.{suffix}", dpi=300)
+        fig.savefig(args.out / f"optimizer_starts.{suffix}", dpi=300)
     plt.close(fig)
 
 

@@ -10,7 +10,7 @@ Use a CPU identification environment with public rfx `b56d5abaa7`, JAX/jaxlib 0.
 with `JAX_ENABLE_X64=true`. The [environment specification](../../environments/rfx.md) gives the
 `rfx.ringdown` checksum enforced by `n6_rule.py`. The optimizer driver separately needs rfx `4c7bbf2`,
 JAX 0.10.2, float32 and a CUDA GPU. The original cavity replay allocation was 10 CPU cores, 88 GiB RAM,
-10 GiB scratch and a 24-hour limit; measured wall time and processor model were not recorded.
+10 GiB scratch and a 24-hour limit.
 Other replay cases had their own memory bounds. A limit is not a measured runtime.
 
 After the case-1 acquisition and CPU reduction in
@@ -32,8 +32,6 @@ python sim/n6_stop_rule/n6_replay.py --record n1-case1 --work-root runs --cache-
 
 The runner reads cases 1–3 directly and five port-depth folders. The replay CSV records each candidate and accepted prefix.
 
-
-
 accepted time and sensitivity error. Compare its selected `epsilon_g` and `T_stop` with the matching distributed CSV.
 `tables/text_values.py` independently reads the selected errors from all eight distributed files.
 
@@ -54,7 +52,6 @@ accepted time and sensitivity error. Compare its selected `epsilon_g` and `T_sto
 | `--mode` | Driver setup, initial evaluation, run or smoke | User setting | Same driver | `run` |
 
 The square driver creates the plumbing and evaluation-zero checkpoints before the continuation. The runner sets the design revision and CUDA device.
-
 
 the worker uses CPU float64. `RUN_TIMEOUT` and `N6_JOB_STARTED` are optional timeout metadata.
 Do not mix the two rfx installations in one interpreter.
@@ -87,9 +84,6 @@ Run `smoke` (32 GiB), `plumb` (32 GiB), `step0` (96 GiB), then `R0` (96 GiB).
 The continuation modes `R`, `L`, `F` require the memory computed from `step0/step0.json`, not an arbitrary smaller limit.
 Run `a5_read.py --scene round23 --root runs/rule-single --out runs/rule-single/read` afterward.
 Use `data/rule/R.csv`, `L.csv` and `F.csv` for the changing-loss paths. The earlier comparison is `square.csv`.
-
-
-
 
 ## Numeric settings in the supplied inputs
 
@@ -132,7 +126,7 @@ Order of operations follows `n6_replay.py` → `reduce_study.py`.
 
 The projected files under `runs/reduced/data/` are `n6_stop_rule/parta_outputs/n1-case1/n6_replay.csv`, `n6_stop_rule/parta_outputs/n1-case2/n6_replay.csv`, `n6_stop_rule/parta_outputs/n1-case3/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d0p5/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d1p0/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d1p5/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d2p0/n6_replay.csv`, `n6_stop_rule/parta_outputs/n8-d2p5/n6_replay.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 25 --out data` installs these files for the readers.
 
-### V-C and reply 2.3
+### Section V-C, design loops
 
 The square optimizer creates its own plumbing and iteration-zero checkpoints. For the changing-loss path, run the smoke and plumbing checks with 32 GiB, then the first two evaluations with 96 GiB. For continuations a zero memory argument requests the measured step-zero window bound. Compare the R, L and F evaluations and square path with data/rule.
 
@@ -147,7 +141,7 @@ Order of operations follows `n6_partb.py` → `a5_run.py` → `a5_read.py`.
 
 The numerical outputs include `runs/rule-single/R/checkpoint.json`, `runs/rule-single/plumb/comparison.json`, `runs/rule-single/smoke/smoke.json`, `runs/rule-single/step0/step0.json`, `runs/stop-optimizer/arm/checkpoint.json`, `runs/stop-optimizer/plumb/comparison.json`.
 
-### Square-filter endpoint differences in reply 2.3
+### Endpoint differences on the square filter
 
 Study 26 uses the last ten designs (evaluations 71 through 80) of the stopping rule and study 11's
 fixed-duration arm B. For each, `square_endpoints.py` casts the mean design to float32 and runs the

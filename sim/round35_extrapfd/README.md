@@ -1,13 +1,12 @@
-# Earlier perturbed-response comparison
+# Extrapolation of perturbed records
 
-This is a superseded implementation used only as an imported dependency and comparison by
-[the corrected extrapolation study](../extrapolation/README.md). It is not the primary Section VI-D result.
-The retained numerical files are `data/round35_extrapfd/arm_m_check.csv` and `arm_x.csv`.
+[The extrapolation study](../extrapolation/README.md) imports this implementation and compares with it.
+Its numerical files are `data/round35_extrapfd/arm_m_check.csv` and `arm_x.csv`.
 See `data/coupling/n11_cells.csv` for Fig. 7 and [study 38](../extrapolation_dense/README.md) for Section VI-D.
 
 The intended calculation identifies poles independently on responses perturbed along the recorded tangent,
 then differentiates the completed response by central differences at h=1e-2 through 1e-6.
-It needs CPU JAX 0.10.2, NumPy 2.4.6, SciPy and the shared diagnosis module; the required rfx revision is `f5271ac350`. Processor model and original total wall time: not recorded.
+It needs CPU JAX 0.10.2, NumPy 2.4.6, SciPy and the shared diagnosis module; the required rfx revision is `f5271ac350`.
 
 | Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
 |---|---|---|---|---|
@@ -33,7 +32,7 @@ An original command can override a default. The commands above state the setting
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### VI-D, earlier differences
+### Differences of extrapolated records
 
 Use the freshly summarized D1 gradients as the baseline for differences along each saved tangent.
 

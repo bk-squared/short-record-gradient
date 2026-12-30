@@ -4,8 +4,7 @@ Figs. 4 and 7 and Tables I and III use the wire-coupled PEC cavity. The two load
 This folder contains the acquisition, port reconstruction, pole identification and finite-duration analysis.
 Use rfx `fdcbad7`, JAX 0.10.2, NumPy 2.4.6 and SciPy; see [the rfx environment](../../environments/rfx.md).
 Fields and tangents use float32; host fitting and DFT reduction use NumPy arithmetic. A CUDA GPU is required
-by the full acquisition. Hardware model and total wall time of the full original run were not recorded in the
-available local job files. Stored per-record times are present in the H-table JSONs, but are not end-to-end times.
+by the full acquisition. Stored per-record times are present in the H-table JSONs, but are not end-to-end times.
 
 From the repository root, after installing rfx from `software/rfx-cavity`:
 
@@ -37,9 +36,8 @@ The figures reconstruct the acquisition grid from `data/cavity_bins_{1,2}.json` 
 For the cavity error-to-estimate ratios, compare to 0.02 absolute ratio in the one-to-eight-decay-time range;
 check that the repeat-run floor and reference difference remain below the reported truncation errors.
 
-The historical board-1 correction is represented by the supplied analysis/status code, described below.
-The D1 CSV generator and its small numerical inputs are now supplied and checked byte for byte. The corrected pencil comparison of Section VI-D
-is [the extrapolation study](../extrapolation/README.md), not the predecessor CSV.
+The D1 CSV generator and its small numerical inputs are supplied and checked byte for byte. The pencil comparison of Section VI-D
+is in [the extrapolation study](../extrapolation/README.md).
 
 The `e1_*`, `e2_*` and `e4_*` modules provide scene construction, plain and completed DFTs and tangent reconstruction;
 `h_smoke.py` profiles scene construction. A CPU smoke run shortens the pulse and record and is not a paper comparison.
@@ -79,8 +77,8 @@ Create `runs/` first. The five CSV calculations are the original reduction; repo
 The board-1 analysis correction is already in `h_analyse.py`: `product_status` preserves explicitly unavailable
 product results, `declaration_tables` writes all five tables, and `--source` separates acquisition and analysis.
 For the historical board-1 input, the `--product-not-run` option takes the step count and the exact saved status string
-as required by the script; a fresh acquisition must use its actual status. The original missing product calculation
-was a memory refusal, not a fabricated numerical result.
+as required by the script; a fresh acquisition must use its actual status. In the distributed run, that
+product calculation did not fit in the memory of the GPU.
 
 For a separate replay of that specific historical refusal only, use
 

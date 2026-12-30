@@ -9,8 +9,7 @@ The composite response in `data/n7_ring/composite/` is a separate geometry.
 
 Use Meep 1.34.0 and NumPy 1.26.4 in [the Meep environment](../../environments/meep.yml).
 Pole analysis also needs the separate CPU rfx identification environment; do not install JAX 0.10.2 in Meep's NumPy 1.26.4
-environment. The original Meep installation used Python 3.11. Hardware model, RAM and total measured wall time:
-not recorded in the available acquisition wrapper.
+environment. The original Meep installation used Python 3.11.
 
 From the repository root, the broadband tutorial and nominal/perturbed records are acquired in this order:
 

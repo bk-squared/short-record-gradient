@@ -1,4 +1,4 @@
-"""The submitted three-bin objective and exact-length checkpointed gradient."""
+"""The base three-bin objective and exact-length checkpointed gradient."""
 
 import sys as _public_sys
 from pathlib import Path as _PublicPath

@@ -3,8 +3,7 @@
 Section VII-B compares a truncated two-pole objective with its untruncated optimum: the normalized shift is
 1.251, 0.186 and 0.039 at one, two and three decay times. Section VII-C and Fig. 9 synthesize a two-pole
 Chebyshev response for 20 dB return loss. These calculations use NumPy and SciPy and no FDTD solver.
-Use the [plotting environment](../../environments/plotting.txt). The original numerical-analysis package versions,
-processor model and measured wall time were not recorded. These are CPU calculations; the extended dense synthesis
+Use the [plotting environment](../../environments/plotting.txt). These are CPU calculations; the extended dense synthesis
 scan can be much more expensive than the small Fig. 9 table.
 
 Run from the repository root:

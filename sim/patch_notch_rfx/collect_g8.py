@@ -19,7 +19,7 @@ if (out/'law.csv').exists():
  rawrows=list(csv.DictReader((out/'law.csv').open()))
  witness=json.loads((out/'reference_witness.json').read_text())
  # G's law bar is 0.1; its one-tenth reference threshold is 0.01.
- # The submitted harness used an unnecessarily conservative 0.001. Preserve
+ # The original harness used an unnecessarily conservative 0.001. Preserve
  
  declared_ok=all(v<.01 for k in ['value_relative','gradient_relative'] for v in witness[k])
  rows=[dict(r,harness_counts=r['counts'],harness_reference_ok=r['reference_ok'],counts=str(declared_ok and float(r['measured'])>=10*float(r['floor'])),reference_ok=str(declared_ok)) for r in rawrows]

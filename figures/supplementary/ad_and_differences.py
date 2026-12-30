@@ -1,4 +1,4 @@
-"""Render response letter Fig. R4 from reduced numerical data."""
+"""Compare forward-mode AD with Richardson differences from reduced numerical data."""
 import csv
 from pathlib import Path
 
@@ -123,13 +123,13 @@ def main():
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "out")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    root = Path(__file__).resolve().parents[2] / "data" / "letter" / 'r4'
+    root = Path(__file__).resolve().parents[2] / "data" / "supplementary" / 'ad_and_differences'
 
     rows, _ = load_rows(root)
     fig, *_ = build_figure(rows)
 
     for suffix in ("png", "pdf"):
-        fig.savefig(args.out / f"R4.{suffix}", dpi=300)
+        fig.savefig(args.out / f"ad_and_differences.{suffix}", dpi=300)
     plt.close(fig)
 
 

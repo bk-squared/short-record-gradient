@@ -3,7 +3,7 @@
 Fig. 4 and Table I use the patch resonance and microstrip transmission zero. Table III also uses the patch
 extrapolation. Use rfx `7ae9716`, JAX 0.10.2, NumPy 2.4.6, SciPy and Matplotlib, with float32 fields;
 see [the rfx environment](../../environments/rfx.md). The public rfx source tree supplies the patch tutorial and
-notch cross-validation geometry. Hardware model and total original wall time: not recorded in the available job files.
+notch cross-validation geometry.
 
 From the repository root:
 
@@ -62,7 +62,6 @@ python sim/patch_notch_rfx/x16_reverse.py --main software/rfx-patch --records ru
 `runs/patch` is the native patch acquisition root containing `frozen_bins.json`, `reference.npz` and `plain_*.{json,npz}`.
 The script requests all original simulation times; the retained result completed five, while later ones exceeded
 its original execution limit. The small numerical CSV is complete for the paper's one-to-four-decay-time comparison.
-
 
 ## Numeric settings in the supplied inputs
 

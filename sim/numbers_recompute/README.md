@@ -6,10 +6,6 @@ Use NumPy and SciPy; B/B1 reductions additionally use JAX 0.10.2 and rfx `f5271a
 
 The eleven stored-record reductions read the numeric inputs in `inputs/` and the published data. Check the text calculations with
 
-
-
-
-
 ```sh
 python tables/text_values.py
 ```
@@ -23,9 +19,6 @@ The committed reduced outputs are `data/numbers_recompute/checks.json` and `b1pf
 all frequency points and both complex responses for a separate full-band magnitude and phase comparison
 without a solver.
 The native checks share `sim/common/diagnose.py`. The record manifest is generated after cavity acquisition.
-
-
-
 
 ## Required inputs
 
@@ -42,10 +35,6 @@ The native checks share `sim/common/diagnose.py`. The record manifest is generat
 ## Comparison and limitations
 
 Compare the full band with `data/numbers_recompute/b1pf.json`. Keep missing quantities explicit.
-
-
-
-Processor model and measured total wall time: not recorded in the available original files.
 
 ## Numeric settings in the supplied inputs
 
@@ -78,7 +67,7 @@ Order of operations follows `d_offres_measure.py`.
 
 The numerical outputs include `runs/round30d_results/per_pair.csv` and its reduced copy `numbers_recompute/per_pair.csv` under `runs/reduced/data/`.
 
-### Corrections 9 and 10
+### Reference and full-band errors
 
 A1 through A11 use compact numeric inputs, including the fitted box modes and frozen bin definitions. Preserve partial-coverage statuses. A5 lacks a domain-energy history. B1 uses the cavity records and the same checksum-pinned fit as the earlier differences.
 

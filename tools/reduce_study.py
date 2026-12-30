@@ -20,13 +20,13 @@ def endpoints(paths):
         raise ValueError("Missing or unexpected iteration-120 endpoint")
     values.update(continued)
     for arm, value in read(paths[2])["arms"].items():
-        values["submitted_" + arm] = value
+        values["base_" + arm] = value
     for name, row in values.items():
         left, right = name.split("_", 1)
-        pair = left if left == "submitted" else right
+        pair = left if left == "base" else right
         shift = None
-        if left == "a1" or name == "submitted_A1":
-            other = values["submitted_B" if left == "submitted" else "b_" + pair]
+        if left == "a1" or name == "base_A1":
+            other = values["base_B" if left == "base" else "b_" + pair]
             shift = float(row["delta_over_alpha"]) - float(other["delta_over_alpha"]) - 1.238
         yield dict(arm=name, pair=pair, end_centre_halfwidths=row["centre_halfwidths"],
                    end_delta_over_alpha=row["delta_over_alpha"], shift_minus_1p238=shift)
@@ -56,7 +56,7 @@ def project(target, paths, out):
     elif dest.suffix == ".csv":
         with (Path("data") / target).open(newline="") as stream:
             columns = next(csv.reader(stream))
-        rows = endpoints(paths) if target == "letter/r1/ends.csv" else tabulate(paths)
+        rows = endpoints(paths) if target == "supplementary/optimizer_starts/ends.csv" else tabulate(paths)
         with dest.open("w", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=columns)
             writer.writeheader()
@@ -68,7 +68,7 @@ def project(target, paths, out):
                 raise ValueError(f"No rows for {target}")
     else:
         value = read(paths[0])
-        if target.startswith("letter/r3/"):
+        if target.startswith("supplementary/single_pole_meshes/"):
             value = {k: value[k] for k in ("half_width_hz", "map", "results")}
         dest.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
 

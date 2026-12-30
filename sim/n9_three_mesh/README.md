@@ -7,7 +7,6 @@ The distributed summaries are `data/n9_three_mesh/fig_n9_three_mesh_tm110.json` 
 
 Acquisition uses rfx `fdcbad7`, JAX 0.10.2 and float32 on a GPU. Identification uses a separate CPU float64
 rfx `b56d5abaa7`, NumPy 2.4.6 and SciPy. See [the rfx environments](../../environments/rfx.md).
-The exact original GPU model and measured total wall time are not recorded in the available local job files.
 The finest field and tangent arrays are substantially larger than the original 0.5 mm acquisition.
 
 A local acquisition command, from the repository root, is:
@@ -28,7 +27,6 @@ The script records mesh metadata, reference samples and the ln-epsilon tangent. 
 
 `n9_analyse.py` then identifies poles in a separate interpreter selected by `N9_IDENT_PYTHONPATH`,
 checks the reference and reduces the time sweep with the supplied channel floors. The higher-mode extra-probe analysis remains separate.
-
 
 `diag_rank/` diagnoses the rank/noise limit. `noport/` removes port loading and reads field-update coefficients.
 Those are distinct studies, not interchangeable ways to regenerate the summary.
@@ -53,7 +51,6 @@ Those are distinct studies, not interchangeable ways to regenerate the summary.
 `N9_IDENT_PYTHONPATH` must select the separate `b56d5abaa7` checkout; `N9_PLAIN_PYTHONPATH` selects the acquisition
 checkout for plain readout. A worker's `--worker-input` NPZ and `--worker-output` JSON are written by the parent analysis.
 `--dt` is its sample interval in seconds and `--freq-max` its maximum excited frequency in hertz, read from acquisition metadata.
-Original measured wall time for these worker calculations: not recorded.
 
 The main cavity geometry and conductivity are set in `cavity_rfx/e4_scene.py` and `h_run.py`;
 `n9_run.py` changes only the mesh and optional fourth probe. The figure-summary JSONs retain every sampled ratio,
@@ -78,7 +75,7 @@ An original command can override a default. The commands above state the setting
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### Fig. R2 and VIII-B
+### Section VIII-B, TM110 on three meshes
 
 Compare the stored board first. Use the separate rfx b56d5a identification worker. Each new mesh uses two independent records and the two channel-floor files in its noise folder. The finest spacing uses scale four. The plotted TM110 comparison uses the three analysis files.
 
