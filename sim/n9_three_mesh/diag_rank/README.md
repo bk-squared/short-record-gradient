@@ -1,9 +1,8 @@
 # Higher-mode rank and noise analysis
 
-These scripts support the limitation on the smallest higher-mode mesh in Section VIII-B.
+These scripts examine TM210 and TM120 on the 0.125 mm mesh.
 `diag_rank.py` measures identification rank and memory; `real_noise.py` changes the signal/noise comparison;
-`centre2_cause.py` compares the higher-mode analysis. The parent [mesh instructions](../README.md) describe the
-acquisition, public solver revisions and missing original intermediate analyses.
+`centre2_cause.py` compares the higher-mode analysis. The parent [mesh instructions](../README.md) describe the acquisition and the solver revisions.
 
 Use CPU float64 rfx `b56d5abaa7`, JAX 0.10.2, NumPy 2.4.6 and SciPy.
 The numerical pole summary is `data/n9_three_mesh/diag_rank/fig_centre2_poles.json`.
@@ -17,14 +16,11 @@ The numerical pole summary is `data/n9_three_mesh/diag_rank/fig_centre2_poles.js
 | `--window` | Select one of the recorded identification windows | Original analysis | Window index from metadata |
 | `--comparator` | V1 or V7 same-data comparison variant | User setting | `V1` |
 
-No complete standalone command is available without the full original rank/noise input. The reduced JSON supports
-inspection of the reported poles but does not replace the missing raw input. Compare the numerical floor with the
-truncation error before including a mesh in the range; success of a pole fit is not the inclusion criterion.
+The scripts need the full rank and noise records of the original analysis, which are not distributed; the JSON holds the identified poles.
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|

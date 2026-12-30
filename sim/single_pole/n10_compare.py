@@ -74,7 +74,7 @@ def window_quantities(a, b):
 
 
 def pair_comparison(first, second):
-    """Read two common windows; do not assign a top-level scientific verdict."""
+    """Read two common windows."""
     quantities = {}
     for i, (a, b) in enumerate(zip(first, second), 1):
         for key in ('record_sha256', 'seed', 'target_hz', 'window_steps', 'dt_s'):

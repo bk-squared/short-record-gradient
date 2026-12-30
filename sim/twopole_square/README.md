@@ -10,15 +10,14 @@ The comparator uses the two supplied iteration tables. All eight additional path
 Four continue to iteration 120 (`a1_half`, `b_over`, `b_under` and `b_half`). For these four paths the plot
 uses the continued trajectories and the endpoints in `runs/ends120/ends.csv`. The other four endpoints
 come from `runs/ends80/ends.csv`. Each endpoint evaluates the mean of the last ten designs, including the
-final iteration. The comparator supplies the two endpoints of the base design. The clean-clone run of
-2026-12-15 covers the acquisitions and the endpoint evaluations, not the projection of the four continued paths.
+final iteration. The comparator supplies the two endpoints of the base design.
 
 ```sh
 python tools/run_study.py --list 12
 python tools/run_study.py 12
 ```
 
-This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (11). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. Prerequisites run first in their own environments (11). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `n5_eval.py` → `n5_arm.py` → `n5_continue.py` → `n5_ends.py` → `reduce_study.py`.
 

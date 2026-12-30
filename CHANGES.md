@@ -2,7 +2,7 @@
 
 **Simulation times.** Section VI, Table III, Section IV-A, and the single-pole optimum of Section VII-A use more closely spaced simulation times
 (studies [36](sim/error_every_step/README.md), [37](sim/one_pole_dense/README.md), and [38](sim/extrapolation_dense/README.md)).
-The ranges in the text follow from them:
+The values in the text follow these times:
 
 | Quantity | First release | Now |
 |---|---|---|

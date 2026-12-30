@@ -4,14 +4,13 @@ Section V-C tests the simulation time set from the identified pole on eight stor
 The eight replayed stops leave approximately 0.98–1.01 % sensitivity error.
 The distributed replay results are under `data/n6_stop_rule/parta_outputs/`; the earlier square-filter
 optimization and endpoints are under `data/n6_stop_rule/partb_outputs/`.
-Those square-filter endpoints are not the newer single-pole, changing-loss optimization described in Section V-C.
+The single-pole optimization with changing loss of Section V-C is described below.
 
 Use a CPU identification environment with public rfx `b56d5abaa7`, JAX/jaxlib 0.10.2, NumPy 2.4.6 and SciPy,
 with `JAX_ENABLE_X64=true`. The [environment specification](../../environments/rfx.md) gives the
 `rfx.ringdown` checksum enforced by `n6_rule.py`. The optimizer driver separately needs rfx `4c7bbf2`,
 JAX 0.10.2, float32 and a CUDA GPU. The original cavity replay allocation was 10 CPU cores, 88 GiB RAM,
 10 GiB scratch and a 24-hour limit.
-Other replay cases had their own memory bounds. A limit is not a measured runtime.
 
 After the case-1 acquisition and CPU reduction in
 [native_stops](../native_stops/README.md), `runs/native-case1` contains `reference.npz`,
@@ -58,13 +57,12 @@ Do not mix the two rfx installations in one interpreter.
 
 `n6_rule.py` sets the target 6.64, four consecutive identification checks in its final stage,
 a 0.4 GHz mixed-frequency band and a 0.2 GHz offset. The optimizer includes a 1.05 duration margin
-based on the preceding pole estimate and rechecks the accepted response. A successful pole fit alone is insufficient.
-Compare accepted duration, error, total steps and end poles using the same reference definition; the original
-square-filter data cannot verify the newer single-pole path's 0.44 step fraction.
+based on the preceding pole estimate and rechecks the accepted response.
+Compare accepted duration, error, total steps and end poles using the same reference definition.
 
 ## Single-pole path with changing loss
 
-The original single-pole implementation is now supplied as `a5_run.py`, `a5_worker.py` and the `a5b_*` modules.
+The single-pole implementation is in `a5_run.py`, `a5_worker.py` and the `a5b_*` modules.
 Use `--scene round23`; the default `round28` selects the earlier square-filter study.
 It differentiates sixteen insert permittivities and the loss parameter, using the supplied initial design
 `sim/single_pole/inputs/frozen.json`. The rule selects simulation time from the identified pole.
@@ -81,14 +79,13 @@ python sim/n6_stop_rule/a5_run.py --scene round23 --mode MODE --root runs/rule-s
 
 `CPU_PYTHON` is the separate CPU environment's Python executable; `MEMORY_GIB` describes actual allocated memory.
 Run `smoke` (32 GiB), `plumb` (32 GiB), `step0` (96 GiB), then `R0` (96 GiB).
-The continuation modes `R`, `L`, `F` require the memory computed from `step0/step0.json`, not an arbitrary smaller limit.
+The continuation modes `R`, `L`, `F` require the memory computed from `step0/step0.json`.
 Run `a5_read.py --scene round23 --root runs/rule-single --out runs/rule-single/read` afterward.
 Use `data/rule/R.csv`, `L.csv` and `F.csv` for the changing-loss paths. The earlier comparison is `square.csv`.
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -120,7 +117,7 @@ python tools/run_study.py --list 25
 python tools/run_study.py 25
 ```
 
-This stage uses rfx b56d5a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 88 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (native1, native2, native3, depths). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx b56d5a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 88 GiB of host memory. Prerequisites run first in their own environments (native1, native2, native3, depths). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `n6_replay.py` → `reduce_study.py`.
 
@@ -135,7 +132,7 @@ python tools/run_study.py --list 26
 python tools/run_study.py 26
 ```
 
-This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 96 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (11). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 96 GiB of host memory. Prerequisites run first in their own environments (11). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `n6_partb.py` → `a5_run.py` → `a5_read.py`.
 

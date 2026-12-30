@@ -18,8 +18,7 @@ python tables/pencil_values.py
 python tables/text_values.py
 ```
 
-Run from the repository root. These commands write standard output only. The pencil check compares all six corrected
-cells with the numerical transcription (including 0.326 % at 25 ns) and fails on a discrepancy.
+Run from the repository root. These commands write standard output only. The pencil check compares six cells with their stored values.
 
 The numerical stages are: acquire cavity samples and tangents; identify the long-reference pole and DFT; vary the
 identification setting on each retained prefix; compare the fitted and pencil derivatives; independently perturb the
@@ -32,8 +31,8 @@ python sim/cavity_rfx/h_run.py --boards 1 2 --out runs/cavity --product-max-tau 
 For the robustness analysis, `n3_arms.py --phase comparator` runs the nominal comparison;
 `--phase arms` runs one-setting changes and noise seeds; `--phase reference` re-identifies the long reference.
 The input is the prepared robustness directory, not the H-table JSON. Use `runs/cavity/board_2` from the acquisition above: it contains `plan.json`, `reference.npz`,
-`record_275777.npz` and `bins_hz.txt`. These are written by `h_run.py`; there is no additional synthetic manifest.
-The stored comparator is now supplied beside `n3_arms.py`. `direct_reference.npz` is written by that analysis.
+`record_275777.npz` and `bins_hz.txt`. These are written by `h_run.py`.
+The stored comparator is beside `n3_arms.py`. `direct_reference.npz` is written by that analysis.
 The additional supervised process requires measured memory receipts; it is distinct from the direct sweep.
 `n3_rung.py` performs individual settings and lengths and additionally requires the original memory-planning and
 comparison JSONs. `n3_reference.py` performs the reference identification in a separate process.
@@ -64,7 +63,7 @@ The comparator must pass before varied settings are run. The direct runner creat
 `n3_analyse.py` reduces the supervised per-simulation-time results; it needs `--comparison-node` to name the
 machine whose cross-machine comparison is required, and its `--stored`, `--per-rung`, `--nodes`, `--out` paths.
 `n3_long_prediction.py` is the original memory planner; its five relocated path-prefix arguments and
-`--n3-memory-probe-record` identify actual measured receipts, not estimated successful runs.
+`--n3-memory-probe-record` name the measured memory records.
 `n3_memory_probe.py` supplies the original measurement stage. It accepts `--data` (the board-2 acquisition),
 `--results` (the direct robustness outputs), `--steps 27578` or `55156`, `--out` (one measurement directory),
 and `--analysis-revision` (the clean companion revision). It runs on Linux, reads N9_IDENT_PYTHONPATH,
@@ -80,18 +79,17 @@ The finite-difference check does not reuse eigenvalue-array indices after a new 
 Each retained nominal eigenvalue has an open disk whose radius is limited by the distances to the other nominal
 eigenvalues; `n11_rn.match_disks` requires exactly one finite nonzero perturbed eigenvalue in each disk.
 It also requires the real part of the perturbed-to-nominal eigenvalue ratio to exceed 0.5. No candidate or more than
-one candidate causes the comparison to be marked not formed. An ambiguous pairing is never resolved by array order.
+one candidate causes the comparison to be marked not formed.
 
 The full re-identification comparison in `n11_routes.perturbed_step` additionally checks the retained pole count.
 When it changes between nominal, plus and minus records, that central difference is undefined for the derivative
-comparison. This is distinct from the nearest-partner lists in `pf_primal_diag.py`, which are diagnostics, allow
-reuse and do not establish a differentiable pairing. Keep the nominal model order and selected poles fixed when
+comparison. The nearest-partner lists in `pf_primal_diag.py` are diagnostics. Keep the nominal model order and selected poles fixed when
 evaluating the derivative. The fitted-model derivative with probes does not differentiate an eigenvalue call.
 
 ## Inputs to the analysis
 
 Every path below is relative to the working directory of its command.
-The two predecessor folders must remain present because these scripts import their functions.
+The scripts import functions from [round35_extrapfd](../round35_extrapfd/README.md) and [round36_pencilad](../round36_pencilad/README.md).
 
 | Argument | Meaning | Source | Example |
 |---|---|---|---|
@@ -128,7 +126,7 @@ Use `--only 16` if study 1 has already acquired the records.
 
 On a host where one process may use about 200 GiB, set `N3_MEMORY=plain` to run the long fits in memory, as the published fits were run: one 137,889-step fixed-threshold fit reached 188 GiB by itself. Then neither libmemtier nor the scratch file is used.
 
-The disk-backed route has not yet completed a fit. Its first run (Linux, memkind 1.14.0, cgroup limit 64 GiB) ended with a segmentation fault in the first long fit, before any output, and the cause is not yet known. The December 2026 rerun ran with `N3_MEMORY=plain` under a 200 GiB limit; its long fits peaked at 189 GiB.
+Prefer `N3_MEMORY=plain` where the memory allows: the December 2026 rerun used it under a 200 GiB limit, with a peak of 189 GiB. The disk-backed route is experimental; its first long fit ended with a segmentation fault (memkind 1.14.0, 64 GiB limit).
 
 ```sh
 python tools/run_study.py --list 16
@@ -136,7 +134,7 @@ python tools/run_study.py 16
 ```
 
 The estimated per-process peak is **about 56 GiB** in a 56 GiB scope. Budget 64 GiB for the
-analysis. This is a planning estimate for the split run, not a measured peak. The comparator
+analysis.  The comparator
 previously used 10.9 GiB, settings and short noisy fits reached 43.4 GiB, and the matched
 thresholds were projected below 25 GiB from the shorter fits. For the separate reference
 worker the identification estimate is about 54 GiB for the full-band window from 2 to 3.2
@@ -147,7 +145,7 @@ the retained rank. In the second fit the 103,417 samples and five channels requi
 15 GiB per complex128 derivative array at 2,000 poles. The projection, QR factors and
 derivative temporaries coexist. Splitting the arms alone leaves those arrays in memory.
 The long workers use the same operations on file-backed allocations so Linux can reclaim
-pages under the memory limit. No samples, poles, seeds or witness fits are dropped.
+pages under the memory limit.
 
 Use `python tools/run_study.py --list 16` to see the commands. Each `--phase pieces --group`
 invocation runs one arm per child. In the fixed group the first nine lengths and the longest
@@ -167,14 +165,14 @@ Study 16 was rerun on CPU from a clean clone on 2026-12-17. Against the distribu
 
 ### Section VI-D, port signals and field probes
 
-Generate nominal and perturbed comparisons on board 2. Use the original predecessor CSVs for the reference gates. Recompute six records and the perturbation series, then select judged cells from the readings. Use the paired pencil derivative for the paper.
+Compare the nominal and perturbed responses on board 2, recompute six records and the perturbation series, and select the cells from the readings. The paper uses the paired pencil derivative.
 
 ```sh
 python tools/run_study.py --list 17
 python tools/run_study.py 17
 ```
 
-This stage uses rfx f5271a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 192 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (16, depths). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx f5271a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 192 GiB of host memory. Prerequisites run first in their own environments (16, depths). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `n11_rn.py` → `n11_fd_check.py` → `n11_study.py` → `n11_readings.py` → `reduce_study.py`.
 
@@ -190,7 +188,7 @@ Section VI-D compares the frozen derivative with the derivative obtained by rest
 Study 34 runs `n11_restored_term.py` at the weakest port coupling (0.5 mm wire,
 loaded Q of 5025) with the port voltage and current only, for the six simulation times from 12.5 ns.
 It reads the port samples of the coupling study and the poles and reference that study 17 stored for each time.
-It stops if the first term alone does not give the error stored by study 17 within 0.1 % of its value.
+It first checks that the first term alone gives the error stored by study 17 within 0.1 %.
 
 ```sh
 python tools/run_study.py --list 34

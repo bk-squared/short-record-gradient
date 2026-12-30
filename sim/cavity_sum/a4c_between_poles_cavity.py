@@ -234,7 +234,7 @@ def analyse(y, dy, config, out):
     """Run C0, reference, C1, floor and readings through the production entry.
 
     A C0 failure writes only the check report. Raw readings precede control
-    gating; no finite-record result changes any manuscript claim.
+    gating.
     """
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)

@@ -315,7 +315,7 @@ def curve_data(row, duration, baseline):
 
 
 def main():
-    """Run both gates before finite searches and serialize factual JSON, with no verdicts."""
+    """Run both gates before finite searches and write the JSON."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'n4c_chebyshev.json')
     parser.add_argument('--chunk-rows', type=int, default=64)

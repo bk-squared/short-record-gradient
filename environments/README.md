@@ -10,9 +10,27 @@ openEMS and the GPU driver are installed separately.
 | Meep | [meep.yml](meep.yml) | Meep 1.34.0, Python 3.11, NumPy 1.26.4, SciPy 1.11.4 |
 | openEMS | [openems.md](openems.md) | openEMS 0.37.0, CSXCAD 0.7.0, tutorial checkout |
 
-The files list the versions recorded with the runs. The GPU driver version and the versions of SciencePlots and of the Python
-packages in the openEMS runs were not recorded, nor were the processor and GPU models of the original runs.
+The files list the versions recorded with the runs. The runs did not record the versions of the GPU driver and SciencePlots,
+of SciPy and Matplotlib with rfx, and of the Python packages with openEMS.
+
+## Hardware
+
+Most rfx simulations ran on NVIDIA GPUs. Those of study 29 and all Meep and openEMS simulations ran on CPUs.
+The records name these GPUs:
+
+| Study | GPU |
+|---|---|
+| 1, loaded Q of 2607 | GeForce RTX 4090 |
+| 10, 0.5 mm mesh | GeForce RTX 4090 |
+| 10, 0.25 mm mesh | GeForce RTX 4090 and RTX 3090 |
+| 10, 0.167 mm mesh | RTX A6000 |
+| 12, 26, depths | RTX A6000 |
+| 20 and higher, 0.25 and 0.125 mm meshes | RTX A6000 |
+| Reruns of December 2026 | RTX A6000 and H200 |
+
 The [reproduction guide](../REPRODUCE.md#3-studies) gives the time and memory of each study.
+
+## Installation
 
 For plotting, install with `python -m pip install -r environments/plotting.txt`.
 For Meep, use `micromamba create -f environments/meep.yml` and activate `short-record-meep`.

@@ -3,11 +3,10 @@
 Section VIII-B compares TM110 on 0.5,0.25,0.125 mm cells and TM210/TM120 on 0.5,0.25 mm cells.
 Their measured-to-estimated error ranges are 0.998–1.004 and 0.997–1.006, respectively.
 The distributed summaries are `data/n9_three_mesh/fig_n9_three_mesh_tm110.json` and
-`fig_n9_step3_two_mesh.json`. The smallest higher-mode mesh is not part of the reported comparison.
+`fig_n9_step3_two_mesh.json`.
 
 Acquisition uses rfx `fdcbad7`, JAX 0.10.2 and float32 on a GPU. Identification uses a separate CPU float64
 rfx `b56d5abaa7`, NumPy 2.4.6 and SciPy. See [the rfx environments](../../environments/rfx.md).
-The finest field and tangent arrays are substantially larger than the original 0.5 mm acquisition.
 
 A local acquisition command, from the repository root, is:
 
@@ -22,14 +21,12 @@ python sim/n9_three_mesh/n9_run.py --dx-mm 0.5 --out runs/mesh-0.5 --n9-run-revi
 
 `ACC_SOURCE_SHA` names the copied scene implementation: on a clean public clone it is the companion revision,
 not an additional solver revision. Repeat with `--dx-mm 0.25` and `0.125` and distinct output folders.
-The script records mesh metadata, reference samples and the ln-epsilon tangent. `--build-only` only builds the mesh;
-`--smoke` shortens the response and does not produce the paper comparison.
+The script records mesh metadata, reference samples and the ln-epsilon tangent. `--build-only` only builds the mesh; `--smoke` shortens the response to test the setup.
 
 `n9_analyse.py` then identifies poles in a separate interpreter selected by `N9_IDENT_PYTHONPATH`,
 checks the reference and reduces the time sweep with the supplied channel floors. The higher-mode extra-probe analysis remains separate.
 
 `diag_rank/` diagnoses the rank/noise limit. `noport/` removes port loading and reads field-update coefficients.
-Those are distinct studies, not interchangeable ways to regenerate the summary.
 
 | Argument | Meaning | Source | Example |
 |---|---|---|---|
@@ -59,8 +56,7 @@ reference duration and floor rules; compare ratios at the printed three-decimal 
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -84,7 +80,7 @@ python tools/run_study.py --list 20
 python tools/run_study.py 20
 ```
 
-This stage uses rfx fdcbad7 on CPU, rfx fdcbad7 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 192 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (1). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx fdcbad7 on CPU, rfx fdcbad7 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 192 GiB of host memory. Prerequisites run first in their own environments (1). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `n9_analyse.py` → `n9_run.py` → `fig_three_mesh.py` → `reduce_study.py`.
 
@@ -99,7 +95,7 @@ python tools/run_study.py --list higher
 python tools/run_study.py higher
 ```
 
-This stage uses rfx b56d5a on CPU, rfx fdcbad7 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 192 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (20, 2). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx b56d5a on CPU, rfx fdcbad7 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 192 GiB of host memory. Prerequisites run first in their own environments (20, 2). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `centre2_step3.py` → `fig_step3_two_mesh.py` → `n9_run.py` → `reduce_study.py`.
 

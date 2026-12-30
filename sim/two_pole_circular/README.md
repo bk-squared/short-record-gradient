@@ -2,8 +2,7 @@
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -66,7 +65,7 @@ python tools/run_study.py --list 13
 python tools/run_study.py 13
 ```
 
-This stage uses rfx 4c7bbf2 on GPU, openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, Meep 1.34.0 on CPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses rfx 4c7bbf2 on GPU, openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, Meep 1.34.0 on CPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `r32_rfx.py` → `r32_openems.py` → `r32_meep.py` → `r32_meep_scan_forms.py` → `r32_tables.py` → `round38_reread.py` → `round38_optimum.py` → `reduce_study.py`.
 

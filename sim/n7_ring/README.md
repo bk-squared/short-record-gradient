@@ -1,10 +1,9 @@
 # Ring resonator field sensitivity
 
-Appendix B tests a point-field sensitivity in a Meep ring example. It is not a through-port S-parameter
-measurement. The narrowband mode quoted in the text has Q 1682 and agreement within 1.4 % over one to five decay times.
+Appendix B tests a point-field sensitivity in a Meep ring example.  The narrowband mode quoted in the text has Q 1682 and agreement within 1.4 % over one to five decay times.
 The distributed `data/n7_ring/curves.csv` includes all three tutorial modes, including Q 1682.
 For that mode, Q = pi frequency T / alphaT and the largest error-to-estimate departure at one to five decay times
-is 1.3334 %, within the stated bound of 1.4 %. `tables/text_values.py` recomputes both from the measured columns.
+is 1.3334 %. `tables/text_values.py` recomputes both from the measured columns.
 The composite response in `data/n7_ring/composite/` is a separate geometry.
 
 Use Meep 1.34.0 and NumPy 1.26.4 in [the Meep environment](../../environments/meep.yml).
@@ -26,7 +25,7 @@ The first command compares three tutorial mode frequencies to within 5e-4 and Q 
 `reproduction.json` with a 16-decay-time reference duration. The second writes native `record.npz`,
 `metadata.json` and a `nominal.json` pointer. `N7_SOURCE_COMMIT` is the public companion revision; `JOB_ID` only
 names the local result. `--p` is ln-epsilon perturbation of the ring dielectric, not a source perturbation.
-The documented original nominal study uses epsilon_r=11.56, inner/outer radii 1/2, a 16 x 16 cell,
+The nominal study uses epsilon_r=11.56, inner/outer radii 1/2, a 16 x 16 cell,
 PML thickness 2, resolution 10 and an Ez point monitor at (1.1,0), set in `n7_meep.py`.
 The Gaussian source has center 0.15 and fwidth 0.1 in Meep units.
 
@@ -56,8 +55,7 @@ python sim/n7_ring/n7_analyse.py runs/ring
 ```
 
 The comparison checks reference length and two-window pole stability before emitting curves.
-If it refuses the reference length, preserve that output and follow the explicit second-pass policy rather than treating
-an incomplete reference as valid. The raw arrays are excluded; the acquisition scripts regenerate them.
+The raw arrays are excluded; the acquisition scripts regenerate them.
 
 | Argument | Meaning | Source | Example |
 |---|---|---|---|
@@ -78,7 +76,7 @@ an incomplete reference as valid. The raw arrays are excluded; the acquisition s
 `--fcen` the pulse center (default 0.13), and `--bus-only` removes the ring for normalization.
 `n7b_calibrate.py` then compares point-field and modal responses. This is a separate geometry from the tutorial.
 The analysis scripts read `N7_RFX_COMMIT` and `N7_SOURCE_COMMIT` for provenance and `JOB_ID=local` for output naming.
-Use the pinned public identification source in the CPU environment. A revision string records provenance; it does not select or install that source.
+Use the pinned public identification source in the CPU environment.
 
 ## Run from a clean clone
 
@@ -93,7 +91,7 @@ python tools/run_study.py --list ring
 python tools/run_study.py ring
 ```
 
-This stage uses Meep 1.34.0 on CPU, rfx b56d5a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses Meep 1.34.0 on CPU, rfx b56d5a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `n7_meep.py` → `n7_analyse.py` → `reduce_study.py`.
 

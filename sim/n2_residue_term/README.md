@@ -6,7 +6,7 @@ Use rfx `7ae9716`/JAX 0.10.2/NumPy 2.4.6 for the patch; openEMS 0.37.0/CSXCAD 0.
 
 The order is: acquire the patch reference and tangent (rfx) or nominal and perturbed tutorial responses (openEMS), identify the pole and excitation peak, then reduce the raw and delayed-start error ratios.
 `n2_rfx_patch.py` and `n2_openems_patch.py` perform the acquisitions; `n2_analyse.py` reduces both and the Meep timing rows.
-They read original comparison and tutorial metadata through N2_ROOT and N2_COMMON. The native comparison trees are produced by those acquisitions. The small tutorial comparison and law inputs are supplied; the exact fitted-derivative module is prepared from an existing public rfx file below.
+They read original comparison and tutorial metadata through N2_ROOT and N2_COMMON. The native comparison trees are produced by those acquisitions. The small tutorial comparison and law inputs are supplied; the fitted-derivative module is prepared from a public rfx file as shown below.
 The reduced Meep timing rows and openEMS minima can be checked without a solver:
 
 ```sh
@@ -29,9 +29,9 @@ Run from the repository root. This writes standard output only.
 | `--root`, `--n2-stopstep-input-1` | Original openEMS stop study with native records | `n2_openems_patch.py` | `runs/residue-openems` |
 | `--n2-stopstep-input-2` | New equal-cutoff reduction directory | Current command | `runs/residue-stopstep` |
 
-## Comparison and limitations
+## Comparing a rerun
 
-The numerical records are `data/n2_residue_term/meep_rows.json`, `openems/law_at_dips.csv` and `openems/stopstep/stopstep.csv`. Compare the measured error divided by the delayed-start prediction, not the original single-mode prediction. The Meep alpha t_peak values 0.0175,0.0524,0.1745 are checked in `tables/text_values.py`.
+The numerical records are `data/n2_residue_term/meep_rows.json`, `openems/law_at_dips.csv` and `openems/stopstep/stopstep.csv`. Compare the measured error divided by the delayed-start prediction. The Meep alpha t_peak values 0.0175,0.0524,0.1745 are checked in `tables/text_values.py`.
 
 The runner sets N2_ROOT, N2_COMMON and N2_ACQUISITION and stages the comparison files before acquisition.
 
@@ -39,8 +39,7 @@ The retained CPU analysis specification requests 8 cores, 16 GiB RAM, 2 GiB scra
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -112,7 +111,7 @@ python tools/run_study.py --list 23
 python tools/run_study.py 23
 ```
 
-This stage uses NumPy, SciPy and the plotting environment on CPU, rfx 7ae9716 on GPU, openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, rfx b56d5a on CPU, rfx 7ae9716 on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses NumPy, SciPy and the plotting environment on CPU, rfx 7ae9716 on GPU, openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, rfx b56d5a on CPU, rfx 7ae9716 on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `prepare.py` → `n2_rfx_patch.py` → `n2_openems_patch.py` → `n2_analyse.py` → `n2_stopstep.py` → `n2_route_d.py` → `reduce_study.py`.
 

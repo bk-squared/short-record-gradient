@@ -12,7 +12,6 @@ Hand-ported checks: finite/nonzero fields, passive material, late point-monitor
 energy <1e-8 peak in the default-decay reference, resolution shift <0.5%.
 Not ported: rfx realized-wall probes, Yee-stagger and wire DFT identity, CFL,
 mesh-quality, material-dispatch, reciprocity/power-budget and AD-memory checks.
-No truncated-time OptimizationProblem runs, ladder comparisons or verdicts.
 """
 
 import sys as _public_sys

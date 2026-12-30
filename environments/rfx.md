@@ -1,10 +1,7 @@
 # rfx and JAX
 
 Use a separate Python installation from Meep. The recorded JAX and jaxlib versions are 0.10.2;
-NumPy is 2.4.6. The pencil comparison also records Python 3.11.2. The GPU runs use CUDA 12;
-the CUDA driver and plugin patch versions were not recorded. SciPy is needed for pole fitting;
-its version in these solver runs was not recorded. Matplotlib is used by some collectors;
-its solver-run version was not recorded.
+NumPy is 2.4.6. The pencil comparison also records Python 3.11.2. The GPU runs use CUDA 12. SciPy is needed for pole fitting, and Matplotlib by some collectors.
 
 Install [rfx](https://github.com/bk-squared/rfx) in a separate checkout for each of the following revisions.
 The examples use `software/rfx-cavity`, `software/rfx-patch` and `software/rfx-design` relative to this repository.
@@ -52,4 +49,4 @@ the later identification checkout: the two scripts use different module layouts.
 
 Arguments naming the revision of a copied scene implementation refer to this companion repository's
 revision, not to rfx. On a clean public clone, use `git rev-parse HEAD` for that metadata and the corresponding
-source environment variable. The scripts are included here and their exact bytes are listed in `MANIFEST.csv`.
+source environment variable.

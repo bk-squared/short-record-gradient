@@ -4,7 +4,7 @@
 Its numerical files are `data/round35_extrapfd/arm_m_check.csv` and `arm_x.csv`.
 See `data/coupling/n11_cells.csv` for Fig. 7 and [study 38](../extrapolation_dense/README.md) for Section VI-D.
 
-The intended calculation identifies poles independently on responses perturbed along the recorded tangent,
+The calculation identifies poles independently on responses perturbed along the recorded tangent,
 then differentiates the completed response by central differences at h=1e-2 through 1e-6.
 It needs CPU JAX 0.10.2, NumPy 2.4.6, SciPy and the shared diagnosis module; the required rfx revision is `f5271ac350`.
 
@@ -17,12 +17,11 @@ It needs CPU JAX 0.10.2, NumPy 2.4.6, SciPy and the shared diagnosis module; the
 
 The shared diagnosis module is verified before fitting.
 The script itself selects CPU float64 and one BLAS thread. A rerun should compare the central differences only
-where the retained pole counts agree; a model-order jump is reported as undefined, not as a successful derivative check.
+where the retained pole counts agree; where the count changes, the difference is reported as undefined.
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -41,7 +40,7 @@ python tools/run_study.py --list fd
 python tools/run_study.py fd
 ```
 
-This stage uses rfx f5271a on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (18). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx f5271a on CPU. Allow 32 GiB of host memory. Prerequisites run first in their own environments (18). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `extrap_fd.py`.
 

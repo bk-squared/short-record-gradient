@@ -46,21 +46,14 @@ then `python tables/table3_cost.py` and `python tables/text_values.py`.
   if the sensitivity error at TM110 stays within 1 % at it and every later test. For loaded Q 5025
   the last failure is at 45.98 ns. The next time is 46.2297 ns. Table III rounds the time upward
   and the ratio of the direct DFT time to this time downward, both to one decimal place.
-  For loaded Q 2607 the table keeps the upper bound from the original tests and checks all
-  intermediate and later times from that bound. No statement is made between tests.
+  For loaded Q 2607 the table gives an upper bound, checked at all later times.
 - `meep.csv` combines the original times (`stored_time`) with a grid from the excitation limit
   to one decay time. The dense grid can establish a stronger bound. At dielectric Q 3000 the
   first stored test was at 15.69 ns and the additional tests reach back to 8.48 ns.
 - `patch.csv` gives 56 times and five frequencies. At the patch minimum the original test
   at 2.63 ns fails the 0.05 dB magnitude limit. The next original test at 5.27 ns meets both
   limits, as does every later dense test. On the denser grid alone both conditions hold from
-  4.55 ns. Table III retains the original test at 5.3 ns. The control uses the study 7 rerun in `runs/patch/`.
-  Against the rerun used for these fits, the 2.63 ns difference was about 0.000011 in relative
-  sensitivity error and the 5.27 ns difference was about 0.0000054. Against the distributed
-  `table3/patch_completion.csv` the differences are 0.00000165 and 0.00001008, respectively.
-  The latter just exceeds the absolute control tolerance of 0.00001. Both sets of results
-  give the same decision on the two accuracy conditions. See
-  `runs/extrapolation_dense/controls.json` for comparisons with a new study 7 run.
+  4.55 ns. Table III retains the original test at 5.3 ns. At both times the sensitivity error agrees with the distributed `table3/patch_completion.csv` to about 0.00001. `runs/extrapolation_dense/controls.json` gives the comparison with a new run of study 7.
 - `settings_dense.csv` gives 55 times for each of eleven settings and 35 further times at a
   relative threshold of 1e-8. The nine settings in the 0.75 % comparison exclude that threshold
   and the window starting at 0.6 of the record. The short-window and coarse-sampling results

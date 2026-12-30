@@ -13,7 +13,7 @@ python tools/run_study.py --list 27
 python tools/run_study.py 27
 ```
 
-This stage uses rfx b56d5a on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (ring). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx b56d5a on CPU. Allow 32 GiB of host memory. Prerequisites run first in their own environments (ring). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `a4_between_poles.py`.
 

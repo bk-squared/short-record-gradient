@@ -37,7 +37,7 @@ def departure_extrema(rows):
 
 
 def fine_measurements(measure, nominal, alpha, reference, stored):
-    """Call the existing measure at each requested time; assign no verdict."""
+    """Call the existing measure at each requested time."""
     if alpha is None:
         raise ValueError('case 5 identification did not supply alpha')
     windows = []

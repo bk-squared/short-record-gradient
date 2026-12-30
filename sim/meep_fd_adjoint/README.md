@@ -5,8 +5,8 @@ At five decay times the reported errors are 1.4 % and 4.1 %, respectively; their
 The nominal dielectric Q 1000 calculation is the shortest complete comparison in this folder.
 
 Use [the Meep environment](../../environments/meep.yml): Meep 1.34.0, NumPy 1.26.4, SciPy 1.11.4,
-Autograd, h5py and Matplotlib. Unrecorded dependency versions are described in [the environment notes](../../environments/README.md).
-The original allocation was 8 CPU cores, 16 GiB RAM and 20 GiB scratch. The allocation had a four-hour limit, which is not a measured runtime.
+Autograd, h5py and Matplotlib.
+The original run used 8 CPU cores, 16 GiB RAM and 20 GiB scratch.
 The distributed ladder contains per-duration times; for example the Q 1000, one-decay-time calculation took 15.38 s.
 
 Run from the repository root, with the Meep environment active:
@@ -19,7 +19,7 @@ export NUMEXPR_NUM_THREADS=1
 python sim/meep_fd_adjoint/meep_fdadjoint.py --out runs/meep-adjoint --parallel 8 --boards q1000
 ```
 
-No scheduler variables are read. The script creates the output directory. It first identifies the cavity mode, selects a
+ The script creates the output directory. It first identifies the cavity mode, selects a
 finite-difference step from the pole displacement, checks a longer reference and a smaller step, and then runs the nine
 durations from one to eight decay times. For all lossless and lossy examples use
 `--boards q1000,q3000,L1,L2`; the L2 case can report that no passive pole was found, as the distributed result does.
@@ -37,9 +37,9 @@ The command writes `run_meta.json`, `bars.json`, `ladder.csv`, reference JSON fi
 `ladder.csv` corresponds to the q1000 rows of `data/meep_fd_adjoint_ladder.csv`, and `bars.json` to
 `data/meep_fd_adjoint_bars.json`. Compare `eps_adj` and `eps_fd` at `tau_multiple=5`, and
 `boards.q1000.G0.adjoint_vs_fd_full_record`. The stored result uses the actual forward and adjoint
-source centers (`t_f`, `t_a`) as well as the nominal duration; do not replace those with equal source times.
+source centers (`t_f`, `t_a`) as well as the nominal duration.
 An independent rerun should reproduce the reported 1.4 % and 4.1 % at one decimal percent and the full-run agreement below 1e-4.
-The per-duration acceptance tests are also written to `bars.json`. Bitwise identity is not expected across native builds.
+The per-duration acceptance tests are also written to `bars.json`.
 
 The parameters are set in `meep_fdadjoint.py`:
 
@@ -56,8 +56,7 @@ The parameters are set in `meep_fdadjoint.py`:
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -97,7 +96,7 @@ python tools/run_study.py --list 4
 python tools/run_study.py 4
 ```
 
-This stage uses Meep 1.34.0 on CPU. Allow 16 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses Meep 1.34.0 on CPU. Allow 16 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `meep_fdadjoint.py`.
 

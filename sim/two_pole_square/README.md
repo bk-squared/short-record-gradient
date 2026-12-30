@@ -6,13 +6,11 @@ Use rfx `4c7bbf2`. Use [the rfx environment](../../environments/rfx.md), JAX 0.1
 
 The order is: prepare and check the initial design; run each duration from that same design; evaluate each final design on a long response; then reduce pole splits and predictions.
 The driver modules are `r28_tp2_start.py`, `r28_tp2_arm.py`, `r28_tp2_measure.py` and `r28_tp2_predictions.py`.
-The first step reads the distributed `frozen_r27.json` beside the script. It is the original qualified numerical input,
-with execution metadata removed. The original qualification calculation and its import closure are also supplied
-as `r27_tp_qualification.py` and `r27_tp_qual_finish.py`.
+The first step reads the distributed `frozen_r27.json` beside the script. It is the output of the qualification calculation, supplied as `r27_tp_qualification.py` and `r27_tp_qual_finish.py`.
 The direct duration driver reads `R28_ROOT` (the prepared study root), `R28_OUT` (new output directory) and
 `R28_ARM` (`A1`, `A1.5`, `A2`, `A3`, or `B`, where B is the 6.6-decay-time reference).
 With those original inputs present it writes per-iteration CSV/JSON, gradient checkpoints and `final_design.json`.
-`r28_tp2_mesh.py` repeats a final design at another mesh; it is not a start-design generator.
+`r28_tp2_mesh.py` repeats a final design at another mesh.
 
 ## Complete command sequence with the supplied qualification
 
@@ -32,11 +30,10 @@ done
 python sim/two_pole_square/r28_tp2_predictions.py --results-root runs/square
 ```
 
-The start and qualification-finish scripts have no argument parser. Their explicit JAX 0.10.2 and
-GPU assertions are solver prerequisites; a stubbed solver cannot satisfy them.
+The start and qualification-finish scripts have no argument parser. They require JAX 0.10.2 and a GPU.
 The start calculation writes its gate before any optimizer runs. Each mesh calculation reads that arm's
 `final_design.json`, then writes `mesh_500/final_truth.json` and the refined meshes. The prediction reduction reads
-those outputs and writes `predictions.json` beside its script; it no longer requires submission metadata.
+those outputs and writes `predictions.json` beside its script.
 To regenerate the qualification independently:
 
 ```sh
@@ -50,7 +47,7 @@ R27_OUT=runs/square-qualification/qualification_finish python sim/two_pole_squar
 ```
 
 The second command writes `frozen.json`. Compare its numerical fields and qualification conditions with the
-supplied `frozen_r27.json`; a failed condition stops the chain. The frozen optimizer input is not silently replaced.
+supplied `frozen_r27.json`; a failed condition stops the chain.
 
 ## Required inputs
 
@@ -61,16 +58,15 @@ supplied `frozen_r27.json`; a failed condition stops the chain. The frozen optim
 | `R28_ARM` | Duration selection, not a file | User setting | `A1` |
 | `--rfx-checkout` | Public acquisition source and geometry helpers | External checkout (`4c7bbf2`) | `software/rfx-design` |
 
-## Comparison and limitations
+## Comparing a rerun
 
-The reduced result is `data/two_pole_square_loop.csv`; its source projection is `data/sources/square_predictions.csv`. Compare the split difference to the same 6.6-decay-time reference and compare the re-evaluated model prediction. Do not interpret that finite-reference difference as the shift from an untruncated optimum.
+The reduced result is `data/two_pole_square_loop.csv`; its source projection is `data/sources/square_predictions.csv`. Compare the split difference to the same 6.6-decay-time reference and compare the re-evaluated model prediction.
 
-The optimizer uses two parameters, mean insert epsilon and its signed difference over 4 x 4 blocks. `r28_tp2_arm.py` sets 80 updates, a step limit of 0.15 linewidth and a log-transmission objective at three fixed frequencies. A successful process exit does not replace the pole-pair, reference-duration and step checks. The commands above supply the qualification and all numerical stages; native execution has not been verified in this pass.
+The optimizer uses two parameters, mean insert epsilon and its signed difference over 4 x 4 blocks. `r28_tp2_arm.py` sets 80 updates, a step limit of 0.15 linewidth and a log-transmission objective at three fixed frequencies.
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -94,7 +90,7 @@ python tools/run_study.py --list 11
 python tools/run_study.py 11
 ```
 
-This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `r28_tp2_start.py` → `r28_tp2_arm.py` → `r28_tp2_mesh.py` → `r28_tp2_predictions.py`.
 

@@ -26,7 +26,7 @@ run `python tools/run_study.py --only 37`. The mesh names are `0p5`, `0p25` and 
    the seven times with `data/supplementary/single_pole_meshes/<mesh>/readout.csv` and `fit.csv`. It evaluates the shift from 1 to 6.6
    decay times. The three- and five-point quadratic fits each use their own full-record maximum as reference.
 3. `cause.py` uses the same records on a CPU. For each design and frequency it fits S21 with a constant
-   plus the TM110 term. This comparison alone does not establish why the shift grows with refinement.
+   plus the TM110 term.
 
 ## Read the results
 

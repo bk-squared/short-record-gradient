@@ -36,7 +36,7 @@ largest difference between the sensitivity of S21 to `R1` and `S11 S21/(2 R1)`.
 | `FREQUENCIES` | 401 points from -1 to 1 | [`filter_table.py`](filter_table.py) |
 | `DECAY_TIMES` | 1 to 16, steps of 0.2 below 6.6 and 0.1 above 6.8, with 6.64 | [`filter_table.py`](filter_table.py) |
 
-Losses, transmission zeros and couplings between nonadjacent resonators are not included.
+The model is lossless, with couplings between adjacent resonators only.
 
 ## Run from a clean clone
 

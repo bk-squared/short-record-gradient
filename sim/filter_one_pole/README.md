@@ -2,8 +2,7 @@
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -34,7 +33,7 @@ python tools/run_study.py --list 8
 python tools/run_study.py 8
 ```
 
-This stage uses rfx 4c7bbf2 on GPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses rfx 4c7bbf2 on GPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 The Section VII-A optimization uses `r23_dl1.py`. For Section IV-C, study 8 also runs
 `r21_dl1.py --detuning` with the cavity GPU environment (rfx `fdcbad7`). This earlier arm A
@@ -55,7 +54,7 @@ python tools/run_study.py --list 9
 python tools/run_study.py 9
 ```
 
-This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses rfx 4c7bbf2 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `onepole_scan.py` → `reduce_study.py`.
 

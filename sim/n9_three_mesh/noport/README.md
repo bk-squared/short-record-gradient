@@ -1,6 +1,6 @@
 # Cavity without port loading
 
-This auxiliary calculation separates dielectric loss and wire-port loading in the mesh comparison of Section VIII-B.
+This calculation separates dielectric loss and wire-port loading in the mesh comparison of Section VIII-B.
 `noport_run.py` acquires the field response, reads the realized loss coefficients, and identifies its pole.
 The parent [mesh instructions](../README.md) describe the geometry and comparison.
 Use float32 rfx `fdcbad7` for acquisition and CPU float64 rfx `b56d5abaa7` for identification, with JAX 0.10.2,
@@ -17,9 +17,9 @@ NumPy 2.4.6 and SciPy.
 
 Set `RFX_SOURCE_SHA` to the acquisition revision and `ACC_SOURCE_SHA` to the clean companion revision;
 set `JAX_ENABLE_X64=false` for acquisition and true in the separate CPU identification interpreter.
-The exact original record preparation for the complete no-port comparison is not established as a local command chain.
+
 The retained realized-coefficient outputs are `data/n9_three_mesh/noport/dx{0.5,0.25,0.125}/coeff.json`.
-Compare coefficient bits and realized loss rates, not the nominal dielectric-Q input alone.
+Compare coefficient bits and realized loss rates.
 
 ## Native acquisition and identification
 
@@ -53,9 +53,7 @@ The identification helper also consumes `--n9-analyse-revision-1` (rfx `b56d5aba
 uses `N9_IDENT_PYTHONPATH`; it does not import the acquisition package. The noise-study
 input of `n9_analyse.py` is required only for that separate study, not for no-port identification.
 
-Repeat acquisition and identification at 0.25 mm with separate outputs. The summary reads the three record windows and the nested check. The full-band window from 0.625 to 2.5 predicted decay times only lists other passive poles between 5 and 11 GHz. Its planned pencil needs 116.7 GB at 0.5 mm and 118.8 GB at 0.25 mm, above the script's 100 GiB identification limit, so `R2.5_fullband.json` keeps the plan with status `planned`, `summary.json` records `full_band_status`, and `other_passive_poles` is empty, as in the original run. There is no missing small prepared input
-in these direct stages; the native arrays are regenerated. Historical summaries requiring an unavailable record
-remain outside this direct sequence.
+Repeat acquisition and identification at 0.25 mm with separate outputs. The summary reads the three record windows and the nested check. The full-band window from 0.625 to 2.5 predicted decay times only lists other passive poles between 5 and 11 GHz. Its planned pencil needs 116.7 GB at 0.5 mm and 118.8 GB at 0.25 mm, above the script's 100 GiB identification limit, so `R2.5_fullband.json` keeps the plan with status `planned`, `summary.json` records `full_band_status`, and `other_passive_poles` is empty, as in the original run.
 
 ## Run from a clean clone
 
@@ -70,7 +68,7 @@ python tools/run_study.py --list 32
 python tools/run_study.py 32
 ```
 
-This stage uses rfx fdcbad7 on GPU, rfx b56d5a on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses rfx fdcbad7 on GPU, rfx b56d5a on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `noport_run.py`.
 

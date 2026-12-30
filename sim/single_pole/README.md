@@ -4,8 +4,7 @@ The seven comparison times serve as controls for [study 37](../one_pole_dense/RE
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -30,7 +29,7 @@ python tools/run_study.py --list 10
 python tools/run_study.py 10
 ```
 
-This stage uses rfx 4c7bbf2 on GPU, rfx 4c7bbf2 on CPU, NumPy, SciPy and the plotting environment on CPU. The partial-SVD route uses rfx 321ef5. Plan for a CUDA GPU with 48 GiB of device memory. Allow 96 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses rfx 4c7bbf2 on GPU, rfx 4c7bbf2 on CPU, NumPy, SciPy and the plotting environment on CPU. The partial-SVD route uses rfx 321ef5. Plan for a CUDA GPU with 48 GiB of device memory. Allow 96 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `n10_prelim.py` → `compare_sources.py` → `n10_comparator.py` → `n10_cpu.py` → `n10_stage1.py` → `n10_stage2.py` → `n10_diagnosis.py` → `n10_pole_split.py` → `n10_arm.py` → `reduce_study.py`.
 

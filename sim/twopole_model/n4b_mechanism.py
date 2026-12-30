@@ -162,7 +162,7 @@ def write_csv(name, rows):
 
 
 def main():
-    """Run comparator first, all cases, and write all numbers without scientific verdicts."""
+    """Run comparator first, all cases, and write all numbers."""
     wall, cpu = time.perf_counter(), time.process_time()
     comparisons, split_difference = comparator()
     rows, windows, summaries, branches = [], [], [], []

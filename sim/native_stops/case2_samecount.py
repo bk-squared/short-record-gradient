@@ -1,4 +1,4 @@
-"""Compute C9 time and sample-count cuts without assigning verdicts."""
+"""Compute C9 time and sample-count cuts."""
 
 import sys as _public_sys
 from pathlib import Path as _PublicPath

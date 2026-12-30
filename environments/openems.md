@@ -1,8 +1,7 @@
 # openEMS
 
 The recorded solver is openEMS 0.37.0 with CSXCAD 0.7.0 and their Python bindings.
-NumPy, SciPy and Matplotlib are required. Their versions in the original openEMS runs were not recorded.
-The binding build options, compiler version and native dependency versions were not recorded.
+NumPy, SciPy and Matplotlib are required.
 The scripts use float64 host arithmetic. openEMS uses its installed native solver arithmetic.
 
 A public image holds this build: `ghcr.io/bk-squared/rfx-openems@sha256:ea8df42dbf1bdcbc93479cfe0618c33695dc5266363b4873d392d10f813264ff`,

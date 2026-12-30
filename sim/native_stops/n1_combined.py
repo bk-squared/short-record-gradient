@@ -1,4 +1,4 @@
-"""Assemble stored native stops without replay, fitting, or physics verdicts."""
+"""Assemble the stored native stops."""
 from __future__ import annotations
 
 import sys as _public_sys

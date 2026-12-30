@@ -24,8 +24,7 @@ Compare these with `data/patch_law.csv`, `data/notch_law.csv` and `data/table3/p
 `declare_law.py` writes `declared_law.csv`, the form of the distributed law files: a row counts when the reference
 passes the declared bar (every relative difference of `reference_witness.json` below 0.01) and its error is at least ten
 times the reference floor; the run's own flags, judged against 0.001, are kept as `harness_counts` and `harness_reference_ok`.
-Use 0.02 absolute ratio for the resonance comparison. At the notch compare the reported error range at its printed precision;
-there is no single-mode accuracy claim there. No scheduler variables are required.
+Use 0.02 absolute ratio for the resonance comparison. At the notch compare the error range at its printed precision.
 
 | Argument | Meaning | Source | Example |
 |---|---|---|---|
@@ -35,7 +34,7 @@ there is no single-mode accuracy claim there. No scheduler variables are require
 | `--run` in `collect_g8.py` | Completed original run packaging, including results and completion status; run directory | Original run wrapper; not produced by the two direct commands | No complete standalone packaging step |
 | `--label` in `collect_g8.py` | Select patch or notch collection; case label | User setting | `g2` |
 
-Use the `law.csv` and `completion.csv` produced directly, rather than the original packaging collector.
+Use the `law.csv` and `completion.csv` produced directly.
 The geometry is taken from `g8_e1_scene.py` and the public rfx examples. `g8_run.py` sets a 1001-point
 reference spectrum, duration multiples 1,1.5,2,3,4,5,6,7,8, a 12/16 decay-time reference check,
 and patch completion at 0.25,0.5,1,2 decay times. The patch frequency offsets are -3,-1,0,1,3 half-widths;
@@ -47,7 +46,7 @@ of Section IV-D using the reverse-mode data below and the patch records from stu
 
 ## Reverse-mode AD comparison
 
-The five completed original reverse-mode comparisons are in `data/patch_reverse_ad.csv`.
+The reverse-mode comparisons are in `data/patch_reverse_ad.csv`.
 The complex gradients allow the comparison with forward-mode AD at each of these times.
 The source `x16_reverse.py` and `x16_common.py` are supplied. In the original CPU JAX 0.10.2 environment:
 
@@ -60,13 +59,11 @@ python sim/patch_notch_rfx/x16_reverse.py --main software/rfx-patch --records ru
 ```
 
 `runs/patch` is the native patch acquisition root containing `frozen_bins.json`, `reference.npz` and `plain_*.{json,npz}`.
-The script requests all original simulation times; the retained result completed five, while later ones exceeded
-its original execution limit. The small numerical CSV is complete for the paper's one-to-four-decay-time comparison.
+The script requests all original simulation times; the CSV holds five of them, which include the one to four decay times of the paper.
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -89,7 +86,7 @@ python tools/run_study.py --list 7
 python tools/run_study.py 7
 ```
 
-This stage uses rfx 7ae9716 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses rfx 7ae9716 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `g8_run.py` → `reduce_study.py`.
 

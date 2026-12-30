@@ -1,4 +1,4 @@
-"""Formula-only Round 28 predictions; fixed fitted residues/background, no verdict."""
+"""Formula-only Round 28 predictions; fixed fitted residues/background."""
 
 import sys as _public_sys
 from pathlib import Path as _PublicPath

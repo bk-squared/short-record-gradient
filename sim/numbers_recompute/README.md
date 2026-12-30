@@ -12,9 +12,9 @@ python tables/text_values.py
 
 Run from the repository root. It reads only data/ and writes standard output.
 
-## Restored driver and numerical reductions
+## Driver and reductions
 
-`run_all.py` is the original eleven-module driver with working-report output removed. It writes numerical JSON.
+`run_all.py` runs the eleven modules and writes JSON.
 The committed reduced outputs are `data/numbers_recompute/checks.json` and `b1pf.json`; the latter retains
 all frequency points and both complex responses for a separate full-band magnitude and phase comparison
 without a solver.
@@ -32,14 +32,13 @@ The native checks share `sim/common/diagnose.py`. The record manifest is generat
 | `--recompute-b1pf-revision-1` | Earlier extrapolation-source revision | Public rfx checkout (`f5271ac350`) | `f5271ac350` |
 | `--producer-checkout` | Public extrapolation checkout | External installation | `software/rfx-extrapolation` |
 
-## Comparison and limitations
+## Comparing a rerun
 
-Compare the full band with `data/numbers_recompute/b1pf.json`. Keep missing quantities explicit.
+Compare the full band with `data/numbers_recompute/b1pf.json`.
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -61,7 +60,7 @@ python tools/run_study.py --list 6
 python tools/run_study.py 6
 ```
 
-This stage uses rfx fdcbad7 on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (3, 5). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx fdcbad7 on CPU. Allow 32 GiB of host memory. Prerequisites run first in their own environments (3, 5). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `d_offres_measure.py`.
 
@@ -76,7 +75,7 @@ python tools/run_study.py --list 31
 python tools/run_study.py 31
 ```
 
-This stage uses NumPy, SciPy and the plotting environment on CPU, rfx f5271a on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (6, 19). The first command displays the expanded sequence without starting a solver.
+This stage uses NumPy, SciPy and the plotting environment on CPU, rfx f5271a on CPU. Allow 32 GiB of host memory. Prerequisites run first in their own environments (6, 19). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `run_all.py` → `recompute_b1pf.py`.
 

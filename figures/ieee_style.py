@@ -40,7 +40,7 @@ def use_pubstyle():
         "legend.borderpad": 0.3,
         "legend.labelspacing": 0.3,
         "legend.handlelength": 1.6,
-        # keep the colormap discipline (unchanged on purpose)
+        # keep the colormap discipline
         "image.cmap": "viridis",
         # grid is applied per-axes in the figure code, not globally
         "axes.grid": False,

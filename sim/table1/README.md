@@ -2,8 +2,7 @@
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -26,7 +25,7 @@ python tools/run_study.py --list 19
 python tools/run_study.py 19
 ```
 
-This stage uses NumPy, SciPy and the plotting environment on CPU, rfx fdcbad7 on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (15, 3, 5). The first command displays the expanded sequence without starting a solver.
+This stage uses NumPy, SciPy and the plotting environment on CPU, rfx fdcbad7 on CPU. Allow 32 GiB of host memory. Prerequisites run first in their own environments (15, 3, 5). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `record_manifest.py` → `mm_round17.py` → `mm_round18.py` → `recompute_b.py` → `reduce_study.py`.
 

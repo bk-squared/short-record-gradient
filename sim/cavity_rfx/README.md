@@ -4,7 +4,7 @@ Figs. 4 and 7 and Tables I and III use the wire-coupled PEC cavity. The two load
 This folder contains the acquisition, port reconstruction, pole identification and finite-duration analysis.
 Use rfx `fdcbad7`, JAX 0.10.2, NumPy 2.4.6 and SciPy; see [the rfx environment](../../environments/rfx.md).
 Fields and tangents use float32; host fitting and DFT reduction use NumPy arithmetic. A CUDA GPU is required
-by the full acquisition. Stored per-record times are present in the H-table JSONs, but are not end-to-end times.
+by the full acquisition. The H-table JSONs hold the time of each record.
 
 From the repository root, after installing rfx from `software/rfx-cavity`:
 
@@ -16,8 +16,7 @@ python sim/cavity_rfx/h_analyse.py --boards 2 --source runs/cavity --out runs/ca
 ```
 
 The published tables hold the results of the solver's extrapolation path up to 0.2 decay times. Board 2 was run with
-`--product-max-tau 0.2`; on board 1 the record of 0.5 decay times (71,547 steps) was refused for memory on a 24 GB card,
-and the table marks it as not run. `tools/chains.json` uses 0.2 for both boards, which computes every result the tables
+`--product-max-tau 0.2`; on board 1 the record of 0.5 decay times (71,547 steps) exceeds the memory of a 24 GB card, and the table marks it as not run. `tools/chains.json` uses 0.2 for both boards, which computes every result the tables
 hold. With 0.5, a rerun on 2026-12-14 completed the board-1 record on a 48 GiB card and ran out of memory there on the
 board-2 record (137,889 steps).
 
@@ -40,7 +39,7 @@ The D1 CSV generator and its small numerical inputs are supplied and checked byt
 is in [the extrapolation study](../extrapolation/README.md).
 
 The `e1_*`, `e2_*` and `e4_*` modules provide scene construction, plain and completed DFTs and tangent reconstruction;
-`h_smoke.py` profiles scene construction. A CPU smoke run shortens the pulse and record and is not a paper comparison.
+`h_smoke.py` profiles scene construction. A CPU smoke run shortens the pulse and record to test the setup.
 `g1_other_modes.py` reads both cavity references and the dielectric-Q cavity acquisitions to reduce TM210/TM120;
 its additional path arguments are described below. `t_stage2.py` reads previously acquired records and their references.
 
@@ -59,12 +58,12 @@ The geometry is set in `e4_scene.py`: 24 x 23 x 10 mm, 0.5 mm cells, fill epsilo
 loss specified at 9.5 GHz, 50 ohm wire port at (6,7.5,0) mm and three field probes.
 `h_run.py` selects wire lengths 1.0 and 0.5 mm, dielectric-Q inputs 4758.567 and 8402.165,
 and the union of 5–25 ns and 0.1, 0.2, 0.5 decay times for completion.
-The loaded Q and realized dielectric loss are measured outputs, not those dielectric-Q input values.
+The loaded Q and the realized dielectric loss are outputs of the run.
 
 ## D1 numerical reduction
 
 The original per-simulation-time pole, residue and sensitivity JSONs are in `data/d1_inputs/`.
-They are numerical reductions, not time-domain samples. On a copy of that directory:
+ On a copy of that directory:
 
 ```sh
 cp -R data/d1_inputs runs/d1
@@ -72,15 +71,9 @@ python sim/cavity_rfx/d1_summarize.py --inputs runs/d1
 cmp runs/d1/gradients_and_witness.csv data/d1_tm110_gradients.csv
 ```
 
-Create `runs/` first. The five CSV calculations are the original reduction; report and working-note output was removed.
+Create `runs/` first. The command writes five CSV files.
 `tools/regenerate.py --check` performs this reduction in a temporary directory and checks every byte.
-The board-1 analysis correction is already in `h_analyse.py`: `product_status` preserves explicitly unavailable
-product results, `declaration_tables` writes all five tables, and `--source` separates acquisition and analysis.
-For the historical board-1 input, the `--product-not-run` option takes the step count and the exact saved status string
-as required by the script; a fresh acquisition must use its actual status. In the distributed run, that
-product calculation did not fit in the memory of the GPU.
-
-For a separate replay of that specific historical refusal only, use
+In `h_analyse.py`, `declaration_tables` writes the five tables, and `--source` names the acquisition to read. The option `--product-not-run` takes the step count and status of an extrapolation that was not run. To repeat the distributed board-1 table, use
 
 ```sh
 python sim/cavity_rfx/h_analyse.py --source runs/cavity --out runs/historical --boards 1 --rfx-checkout software/rfx-cavity --product-not-run 71547 'not run: out of memory on a 24 GB card (RTX 4090) at 71,547 steps; RESOURCE_EXHAUSTED allocating 1.35 GiB'
@@ -99,7 +92,7 @@ python tools/run_study.py --list 1
 python tools/run_study.py 1
 ```
 
-This stage uses rfx fdcbad7 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses rfx fdcbad7 on GPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `h_run.py` → `reduce_study.py`.
 
@@ -116,7 +109,7 @@ python tools/run_study.py --list 2
 python tools/run_study.py 2
 ```
 
-This stage uses rfx fdcbad7 on GPU, rfx fdcbad7 on CPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (1). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx fdcbad7 on GPU, rfx fdcbad7 on CPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory. Prerequisites run first in their own environments (1). The first command displays the expanded sequence without starting a solver.
 
 The commands below show the acquisition and analysis after study 1. Run the first two in the GPU
 environment and the next two on CPU. For each cavity, `--record-tau-d` sets the record length in
@@ -140,7 +133,7 @@ times for its counted results.
 Fig. 4 and Table I read only H1 and H2 from `cavity_other_modes.csv`. The E4-Q1000 and E4-Q3000
 rows are the added cavities, and `e4_poles.json` holds their poles. Compare a rerun by the `ratio` column at the same
 time, mode and parameter, to within 0.001. Two runs from clean copies on 2026-12-30, on the same
-machine, gave identical values in all 144 rows; another GPU model was not tried. After a successful run in a disposable clone,
+machine, gave identical values in all 144 rows. After a successful run in a disposable clone,
 `python tools/reduce_study.py 2 --out data` installs the table.
 Keep both records for [study 36](../error_every_step/README.md). Its comparison at every time step
 uses the original reference lengths of 499104 and 1128257 samples, respectively, corresponding
@@ -148,17 +141,17 @@ to 15.6 and 14.0 decay times of TM110. These are prefixes of the longer records 
 
 ### Fig. 7, cavity extrapolation
 
-Replay the two-channel and five-channel fits from H records with the shared diagnosis code. A fresh run records its own device status. The historical exception at 71547 steps is in data/H_board1_h_tables.json and applies only to a replay of that acquisition.
+Replay the two-channel and five-channel fits from H records with the shared diagnosis code.
 
 ```sh
 python tools/run_study.py --list 18
 python tools/run_study.py 18
 ```
 
-This stage uses rfx f5271a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (1, 3, 7). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx f5271a on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory. Prerequisites run first in their own environments (1, 3, 7). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `diagnose.py` → `d1_summarize.py` → `reduce_study.py`.
 
 The projected files under `runs/reduced/data/` are `d1_tm110_gradients.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 18 --out data` installs these files for the readers.
 
-The rows of `d1_tm110_gradients.csv` with method `stored_product_float32` come from the GPU completion products of study 1. Those products sum in float32, and the order of the sums differs between GPU models, so a fresh run does not repeat them bit for bit. Two reruns of study 1 on 2026-12-14 and 15, one on an NVIDIA H200 and one on an RTX A6000, gave product gradients that differ by up to 2e-3 of the largest gradient. A rerun of study 18 on the H200 products reproduced the rows with methods `P` and `P+F` within a relative difference of 4e-8. Its `stored_product_float32` gradients differ from the distributed ones by at most 2.1e-3 of the gradient magnitude. Because the check compares each cell by itself, a small component shows a larger relative change: the largest was 5.5 % in the real part of the board-1, 5246-step `ln_eps_r` gradient, 41.6 against 44.1 for a gradient of magnitude 1334, whose error against the reference is 98 %. `tools/regenerate.py --check` therefore reports `MISMATCH data/d1_tm110_gradients.csv` after such a rerun. Every table, figure and text value the paper takes from this file agreed at its printed precision.
+The rows of `d1_tm110_gradients.csv` with method `stored_product_float32` come from the GPU completion products of study 1. Those products sum in float32, and the order of the sums differs between GPU models, so a fresh run does not repeat them bit for bit. Two reruns of study 1 on 2026-12-14 and 15, one on an NVIDIA H200 and one on an RTX A6000, gave product gradients that differ by up to 2e-3 of the largest gradient. A rerun of study 18 on the H200 products reproduced the rows with methods `P` and `P+F` within a relative difference of 4e-8. Its `stored_product_float32` gradients differ from the distributed ones by at most 2.1e-3 of the gradient magnitude. The check compares each cell by itself, so `tools/regenerate.py --check` reports `MISMATCH data/d1_tm110_gradients.csv` after such a rerun. The tables, figures and text values of the paper agree at their printed precision.

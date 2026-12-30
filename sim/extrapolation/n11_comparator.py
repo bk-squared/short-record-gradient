@@ -1,4 +1,4 @@
-"""Comparator receipts only; no N-11 prediction or cause verdict is produced."""
+"""Run the comparator checks and write their results."""
 from __future__ import annotations
 
 import sys as _public_sys

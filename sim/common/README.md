@@ -1,8 +1,7 @@
 # Shared calculations
 
 `theory.py` implements the analytical single-mode errors of Section II. `round5_common.py` supplies the duration list,
-DFT and CSV/JSON readers used by the solver studies. Neither file is a solver entry point and neither writes a paper
-result when invoked directly. Use NumPy and SciPy in the environment of the calling study.
+DFT and CSV/JSON readers used by the solver studies. Both are imported by the studies. Use NumPy and SciPy in the environment of the calling study.
 
 The distributed-data check exercises the formulas and their consequences:
 
@@ -10,13 +9,11 @@ The distributed-data check exercises the formulas and their consequences:
 python tables/text_values.py
 ```
 
-Run this from the repository root. It writes standard output only. Original standalone hardware and runtime:
-not recorded, because these modules were imported by other calculations.
+Run this from the repository root. It writes standard output only.
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|

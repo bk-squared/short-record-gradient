@@ -3,8 +3,7 @@
 Section VII-B compares a truncated two-pole objective with its untruncated optimum: the normalized shift is
 1.251, 0.186 and 0.039 at one, two and three decay times. Section VII-C and Fig. 9 synthesize a two-pole
 Chebyshev response for 20 dB return loss. These calculations use NumPy and SciPy and no FDTD solver.
-Use the [plotting environment](../../environments/plotting.txt). These are CPU calculations; the extended dense synthesis
-scan can be much more expensive than the small Fig. 9 table.
+Use the [plotting environment](../../environments/plotting.txt). The extended synthesis scan takes much longer than the table of Fig. 9.
 
 Run from the repository root:
 
@@ -18,10 +17,7 @@ The first command creates the parent directory and writes the Fig. 9 table. Comp
 `data/twopole_model/synthesis_designs.csv` byte for byte in the same analysis environment.
 The second writes `n4b_shift.csv` and `n4b_windows.csv` beside its script; the former corresponds to
 `data/twopole_model/n4b_shift.csv`. Compare `delta_inf`, `delta_star` and `Delta` by case and duration to 1e-6.
-The third writes the extended dense synthesis calculation. No corresponding full JSON is distributed;
-Fig. 9 uses the smaller first calculation. `n4_shift.py` is an earlier objective scan whose displacement is
-relative to 6.6 decay times; it writes results beside itself and must not be substituted for the untruncated
-reference in Section VII-B.
+The third writes the extended dense synthesis calculation. Fig. 9 uses the first calculation. `n4_shift.py` scans the objective relative to the optimum at 6.6 decay times, and Section VII-B uses the untruncated optimum of `n4b_mechanism.py`.
 
 | Argument | Meaning | Source | Example |
 |---|---|---|---|
@@ -39,8 +35,7 @@ The value printed in Section VII-B, 0.18 to 0.19, is the shift scanned in the th
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -66,7 +61,7 @@ python tools/run_study.py --list 30
 python tools/run_study.py 30
 ```
 
-This stage uses NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `synthesis_designs.py` → `n4c_chebyshev.py` → `reduce_study.py`.
 

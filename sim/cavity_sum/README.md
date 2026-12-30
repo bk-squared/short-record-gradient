@@ -6,14 +6,14 @@ Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each
 
 ### Sum over 28 poles
 
-Reuse the stored-board full-band fit on the same window. The 28-pole sum is evaluated between TM210 and TM120. Inspect the pairing status at the transmission zero.
+Reuse the full-band fit on the same window.  The 28-pole sum is evaluated between TM210 and TM120. Inspect the pairing status at the transmission zero.
 
 ```sh
 python tools/run_study.py --list 28
 python tools/run_study.py 28
 ```
 
-This stage uses rfx fdcbad7 on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (20). The first command displays the expanded sequence without starting a solver.
+This stage uses rfx fdcbad7 on CPU. Allow 32 GiB of host memory. Prerequisites run first in their own environments (20). The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `a4c_between_poles_cavity.py`.
 

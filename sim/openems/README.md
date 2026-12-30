@@ -6,8 +6,7 @@ comparison of response extrapolation. The cavity mode has Q about 582. The patch
 Use openEMS 0.37.0, CSXCAD 0.7.0 and their Python bindings, NumPy, SciPy and Matplotlib;
 see [the environment specification](../../environments/openems.md). The tutorial source checkout must be at `2000574e`.
 The separate rfx checkout supplies a tutorial comparison helper; no rfx simulation is run here.
-The original allocation had 8 CPU cores and 32 GiB RAM, with an estimated 4 GiB peak RAM and 4 GiB output.
-The original command had a two-hour limit per calculation.
+The original run had 8 CPU cores and 32 GiB RAM.
 
 From the repository root, first reproduce the tutorial, then run the cavity:
 
@@ -20,9 +19,8 @@ python sim/openems/o2_openems.py --kind comparator --out runs/openems-tutorial -
 python sim/openems/o2_openems.py --kind 1000 --out runs/openems-cavity --gate runs/openems-tutorial --openems-checkout software/openEMS --rfx-checkout software/rfx-cavity
 ```
 
-The environment revision is the actual openEMS source revision used to build the solver. The value shown is valid
-when built from that checkout; it is not a request to relabel another build. The checkout and helper are described in
-the environment specification. No scheduler variables are required.
+Set `RFX_OPENEMS_COMMIT` to the source revision of your openEMS build. The checkout and helper are described in
+the environment specification.
 
 The first step runs a 200-step geometry check, then the tutorial with its own stopping criterion, then the same geometry
 for 13 072 time steps with the end criterion off. It writes `comparator.json`, `comparator_spectrum.csv`, `pilot_pole.json`,
@@ -56,9 +54,7 @@ the error-to-estimate ratios within 0.02 in absolute ratio.
 The patch point at one decay time is excluded from Fig. 4 because its source is still active.
 
 `xo_openems.py` is an earlier acquisition with `--out`, `--threads` (CPU threads, default 8), the same two source-checkout
-arguments, and the same solver packages. It writes `references.json` and per-case port records. It does not replace the
-step-selected `o2_openems.py` route above. `o2_collect.py` expects the original collection layout and does not drive a fresh solver.
-`make_openems_reference.py` is an imported tutorial builder, not a separate simulation step.
+arguments, and the same solver packages. It writes `references.json` and per-case port records. The paper uses `o2_openems.py`. `o2_collect.py` collects results in the folder layout of the original runs, and `make_openems_reference.py` builds the tutorial geometry.
 
 | Parameter | Value | Set in |
 |---|---|---|
@@ -71,8 +67,7 @@ step-selected `o2_openems.py` route above. `o2_collect.py` expects the original 
 
 ## Numeric settings in the supplied inputs
 
-These definitions identify the input locations; a solver output such as loaded Q is measured separately.
-An original command can override a default. The commands above state the settings for the documented calculation.
+The commands above can override these values.
 
 | Definition | Value | File and line |
 |---|---|---|
@@ -112,7 +107,7 @@ python tools/run_study.py --list 5
 python tools/run_study.py 5
 ```
 
-This stage uses openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. The first command displays the expanded sequence without starting a solver.
+This stage uses openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, NumPy, SciPy and the plotting environment on CPU. Allow 32 GiB of host memory. The first command displays the expanded sequence without starting a solver.
 
 Order of operations follows `o2_openems.py` → `reduce_study.py`.
 
