@@ -93,13 +93,13 @@ evaluating the derivative. The fitted-model derivative with probes does not diff
 Every path below is relative to the working directory of its command.
 The two predecessor folders must remain present because these scripts import their functions.
 
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--rfx-checkout` | rfx cavity source and scene helpers | External checkout | `fdcbad7` | `software/rfx-cavity` |
-| `--data` of `n3_arms.py` | Acquired board-2 samples, plan and frequency grid | `h_run.py`; reference DFT written by `n3_arms.py` | Original acquisition plus later identification | `runs/robustness-inputs` |
-| `--out` | New per-setting or per-depth results | Current analysis stage | Current companion scripts | `runs/extrapolation` |
-| `--n3-arms-rfx-sha` | Revision of the pole-fitting rfx source | External checkout | `f5271ac350` | `f5271ac350` |
-| `--n3-reference-ident-sha`, `--n3-rung-ident-sha` | Revision of the independent identification source | External checkout | `b56d5abaa7` | `b56d5abaa7` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--rfx-checkout` | rfx cavity source and scene helpers | External checkout (`fdcbad7`) | `software/rfx-cavity` |
+| `--data` of `n3_arms.py` | Acquired board-2 samples, plan and frequency grid | `h_run.py`; reference DFT written by `n3_arms.py` | `runs/robustness-inputs` |
+| `--out` | New per-setting or per-depth results | Current analysis stage | `runs/extrapolation` |
+| `--n3-arms-rfx-sha` | Revision of the pole-fitting rfx source | External checkout (`f5271ac350`) | `f5271ac350` |
+| `--n3-reference-ident-sha`, `--n3-rung-ident-sha` | Revision of the independent identification source | External checkout (`b56d5abaa7`) | `b56d5abaa7` |
 
 ## Run from a clean clone
 

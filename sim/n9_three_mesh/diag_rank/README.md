@@ -8,14 +8,14 @@ acquisition, public solver revisions and missing original intermediate analyses.
 Use CPU float64 rfx `b56d5abaa7`, JAX 0.10.2, NumPy 2.4.6 and SciPy.
 The numerical pole summary is `data/n9_three_mesh/diag_rank/fig_centre2_poles.json`.
 
-| Argument | Expected artifact | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--out` | New diagnostic directory | Current script | Current scripts | `runs/mesh-rank` |
-| `--stored`, `--centre2-cause-input-1`, `--diag-rank-input-1`, `--real-noise-input-1`, `--real-noise-input-2` | Full original rank/noise comparison and reference metadata | Original mesh analysis; not fully distributed | Same later identification | `runs/mesh-analysis.json` |
-| `--mesh-dir` | Mesh reference samples and tangent | `n9_run.py` | rfx `fdcbad7` | `runs/mesh-0.125` |
-| `--record` | Select original raw record | Original mesh acquisition | Same mesh | Record label in the input analysis |
-| `--window` | Select one of the recorded identification windows | Original analysis | Same source | Window index from metadata |
-| `--comparator` | V1 or V7 same-data comparison variant | User setting | Same source | `V1` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--out` | New diagnostic directory | Current script | `runs/mesh-rank` |
+| `--stored`, `--centre2-cause-input-1`, `--diag-rank-input-1`, `--real-noise-input-1`, `--real-noise-input-2` | Full original rank/noise comparison and reference metadata | Original mesh analysis; not fully distributed | `runs/mesh-analysis.json` |
+| `--mesh-dir` | Mesh reference samples and tangent | `n9_run.py` (rfx `fdcbad7`) | `runs/mesh-0.125` |
+| `--record` | Select original raw record | Original mesh acquisition | Record label in the input analysis |
+| `--window` | Select one of the recorded identification windows | Original analysis | Window index from metadata |
+| `--comparator` | V1 or V7 same-data comparison variant | User setting | `V1` |
 
 No complete standalone command is available without the full original rank/noise input. The reduced JSON supports
 inspection of the reported poles but does not replace the missing raw input. Compare the numerical floor with the

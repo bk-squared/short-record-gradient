@@ -27,13 +27,13 @@ times the reference floor; the run's own flags, judged against 0.001, are kept a
 Use 0.02 absolute ratio for the resonance comparison. At the notch compare the reported error range at its printed precision;
 there is no single-mode accuracy claim there. No scheduler variables are required.
 
-| Argument | Meaning | Expected artifact | Written by | Required revision | Example relative path or value |
-|---|---|---|---|---|---|
-| `--kind` | Patch (`g2`) or notch (`g3`) | Case name | User setting | Current companion scripts | `g2` |
-| `--main` | External source of geometry and solver | rfx checkout with examples and tests | External checkout | `7ae9716` | `software/rfx-patch` |
-| `--out` | New directory of samples and reduced curves | Output directory | `g8_run.py` | Same source | `runs/patch` |
-| `--run` in `collect_g8.py` | Completed original run packaging, including results and completion status | Run directory | Original run wrapper; not produced by the two direct commands | Same acquisition | No complete standalone packaging step |
-| `--label` in `collect_g8.py` | Select patch or notch collection | Case label | User setting | Same source | `g2` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--kind` | Patch (`g2`) or notch (`g3`); case name | User setting | `g2` |
+| `--main` | External source of geometry and solver; rfx checkout with examples and tests | External checkout (`7ae9716`) | `software/rfx-patch` |
+| `--out` | New directory of samples and reduced curves; output directory | `g8_run.py` | `runs/patch` |
+| `--run` in `collect_g8.py` | Completed original run packaging, including results and completion status; run directory | Original run wrapper; not produced by the two direct commands | No complete standalone packaging step |
+| `--label` in `collect_g8.py` | Select patch or notch collection; case label | User setting | `g2` |
 
 Use the `law.csv` and `completion.csv` produced directly, rather than the original packaging collector.
 The geometry is taken from `g8_e1_scene.py` and the public rfx examples. `g8_run.py` sets a 1001-point

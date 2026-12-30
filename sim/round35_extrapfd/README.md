@@ -8,12 +8,12 @@ The intended calculation identifies poles independently on responses perturbed a
 then differentiates the completed response by central differences at h=1e-2 through 1e-6.
 It needs CPU JAX 0.10.2, NumPy 2.4.6, SciPy and the shared diagnosis module; the required rfx revision is `f5271ac350`.
 
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--extrap-fd-output-root` | New perturbed-response results directory | This script | Current scripts | `runs/extrap-fd` |
-| `--extrap-fd-rfx-checkout` | rfx source for pole identification and completion | External checkout | `f5271ac350` | `software/rfx-extrapolation` |
-| `--extrap-fd-record-root` | D1 gradient summary | Study 18 | Same fit | `runs/d1` |
-| `--extrap-fd-revision-4` | Identification-source revision string | External checkout | `f5271ac350` | `f5271ac350` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--extrap-fd-output-root` | New perturbed-response results directory | This script | `runs/extrap-fd` |
+| `--extrap-fd-rfx-checkout` | rfx source for pole identification and completion | External checkout (`f5271ac350`) | `software/rfx-extrapolation` |
+| `--extrap-fd-record-root` | D1 gradient summary | Study 18 | `runs/d1` |
+| `--extrap-fd-revision-4` | Identification-source revision string | External checkout (`f5271ac350`) | `f5271ac350` |
 
 The shared diagnosis module is verified before fitting.
 The script itself selects CPU float64 and one BLAS thread. A rerun should compare the central differences only

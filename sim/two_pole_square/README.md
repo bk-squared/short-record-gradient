@@ -54,12 +54,12 @@ supplied `frozen_r27.json`; a failed condition stops the chain. The frozen optim
 
 ## Required inputs
 
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `R28_ROOT` | Prepared qualification, start and duration directories | Distributed qualification and supplied generator | rfx `4c7bbf2` | `runs/square` |
-| `R28_OUT` | New directory for one fixed duration | Current duration driver | Current scripts | `runs/square/A1` |
-| `R28_ARM` | Duration selection, not a file | User setting | Same driver | `A1` |
-| `--rfx-checkout` | Public acquisition source and geometry helpers | External checkout | `4c7bbf2` | `software/rfx-design` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `R28_ROOT` | Prepared qualification, start and duration directories | Distributed qualification and supplied generator (rfx `4c7bbf2`) | `runs/square` |
+| `R28_OUT` | New directory for one fixed duration | Current duration driver | `runs/square/A1` |
+| `R28_ARM` | Duration selection, not a file | User setting | `A1` |
+| `--rfx-checkout` | Public acquisition source and geometry helpers | External checkout (`4c7bbf2`) | `software/rfx-design` |
 
 ## Comparison and limitations
 

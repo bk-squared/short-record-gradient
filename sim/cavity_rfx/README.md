@@ -44,16 +44,16 @@ The `e1_*`, `e2_*` and `e4_*` modules provide scene construction, plain and comp
 `g1_other_modes.py` reads both cavity references and the dielectric-Q cavity acquisitions to reduce TM210/TM120;
 its additional path arguments are described below. `t_stage2.py` reads previously acquired records and their references.
 
-| Argument | Meaning | Expected artifact | Written by | Required revision | Example relative path or value |
-|---|---|---|---|---|---|
-| `--rfx-checkout` | External source used by scene helpers | Public rfx checkout | External checkout | `fdcbad7` | `software/rfx-cavity` |
-| `--out` | Acquisition or analysis destination | New directory | Current command | Current companion scripts | `runs/cavity` |
-| `--source` | Read-only acquisition directory | `h_run.json` and `board_1` / `board_2` folders | `h_run.py` | Same acquisition | `runs/cavity` |
-| `--boards` | Cavity cases; 1 is Q 2607, 2 is Q 5025 | One or both integers | User setting | rfx `fdcbad7` | `1 2` |
-| `--product-max-tau` | Maximum duration for the solver's extrapolation path, in decay times | Number above zero and at most 0.5 | User setting | Current companion scripts | `0.2` in `tools/chains.json`; the script's default is `0.5` |
-| `--cpu-smoke` | Short nonphysical plumbing test | Flag | User setting | Same source | Omit for paper results |
-| `--worker`, `--steps` | Internal child acquisition case and step count | Case number and integer | Parent acquisition | Same source | Do not set in the parent command |
-| `--product-not-run` | Explicit missing extrapolation result with step count and reason | Two strings per occurrence | Existing acquisition status | Same source | Omit when all planned outputs exist |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--rfx-checkout` | External source used by scene helpers; public rfx checkout | External checkout (`fdcbad7`) | `software/rfx-cavity` |
+| `--out` | Acquisition or analysis destination; new directory | Current command | `runs/cavity` |
+| `--source` | Read-only acquisition directory; `h_run.json` and `board_1` / `board_2` folders | `h_run.py` | `runs/cavity` |
+| `--boards` | Cavity cases; 1 is Q 2607, 2 is Q 5025; one or both integers | User setting (rfx `fdcbad7`) | `1 2` |
+| `--product-max-tau` | Maximum duration for the solver's extrapolation path, in decay times; number above zero and at most 0.5 | User setting | `0.2` in `tools/chains.json`; the script's default is `0.5` |
+| `--cpu-smoke` | Short nonphysical plumbing test; flag | User setting | Omit for paper results |
+| `--worker`, `--steps` | Internal child acquisition case and step count; case number and integer | Parent acquisition | Do not set in the parent command |
+| `--product-not-run` | Explicit missing extrapolation result with step count and reason; two strings per occurrence | Existing acquisition status | Omit when all planned outputs exist |
 
 The geometry is set in `e4_scene.py`: 24 x 23 x 10 mm, 0.5 mm cells, fill epsilon_r=2.2,
 loss specified at 9.5 GHz, 50 ohm wire port at (6,7.5,0) mm and three field probes.

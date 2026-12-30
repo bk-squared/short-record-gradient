@@ -6,14 +6,14 @@ The parent [mesh instructions](../README.md) describe the geometry and compariso
 Use float32 rfx `fdcbad7` for acquisition and CPU float64 rfx `b56d5abaa7` for identification, with JAX 0.10.2,
 NumPy 2.4.6 and SciPy.
 
-| Argument | Expected artifact | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `mode` | `acquire`, `coeff`, or `identify` stage | User setting | Current scripts | `coeff` |
-| `--dx-mm` | One or more meshes: 0.5,0.25,0.125 mm | User setting | Same scene | `0.5` |
-| `--out` | New response, coefficient or pole-analysis directory | Current stage | Current scripts | `runs/no-port` |
-| `--record-dir` | Acquired no-port response and metadata | `noport_run.py acquire` | Same mesh | `runs/no-port` |
-| `--noport-run-revision-1` | Included scene revision, matching ACC_SOURCE_SHA | Clean companion checkout | Current companion revision | Output of `git rev-parse HEAD` |
-| `--noport-run-revision-2` | Later pole-identification revision | Public rfx checkout | `b56d5abaa7` | `b56d5abaa7` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `mode` | `acquire`, `coeff`, or `identify` stage | User setting | `coeff` |
+| `--dx-mm` | One or more meshes: 0.5,0.25,0.125 mm | User setting | `0.5` |
+| `--out` | New response, coefficient or pole-analysis directory | Current stage | `runs/no-port` |
+| `--record-dir` | Acquired no-port response and metadata | `noport_run.py acquire` | `runs/no-port` |
+| `--noport-run-revision-1` | Included scene revision, matching ACC_SOURCE_SHA | Clean companion checkout | Output of `git rev-parse HEAD` |
+| `--noport-run-revision-2` | Later pole-identification revision | Public rfx checkout (`b56d5abaa7`) | `b56d5abaa7` |
 
 Set `RFX_SOURCE_SHA` to the acquisition revision and `ACC_SOURCE_SHA` to the clean companion revision;
 set `JAX_ENABLE_X64=false` for acquisition and true in the separate CPU identification interpreter.

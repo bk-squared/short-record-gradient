@@ -27,11 +27,11 @@ durations from one to eight decay times. For all lossless and lossy examples use
 For the lossy cases the script multiplies the adjoint result by 1 + iσ/ω before comparing it with the finite differences, because Meep 1.34 omits this factor.
 Meep 1.37 and later include it: remove the multiplication if you change the pinned version.
 
-| Argument | Meaning | File or folder expected | Written by | Required revision | Example relative path or value |
-|---|---|---|---|---|---|
-| `--out` | Directory for simulation traces, reference calculations and reduced results | New output folder | This command | Current companion scripts | `runs/meep-adjoint` |
-| `--parallel` | Maximum number of independent worker processes | Integer CPU-process count | User setting | Not applicable | `8` |
-| `--boards` | Comma-separated cavity cases; q1000 and q3000 have lossless design blocks, L1 and L2 test loss | Case names | User setting | Meep 1.34.0 | `q1000` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--out` | Directory for simulation traces, reference calculations and reduced results; new output folder | This command | `runs/meep-adjoint` |
+| `--parallel` | Maximum number of independent worker processes; integer CPU-process count | User setting | `8` |
+| `--boards` | Comma-separated cavity cases; q1000 and q3000 have lossless design blocks, L1 and L2 test loss; case names | User setting (Meep 1.34.0) | `q1000` |
 
 The command writes `run_meta.json`, `bars.json`, `ladder.csv`, reference JSON files, native DFTs and monitor traces.
 `ladder.csv` corresponds to the q1000 rows of `data/meep_fd_adjoint_ladder.csv`, and `bars.json` to

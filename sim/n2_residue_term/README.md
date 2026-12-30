@@ -17,17 +17,17 @@ Run from the repository root. This writes standard output only.
 
 ## Required inputs
 
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--out` | New acquisition or reduction directory | Current command | Matching solver | `runs/residue` |
-| `root` of `n2_analyse.py` | Prepared nominal/perturbed record roots and original comparison metadata | Original preparation | Same solver versions | `runs/residue-inputs` |
-| `--input-root`, `--n2-route-d-input-1` | Raw record root | Patch acquisition | Same source | `runs/residue-inputs` |
-| `--analysis`, `--n2-route-d-input-2` | Original pole/residue analysis JSON | `n2_analyse.py` | Same identification | `runs/residue-analysis.json` |
-| `--output`, `--n2-route-d-input-3` | New alternative-reduction directory | Current command | Current scripts | `runs/residue-alternative` |
-| `--record`, `--n2-cause-check-input-2` | Native openEMS port record NPZ | `openems/o2_openems.py` | openEMS 0.37.0 | `runs/openems-patch/nominal/port_record.npz` |
-| `--n2-cause-check-stored-reference` | Earlier reference and comparison metadata | Original preparation | Same openEMS | `runs/openems-patch` |
-| `--root`, `--n2-stopstep-input-1` | Original openEMS stop study with native records | `n2_openems_patch.py` | Same source | `runs/residue-openems` |
-| `--n2-stopstep-input-2` | New equal-cutoff reduction directory | Current command | Current scripts | `runs/residue-stopstep` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--out` | New acquisition or reduction directory | Current command | `runs/residue` |
+| `root` of `n2_analyse.py` | Prepared nominal/perturbed record roots and original comparison metadata | Original preparation | `runs/residue-inputs` |
+| `--input-root`, `--n2-route-d-input-1` | Raw record root | Patch acquisition | `runs/residue-inputs` |
+| `--analysis`, `--n2-route-d-input-2` | Original pole/residue analysis JSON | `n2_analyse.py` | `runs/residue-analysis.json` |
+| `--output`, `--n2-route-d-input-3` | New alternative-reduction directory | Current command | `runs/residue-alternative` |
+| `--record`, `--n2-cause-check-input-2` | Native openEMS port record NPZ | `openems/o2_openems.py` (openEMS 0.37.0) | `runs/openems-patch/nominal/port_record.npz` |
+| `--n2-cause-check-stored-reference` | Earlier reference and comparison metadata | Original preparation | `runs/openems-patch` |
+| `--root`, `--n2-stopstep-input-1` | Original openEMS stop study with native records | `n2_openems_patch.py` | `runs/residue-openems` |
+| `--n2-stopstep-input-2` | New equal-cutoff reduction directory | Current command | `runs/residue-stopstep` |
 
 ## Comparison and limitations
 

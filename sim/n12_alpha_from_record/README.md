@@ -42,13 +42,13 @@ The original configuration was emitted by a shell heredoc; only its path values 
 
 ## Required inputs
 
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--root` | Directory containing outputs/alpha_rows.json and outputs/comparator.json | Distributed numerical data or earlier reduction | Current scripts | `data/n12_alpha_from_record` |
-| `--config` | Six-structure native-input and fixed-frequency JSON | Supplied `config.json`, extracted from the original configuration writer | Same acquisition/identification | `sim/n12_alpha_from_record/config.json` |
-| `--comparator` | Successful same-data reference reduction | `n12_alpha.py comparator` | Same source | `runs/alpha-comparison.json` |
-| `--out` | New reduction directory | Current stage | Current scripts | `runs/alpha-analysis` |
-| `--frozen` | Original Meep reference selections and native-input metadata | Earlier Meep qualification | Meep 1.34.0 | `runs/meep-selections` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--root` | Directory containing outputs/alpha_rows.json and outputs/comparator.json | Distributed numerical data or earlier reduction | `data/n12_alpha_from_record` |
+| `--config` | Six-structure native-input and fixed-frequency JSON | Supplied `config.json`, extracted from the original configuration writer | `sim/n12_alpha_from_record/config.json` |
+| `--comparator` | Successful same-data reference reduction | `n12_alpha.py comparator` | `runs/alpha-comparison.json` |
+| `--out` | New reduction directory | Current stage | `runs/alpha-analysis` |
+| `--frozen` | Original Meep reference selections and native-input metadata | Earlier Meep qualification (Meep 1.34.0) | `runs/meep-selections` |
 
 ## Comparison and limitations
 

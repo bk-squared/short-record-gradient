@@ -22,15 +22,15 @@ The native checks share `sim/common/diagnose.py`. The record manifest is generat
 
 ## Required inputs
 
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--inputs` | Native records and SHA256SUMS | Study 19 | Matching cavity solver | `runs/cavity` |
-| `--scene-modules` | Cavity scene | Public scripts | Cavity | `sim/cavity_rfx` |
-| `--cavity-summary` | Cavity comparison | Study 19 | Cavity | `runs/round18_results/cavity/summary.json` |
-| `--rfx-checkout` | Cavity solver | External installation | Cavity | `software/rfx-cavity` |
-| `--output` | Numeric report | This stage | Same solver | `runs/b1pf.json` |
-| `--recompute-b1pf-revision-1` | Earlier extrapolation-source revision | Public rfx checkout | `f5271ac350` | `f5271ac350` |
-| `--producer-checkout` | Public extrapolation checkout | External installation | See above | `software/rfx-extrapolation` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--inputs` | Native records and SHA256SUMS | Study 19 | `runs/cavity` |
+| `--scene-modules` | Cavity scene | Public scripts | `sim/cavity_rfx` |
+| `--cavity-summary` | Cavity comparison | Study 19 | `runs/round18_results/cavity/summary.json` |
+| `--rfx-checkout` | Cavity solver | External installation | `software/rfx-cavity` |
+| `--output` | Numeric report | This stage | `runs/b1pf.json` |
+| `--recompute-b1pf-revision-1` | Earlier extrapolation-source revision | Public rfx checkout (`f5271ac350`) | `f5271ac350` |
+| `--producer-checkout` | Public extrapolation checkout | External installation | `software/rfx-extrapolation` |
 
 ## Comparison and limitations
 

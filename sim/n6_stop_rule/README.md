@@ -35,21 +35,21 @@ The runner reads cases 1–3 directly and five port-depth folders. The replay CS
 accepted time and sensitivity error. Compare its selected `epsilon_g` and `T_stop` with the matching distributed CSV.
 `tables/text_values.py` independently reads the selected errors from all eight distributed files.
 
-| Argument | File or folder expected, and meaning | Earlier writer | Required revision | Example relative path or value |
-|---|---|---|---|---|
-| `--work-root` | Root containing named native record folders and their metadata | Acquisition plus original record preparation | Structure-specific acquisition | `runs` |
-| `--record` | One of the eight names in `n6_replay.RECORDS` | User setting | Current scripts | `n1-case1` |
-| `--cache-root` | New directory for cached prefix identifications | Current replay | `b56d5abaa7` | `runs/stop-cache` |
-| `--out` | New replay or optimizer result directory | Current command | Current scripts | `runs/stop-replay` |
-| `--memory-gib` | Actual maximum host memory available for identification | Resource setting | Not applicable | `88` |
-| `--n6-rule-revision-1` | Public identification-source revision; checksum also checked | External checkout | `b56d5abaa7` | `b56d5abaa7` |
-| `PYTHONPATH` | Installed pole-identification package for replay | External checkout | CPU `b56d5abaa7` | `software/rfx-identification` |
-| `--worker-python` | Python executable in the separate CPU identification environment | Environment installation | JAX 0.10.2 and rfx `b56d5abaa7` | `software/identify-env/bin/python` |
-| `--worker-pythonpath` | Search path containing the identification checkout and these helpers | Environment setup | Same identification source | `software/rfx-identification:sim/n6_stop_rule:sim` |
-| `--n6-partb-input-1` | Output root for the earlier square-filter optimizer | Current driver | Current scripts | `runs/stop-optimizer` |
-| `--request`, `--response` | Worker input JSON and output JSON | Parent driver, then worker | Same driver/worker pair | `runs/stop-optimizer/request.json`, `runs/stop-optimizer/response.json` |
-| `--deadline` | Absolute wall-clock deadline in Unix seconds | Parent launcher | Not applicable | Omit for no explicit deadline |
-| `--mode` | Driver setup, initial evaluation, run or smoke | User setting | Same driver | `run` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--work-root` | Root containing named native record folders and their metadata | Acquisition plus original record preparation | `runs` |
+| `--record` | One of the eight names in `n6_replay.RECORDS` | User setting | `n1-case1` |
+| `--cache-root` | New directory for cached prefix identifications | Current replay (`b56d5abaa7`) | `runs/stop-cache` |
+| `--out` | New replay or optimizer result directory | Current command | `runs/stop-replay` |
+| `--memory-gib` | Actual maximum host memory available for identification | Resource setting | `88` |
+| `--n6-rule-revision-1` | Public identification-source revision; checksum also checked | External checkout (`b56d5abaa7`) | `b56d5abaa7` |
+| `PYTHONPATH` | Installed pole-identification package for replay | External checkout (CPU `b56d5abaa7`) | `software/rfx-identification` |
+| `--worker-python` | Python executable in the separate CPU identification environment | Environment installation (JAX 0.10.2 and rfx `b56d5abaa7`) | `software/identify-env/bin/python` |
+| `--worker-pythonpath` | Search path containing the identification checkout and these helpers | Environment setup | `software/rfx-identification:sim/n6_stop_rule:sim` |
+| `--n6-partb-input-1` | Output root for the earlier square-filter optimizer | Current driver | `runs/stop-optimizer` |
+| `--request`, `--response` | Worker input JSON and output JSON | Parent driver, then worker | `runs/stop-optimizer/request.json`, `runs/stop-optimizer/response.json` |
+| `--deadline` | Absolute wall-clock deadline in Unix seconds | Parent launcher | Omit for no explicit deadline |
+| `--mode` | Driver setup, initial evaluation, run or smoke | User setting | `run` |
 
 The square driver creates the plumbing and evaluation-zero checkpoints before the continuation. The runner sets the design revision and CUDA device.
 

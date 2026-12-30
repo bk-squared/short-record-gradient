@@ -41,13 +41,13 @@ For the patch sensitivity, after the first step run:
 python sim/openems/o2_openems.py --kind patch --out runs/openems-patch --gate runs/openems-tutorial --openems-checkout software/openEMS --rfx-checkout software/rfx-cavity
 ```
 
-| Argument | Meaning | File or folder expected | Written by | Required revision | Example relative path or value |
-|---|---|---|---|---|---|
-| `--kind` | Tutorial comparison, dielectric-Q cavity, or patch | `comparator`, `1000`, `300`, or `patch` | User setting | openEMS 0.37.0 | `1000` |
-| `--out` | New simulation and reduction directory | Output folder | Current step | Current companion scripts | `runs/openems-cavity` |
-| `--gate` | Successful tutorial comparison and pilot pole | Folder containing `comparator.json` and `pilot_pole.json` | First command | Same tutorial and bindings as second step | `runs/openems-tutorial` |
-| `--openems-checkout` | External tutorial source tree | Folder containing `python/Tutorials/Simple_Patch_Antenna.py` | External checkout | `2000574e` | `software/openEMS` |
-| `--rfx-checkout` | Source tree containing the tutorial comparison helper | Folder containing `tests/crossval/_openems_tutorial_gate.py` | External checkout | `fdcbad7` | `software/rfx-cavity` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--kind` | Tutorial comparison, dielectric-Q cavity, or patch; `comparator`, `1000`, `300`, or `patch` | User setting (openEMS 0.37.0) | `1000` |
+| `--out` | New simulation and reduction directory; output folder | Current step | `runs/openems-cavity` |
+| `--gate` | Successful tutorial comparison and pilot pole; folder containing `comparator.json` and `pilot_pole.json` | First command | `runs/openems-tutorial` |
+| `--openems-checkout` | External tutorial source tree; folder containing `python/Tutorials/Simple_Patch_Antenna.py` | External checkout (`2000574e`) | `software/openEMS` |
+| `--rfx-checkout` | Source tree containing the tutorial comparison helper; folder containing `tests/crossval/_openems_tutorial_gate.py` | External checkout (`fdcbad7`) | `software/rfx-cavity` |
 
 Compare the `cavity_q1000` or `patch` rows of `law.csv` with `data/openems_law.csv`, matching `T_over_tau`.
 With the openEMS build of `environments/openems.md`, two reruns gave the stored rows digit for digit (floor 0.00287215 on

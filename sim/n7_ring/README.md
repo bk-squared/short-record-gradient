@@ -59,20 +59,20 @@ The comparison checks reference length and two-window pole stability before emit
 If it refuses the reference length, preserve that output and follow the explicit second-pass policy rather than treating
 an incomplete reference as valid. The raw arrays are excluded; the acquisition scripts regenerate them.
 
-| Argument | Expected artifact and meaning | Earlier writer | Required revision | Example relative path or value |
-|---|---|---|---|---|
-| `mode` | Tutorial comparison (`reproduce`) or finite-duration acquisition (`run`) | User setting | Meep 1.34.0 | `run` |
-| `--root`, `--n7-meep-input-1` | Output root holding `reproduction.json` | First command | Current companion scripts | `runs/ring` |
-| `--n7-meep-input-2` | Prefix used to name the local log in metadata | Local launcher | Not applicable | `runs/ring/log-` |
-| `--p` | Logarithmic perturbation of ring epsilon | User setting | Same geometry | `0` for nominal |
-| `--name` | Record role used by later reduction | User setting | Same scripts | `nominal` |
-| `--duration` | Optional physical cutoff in Meep time units | Reference metadata, or explicit duration study | Same source | Omit to use the reproduced reference duration |
-| `root` of `n7_analyse.py` | Original nominal/perturbed pointer JSONs, records and reference checks | Full acquisition and comparison preparation | Same source | `runs/ring` |
-| `--n7b-meep-input-1`, `--root` of `n7b_meep.py` | Composite bus/ring acquisition root | Current composite command | Same Meep | `runs/ring-composite` |
-| `--n7b-meep-input-2` | Composite log prefix | Local launcher | Not applicable | `runs/ring-composite/log-` |
-| `--records` of `n7b_c2_cause.py` | Three native field records | Composite acquisition | Same Meep | `runs/ring-composite/nominal/record.npz` and two perturbed files |
-| `--baseline-json` | Baseline composite calibration JSON | `n7b_calibrate.py` | Same source | `runs/ring-composite/calibration.json` |
-| `--out` | New composite analysis directory | Current command | Same source | `runs/ring-composite-analysis` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `mode` | Tutorial comparison (`reproduce`) or finite-duration acquisition (`run`) | User setting (Meep 1.34.0) | `run` |
+| `--root`, `--n7-meep-input-1` | Output root holding `reproduction.json` | First command | `runs/ring` |
+| `--n7-meep-input-2` | Prefix used to name the local log in metadata | Local launcher | `runs/ring/log-` |
+| `--p` | Logarithmic perturbation of ring epsilon | User setting | `0` for nominal |
+| `--name` | Record role used by later reduction | User setting | `nominal` |
+| `--duration` | Optional physical cutoff in Meep time units | Reference metadata, or explicit duration study | Omit to use the reproduced reference duration |
+| `root` of `n7_analyse.py` | Original nominal/perturbed pointer JSONs, records and reference checks | Full acquisition and comparison preparation | `runs/ring` |
+| `--n7b-meep-input-1`, `--root` of `n7b_meep.py` | Composite bus/ring acquisition root | Current composite command | `runs/ring-composite` |
+| `--n7b-meep-input-2` | Composite log prefix | Local launcher | `runs/ring-composite/log-` |
+| `--records` of `n7b_c2_cause.py` | Three native field records | Composite acquisition | `runs/ring-composite/nominal/record.npz` and two perturbed files |
+| `--baseline-json` | Baseline composite calibration JSON | `n7b_calibrate.py` | `runs/ring-composite/calibration.json` |
+| `--out` | New composite analysis directory | Current command | `runs/ring-composite-analysis` |
 
 `n7b_meep.py` adds bus waveguides and mode monitors; `--gap` is ring-to-bus spacing (default 0.2),
 `--fcen` the pulse center (default 0.13), and `--bus-only` removes the ring for normalization.

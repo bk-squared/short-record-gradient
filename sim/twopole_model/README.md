@@ -23,11 +23,11 @@ Fig. 9 uses the smaller first calculation. `n4_shift.py` is an earlier objective
 relative to 6.6 decay times; it writes results beside itself and must not be substituted for the untruncated
 reference in Section VII-B.
 
-| Argument | Meaning | Expected artifact | Written by | Required revision | Example relative path or value |
-|---|---|---|---|---|---|
-| `--output` in `synthesis_designs.py` | Destination CSV for the small synthesis scan | New CSV | First command | Current companion scripts | `runs/synthesis_designs.csv` |
-| `--output` in `n4c_chebyshev.py` | Destination JSON for the extended synthesis scan | New JSON | Third command | Current companion scripts | `runs/chebyshev_extended.json` |
-| `--chunk-rows` | Number of design rows evaluated together; bounds host memory | Positive integer | User setting | Current companion scripts | `64` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--output` in `synthesis_designs.py` | Destination CSV for the small synthesis scan; new CSV | First command | `runs/synthesis_designs.csv` |
+| `--output` in `n4c_chebyshev.py` | Destination JSON for the extended synthesis scan; new JSON | Third command | `runs/chebyshev_extended.json` |
+| `--chunk-rows` | Number of design rows evaluated together; bounds host memory; positive integer | User setting | `64` |
 
 `WEIGHTS=(0.25,0.5,1,2,4)` and `EDGES=(0.5,0.75,1,1.5,2)` in `n4b_mechanism.py` set the 25 objectives.
 The main equal-pole case is `J_w1_a1`. The dense duration grid has spacing 0.05 decay time.

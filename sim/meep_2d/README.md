@@ -32,19 +32,19 @@ Compare the curves with `data/meep_law_round5.csv`, `data/meep_law_round6_q3000.
 `data/table3/meep_completion_round6{,_new}.csv`. Use 0.02 absolute error-to-estimate ratio for the law and
 compare the one-percent completion crossings at the sampled times. No scheduler variables are read by these direct commands.
 
-| Argument | Expected file or folder and meaning | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--out` | New directory of reference traces, DFTs and reduced data | Current step | Meep 1.34.0 | `runs/meep-new` |
-| `--prior` of `xm_round4.py` | `xm_reference.json`, `tutorial.json`, `tutorial.log` | `xm_meep.py` for reference; supplied original receipt or tutorial generator | Same Meep and NumPy | `runs/meep-stage1` |
-| `--prior` of `lm_round5.py` | Q 300/1000 `q*_reference_modes.npz` | `xm_round4.py` | Same Meep | `runs/meep-stage4` |
-| `--stage1` | Successful tutorial metadata | Supplied tutorial receipt or generator | Same Meep | `runs/meep-stage1` |
-| `--round4` | Signed Q 300/1000 reference traces | `xm_round4.py` | Same Meep | `runs/meep-stage4` |
-| `--round5` | `references.json` and Q 3000 reference traces | `lm_round5.py` | Same Meep | `runs/meep-stage5` |
-| `--adjoints` | `references.json` containing the old adjoint source end times | Supplied `lm_round5_adjoints.py` or original reference JSON | Meep 1.34.0 | `runs/meep-adjoints` |
-| `--mode` | Reprocess Q 300/1000 (`old`) or acquire smaller-step Q 3000 (`new`) | User setting | Current companion scripts | `new` |
-| `--runs` of `collect_round6.py` | Original run packaging including exit codes, timings and results | Original wrappers, not the direct commands | Same solver | `runs` |
-| `--collect-round6-record-1` | Relative name of the old completion run under `--runs` | Original wrapper | Same solver | `meep-old` |
-| `--collect-round6-record-2` | Relative name of the new completion run under `--runs` | Original wrapper | Same solver | `meep-new` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--out` | New directory of reference traces, DFTs and reduced data | Current step (Meep 1.34.0) | `runs/meep-new` |
+| `--prior` of `xm_round4.py` | `xm_reference.json`, `tutorial.json`, `tutorial.log` | `xm_meep.py` for reference; supplied original receipt or tutorial generator | `runs/meep-stage1` |
+| `--prior` of `lm_round5.py` | Q 300/1000 `q*_reference_modes.npz` | `xm_round4.py` | `runs/meep-stage4` |
+| `--stage1` | Successful tutorial metadata | Supplied tutorial receipt or generator | `runs/meep-stage1` |
+| `--round4` | Signed Q 300/1000 reference traces | `xm_round4.py` | `runs/meep-stage4` |
+| `--round5` | `references.json` and Q 3000 reference traces | `lm_round5.py` | `runs/meep-stage5` |
+| `--adjoints` | `references.json` containing the old adjoint source end times | Supplied `lm_round5_adjoints.py` or original reference JSON (Meep 1.34.0) | `runs/meep-adjoints` |
+| `--mode` | Reprocess Q 300/1000 (`old`) or acquire smaller-step Q 3000 (`new`) | User setting | `new` |
+| `--runs` of `collect_round6.py` | Original run packaging including exit codes, timings and results | Original wrappers, not the direct commands | `runs` |
+| `--collect-round6-record-1` | Relative name of the old completion run under `--runs` | Original wrapper | `meep-old` |
+| `--collect-round6-record-2` | Relative name of the new completion run under `--runs` | Original wrapper | `meep-new` |
 
 The collector expects additional original packaging and is unnecessary for reading the direct CSV outputs.
 `xm_meep.py` sets resolution 2 cells/mm, material endpoints 2.2 and 3.0, a 13 x 12 MaterialGrid at weight 0.5,

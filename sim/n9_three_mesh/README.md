@@ -31,22 +31,22 @@ checks the reference and reduces the time sweep with the supplied channel floors
 `diag_rank/` diagnoses the rank/noise limit. `noport/` removes port loading and reads field-update coefficients.
 Those are distinct studies, not interchangeable ways to regenerate the summary.
 
-| Argument | Expected artifact | Earlier writer | Required revision | Example relative path or value |
-|---|---|---|---|---|
-| `--out` | New acquisition or analysis directory | Current stage | Current scripts | `runs/mesh-0.5` |
-| `--dx-mm` | Uniform cell size in mm | User setting | Same scene | `0.5` |
-| `--n9-run-revision-1`, `--n9-analyse-revision-2`, `--noport-run-revision-1` | Companion scene revision, matching `ACC_SOURCE_SHA` | Clean public checkout | Current companion revision | Output of `git rev-parse HEAD` |
-| `--n9-analyse-revision-1`, `--noport-run-revision-2` | CPU identification revision | Public rfx checkout | `b56d5abaa7` | `b56d5abaa7` |
-| `--mesh-dir`, `--record-dir` | Mesh acquisition, raw reference/tangent and metadata | `n9_run.py` | rfx `fdcbad7` | `runs/mesh-0.5` |
-| `--noise-dir`, `--n9-analyse-input-3` | Channel floors and rank tests | Supplied in `noise/` | Matching mesh | `sim/n9_three_mesh/noise/dx0p25` |
-| `--fig-three-mesh-input-1`, `--fig-step3-two-mesh-input-1` | Root of original per-mesh analysis folders | `n9_analyse.py` | Same identification | `runs/mesh-analysis` |
-| `--mesh-record-1`, `--mesh-record-2`, `--mesh-record-3` | Relative per-mesh analysis JSON names | `n9_analyse.py` | Same identification | `coarse/analysis.json`, `middle/analysis.json`, `fine/analysis.json` |
-| `--centre2-step3-input-1`, `--centre2-step3-input-2` | Coarse and intermediate reference analyses | `n9_analyse.py` | Same identification | `runs/mesh-analysis/coarse.json`, `runs/mesh-analysis/middle.json` |
-| `--centre2-step3-input-3`, `--centre2-step3-input-4`, `--centre2-step3-input-5` | Original labels of coarse, intermediate and fine extra-probe records | Acquisition metadata | Same source | Names in the corresponding metadata |
-| `--centre2-step3-input-6` | Stored coarse-mode comparison | Original reference analysis | Same source | `runs/mesh-analysis/stored.json` |
-| `--centre2-step3-input-7`, `--centre2-step3-input-8` | Existing intermediate analysis and fine mesh root | Original mesh analysis | Same source | `runs/mesh-analysis`, `runs/mesh-0.125` |
-| `--centre2-step3-input-9`, `--centre2-step3-input-10` | Original and selected mesh acquisition roots | Acquisition | Same source | `runs/mesh-0.5`, `runs/mesh-0.125` |
-| `--centre2-cause-input-1`, `--diag-rank-input-1`, `--real-noise-input-2` | Original analysis containing poles, rank and noise reference | Original analysis; full file not distributed | Same identification | `runs/mesh-analysis/stored.json` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--out` | New acquisition or analysis directory | Current stage | `runs/mesh-0.5` |
+| `--dx-mm` | Uniform cell size in mm | User setting | `0.5` |
+| `--n9-run-revision-1`, `--n9-analyse-revision-2`, `--noport-run-revision-1` | Companion scene revision, matching `ACC_SOURCE_SHA` | Clean public checkout | Output of `git rev-parse HEAD` |
+| `--n9-analyse-revision-1`, `--noport-run-revision-2` | CPU identification revision | Public rfx checkout (`b56d5abaa7`) | `b56d5abaa7` |
+| `--mesh-dir`, `--record-dir` | Mesh acquisition, raw reference/tangent and metadata | `n9_run.py` (rfx `fdcbad7`) | `runs/mesh-0.5` |
+| `--noise-dir`, `--n9-analyse-input-3` | Channel floors and rank tests | Supplied in `noise/` | `sim/n9_three_mesh/noise/dx0p25` |
+| `--fig-three-mesh-input-1`, `--fig-step3-two-mesh-input-1` | Root of original per-mesh analysis folders | `n9_analyse.py` | `runs/mesh-analysis` |
+| `--mesh-record-1`, `--mesh-record-2`, `--mesh-record-3` | Relative per-mesh analysis JSON names | `n9_analyse.py` | `coarse/analysis.json`, `middle/analysis.json`, `fine/analysis.json` |
+| `--centre2-step3-input-1`, `--centre2-step3-input-2` | Coarse and intermediate reference analyses | `n9_analyse.py` | `runs/mesh-analysis/coarse.json`, `runs/mesh-analysis/middle.json` |
+| `--centre2-step3-input-3`, `--centre2-step3-input-4`, `--centre2-step3-input-5` | Original labels of coarse, intermediate and fine extra-probe records | Acquisition metadata | Names in the corresponding metadata |
+| `--centre2-step3-input-6` | Stored coarse-mode comparison | Original reference analysis | `runs/mesh-analysis/stored.json` |
+| `--centre2-step3-input-7`, `--centre2-step3-input-8` | Existing intermediate analysis and fine mesh root | Original mesh analysis | `runs/mesh-analysis`, `runs/mesh-0.125` |
+| `--centre2-step3-input-9`, `--centre2-step3-input-10` | Original and selected mesh acquisition roots | Acquisition | `runs/mesh-0.5`, `runs/mesh-0.125` |
+| `--centre2-cause-input-1`, `--diag-rank-input-1`, `--real-noise-input-2` | Original analysis containing poles, rank and noise reference | Original analysis; full file not distributed | `runs/mesh-analysis/stored.json` |
 
 `N9_IDENT_PYTHONPATH` must select the separate `b56d5abaa7` checkout; `N9_PLAIN_PYTHONPATH` selects the acquisition
 checkout for plain readout. A worker's `--worker-input` NPZ and `--worker-output` JSON are written by the parent analysis.

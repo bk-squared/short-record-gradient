@@ -12,11 +12,11 @@ The intended sequence first runs [the earlier perturbed-response calculation](..
 then loads its raw input descriptions and diagnosis module, forms a nominal reduced pencil and takes a JVP.
 Use CPU JAX/jaxlib 0.10.2, NumPy 2.4.6 and SciPy with float64.
 
-| Argument | Expected file or folder | Earlier writer | Required revision | Example relative path |
-|---|---|---|---|---|
-| `--extrap-pencil-ad-output-root` | New pencil-comparison output directory | This script | Current scripts | `runs/extrap-pencil` |
-| `--extrap-pencil-ad-rfx-checkout` | External rfx identification source | External checkout | `f5271ac350` | `software/rfx-extrapolation` |
-| `--extrap-pencil-ad-predecessor-results` | Result directory of the earlier perturbed-response comparison | `round35_extrapfd/extrap_fd.py` | Same identification source | `runs/extrap-fd` |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--extrap-pencil-ad-output-root` | New pencil-comparison output directory | This script | `runs/extrap-pencil` |
+| `--extrap-pencil-ad-rfx-checkout` | External rfx identification source | External checkout (`f5271ac350`) | `software/rfx-extrapolation` |
+| `--extrap-pencil-ad-predecessor-results` | Result directory of the earlier perturbed-response comparison | `round35_extrapfd/extrap_fd.py` | `runs/extrap-fd` |
 
 The runner supplies the earlier comparison and checkout. Verify the corrected cells separately with
 

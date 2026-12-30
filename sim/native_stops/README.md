@@ -42,16 +42,16 @@ The source comparison requires Q within 1 % of 2492.1997 and frequency within ha
 For the error ratios, use 0.02 absolute ratio as a rerun tolerance. Reproduce the inclusion filter `in_range`
 when comparing with the plotted 63 stops.
 
-| Argument | Meaning | File or folder expected | Written by | Required revision | Example relative path or value |
-|---|---|---|---|---|---|
-| `--out` in an acquisition | New directory for native samples and metadata | Output folder | Acquisition step | Matching solver below | `runs/native-case1` |
-| `--rfx-checkout` | Comparison/geometry source for openEMS and cavity-depth helpers; case1 uses the package/source exports above | Public source tree | External checkout | `fdcbad7` | `software/rfx-cavity` |
-| `case_dir` of `n1_analyse.py` | Acquired samples, derivatives and stopping times of the solver's criteria | Folder with `reference.npz` and `meta.json` | First command | CPU identification `b56d5abaa7` | `runs/native-case1` |
-| `--threads` in `n1_case2_openems.py` | openEMS CPU threads | Positive integer | User setting | openEMS 0.37.0, CSXCAD 0.7.0 | `8` |
-| `--stored` in `n1_case3_meep.py` | Q 3000 reference and its law curve | Folder with `reference.json` and `law.csv` | `meep_2d/meep_round6.py --mode new` | Meep 1.34.0 | `runs/meep-new` |
-| `--stored` / `--n8-analyse-input-1` in `n8_analyse.py` | Previously acquired cavity used for comparison | Directory with plan.json and reference.npz | `cavity_rfx/h_run.py` | CPU identification `b56d5abaa7` | `runs/cavity/board_2` |
-| `--record-dir` | Wire-depth acquisition root | Folder with `reference.npz`, `meta.json` and grid metadata | `n8_run.py` | rfx `fdcbad7` | `runs/depth-0.5` |
-| `--n8-run-scene-sha` | Revision of the included cavity acquisition implementation | Revision string; not a file | Original implementation inventory | No separately versioned public revision identified | No verified public value |
+| Argument | Meaning | Source | Example |
+|---|---|---|---|
+| `--out` in an acquisition | New directory for native samples and metadata; output folder | Acquisition step | `runs/native-case1` |
+| `--rfx-checkout` | Comparison/geometry source for openEMS and cavity-depth helpers; case1 uses the package/source exports above; public source tree | External checkout (`fdcbad7`) | `software/rfx-cavity` |
+| `case_dir` of `n1_analyse.py` | Acquired samples, derivatives and stopping times of the solver's criteria; folder with `reference.npz` and `meta.json` | First command (CPU identification `b56d5abaa7`) | `runs/native-case1` |
+| `--threads` in `n1_case2_openems.py` | openEMS CPU threads; positive integer | User setting (openEMS 0.37.0, CSXCAD 0.7.0) | `8` |
+| `--stored` in `n1_case3_meep.py` | Q 3000 reference and its law curve; folder with `reference.json` and `law.csv` | `meep_2d/meep_round6.py --mode new` (Meep 1.34.0) | `runs/meep-new` |
+| `--stored` / `--n8-analyse-input-1` in `n8_analyse.py` | Previously acquired cavity used for comparison; directory with plan.json and reference.npz | `cavity_rfx/h_run.py` (CPU identification `b56d5abaa7`) | `runs/cavity/board_2` |
+| `--record-dir` | Wire-depth acquisition root; folder with `reference.npz`, `meta.json` and grid metadata | `n8_run.py` (rfx `fdcbad7`) | `runs/depth-0.5` |
+| `--n8-run-scene-sha` | Revision of the included cavity acquisition implementation; revision string; not a file | Original implementation inventory | No verified public value |
 
 For an independent openEMS cavity acquisition:
 

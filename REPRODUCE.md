@@ -209,20 +209,20 @@ The guides give the differences observed.
 File names are relative to `data/`. Braces list alternatives that share a directory or a suffix.
 All items are drawn or computed from these files without a solver.
 
-| Item | Script | Data files | Studies |
-|---|---|---|---|
-| Fig. 1 | [fig_concept.py](figures/fig_concept.py) | Closed form in the script | — |
-| Fig. 2 | [fig_structures.tex](figures/tikz/fig_structures.tex) | Dimensions in the drawing | 1, 3, 7 for geometry |
-| Fig. 3 | [fig_filter.tex](figures/tikz/fig_filter.tex) and [fig_circ_cavity.py](figures/fig_circ_cavity.py) | Dimensions in (a), `two_pole_circ_wall_mask.npy` for (b) | 8 and 13 for geometry |
-| Fig. 4 | [fig_floor.py](figures/fig_floor.py) | `H_board{1,2}_h_tables.json`, `cavity_bins_{1,2}.json`, `cavity_other_modes.csv`, `meep_law_round5.csv`, `meep_law_round6_q3000.csv`, `{patch,notch,openems}_law.csv`, `detuning_per_bin.csv` | 1, 2, 3, 5, 7, 8 |
-| Fig. 5 | [fig_end_criteria.py](figures/fig_end_criteria.py) | `energy_stop_cavity_{s11_gradient,stops}.csv`, `stop_summary.csv`, `stop_spectra_cavity_fine.csv` | 15 |
-| Fig. 6 | [fig_stops.py](figures/fig_stops.py) | `table2/{combined.csv,case2_samecount.json,samecount.json}` | 14 |
-| Fig. 7 | [fig_extrapolation.py](figures/fig_extrapolation.py) | `H_board2_h_tables.json`, `cavity_bins_2.json`, `d1_tm110_gradients.csv`, `coupling/n11_cells.csv` | 1, 17, 18 |
-| Fig. 8 | [fig_optimum_pair.py](figures/fig_optimum_pair.py) | `onepole_scan_round39.csv`, `two_pole_circ_{scan,optimum}.csv`, `two_pole_circ_optimum_4p6tau.json`, `two_pole_square_loop.csv`, `dl2_final_designs.csv` | 8, 9, 11, 13 |
-| Fig. 9 | [fig_synthesis.py](figures/fig_synthesis.py) | `twopole_model/synthesis_designs.csv` | 30 |
-| Table I | [table1_solvers.py](tables/table1_solvers.py) | `table1/cavity_tm110_floor.json`, `cavity_other_modes.csv`, `meep_law_round5.csv`, `meep_law_round6_q3000.csv`, `{patch,notch,openems}_law.csv` | 2, 3, 5, 7, 19 |
-| Table II | [table2_stops.py](tables/table2_stops.py) | `energy_stop_cavity_{stops,extra}.csv`, `stop_summary.csv`, `dft_stop_cavity.json` | 15 |
-| Table III | [table3_cost.py](tables/table3_cost.py) | `table1/cavity_tm110_floor.json`, `extrapolation_dense/{cavity_q2607,cavity_q5025,cavity_fine,patch,meep}.csv`, `table3/patch_completion.csv` | 3, 7, 19, 38 |
+| Item | Script | Data files |
+|---|---|---|
+| Fig. 1 | [fig_concept.py](figures/fig_concept.py) | Closed form in the script |
+| Fig. 2 | [fig_structures.tex](figures/tikz/fig_structures.tex) | Dimensions in the drawing |
+| Fig. 3 | [fig_filter.tex](figures/tikz/fig_filter.tex) and [fig_circ_cavity.py](figures/fig_circ_cavity.py) | Dimensions in (a), `two_pole_circ_wall_mask.npy` for (b) |
+| Fig. 4 | [fig_floor.py](figures/fig_floor.py) | `H_board{1,2}_h_tables.json`, `cavity_bins_{1,2}.json`, `cavity_other_modes.csv`, `meep_law_round5.csv`, `meep_law_round6_q3000.csv`, `{patch,notch,openems}_law.csv`, `detuning_per_bin.csv` |
+| Fig. 5 | [fig_end_criteria.py](figures/fig_end_criteria.py) | `energy_stop_cavity_{s11_gradient,stops}.csv`, `stop_summary.csv`, `stop_spectra_cavity_fine.csv` |
+| Fig. 6 | [fig_stops.py](figures/fig_stops.py) | `table2/{combined.csv,case2_samecount.json,samecount.json}` |
+| Fig. 7 | [fig_extrapolation.py](figures/fig_extrapolation.py) | `H_board2_h_tables.json`, `cavity_bins_2.json`, `d1_tm110_gradients.csv`, `coupling/n11_cells.csv` |
+| Fig. 8 | [fig_optimum_pair.py](figures/fig_optimum_pair.py) | `onepole_scan_round39.csv`, `two_pole_circ_{scan,optimum}.csv`, `two_pole_circ_optimum_4p6tau.json`, `two_pole_square_loop.csv`, `dl2_final_designs.csv` |
+| Fig. 9 | [fig_synthesis.py](figures/fig_synthesis.py) | `twopole_model/synthesis_designs.csv` |
+| Table I | [table1_solvers.py](tables/table1_solvers.py) | `table1/cavity_tm110_floor.json`, `cavity_other_modes.csv`, `meep_law_round5.csv`, `meep_law_round6_q3000.csv`, `{patch,notch,openems}_law.csv` |
+| Table II | [table2_stops.py](tables/table2_stops.py) | `energy_stop_cavity_{stops,extra}.csv`, `stop_summary.csv`, `dft_stop_cavity.json` |
+| Table III | [table3_cost.py](tables/table3_cost.py) | `table1/cavity_tm110_floor.json`, `table3/patch_completion.csv`; `cavity_q2607.csv`, `cavity_q5025.csv`, `cavity_fine.csv`, `patch.csv`, and `meep.csv` in `extrapolation_dense/` |
 
 Fig. 7 marks a subset of the evaluated times; [study 38](sim/extrapolation_dense/README.md) gives the others, which Section VI and
 Table III use. In the patch row of Table III, the time requires the sensitivity within 1% and |S11| within 0.05 dB.
