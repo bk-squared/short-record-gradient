@@ -24,7 +24,7 @@ An original command can override a default. The commands above state the setting
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### Fig. R4 and IV-D
+### Response letter Fig. R4, cavity
 
 Use CPU float64 for A and the coefficient twin for A32. Recheck nominal, amplitude probe and both signs at 29, 58 and 116 increments before Richardson extrapolation. The original float32 GPU coefficient test stopped before the difference comparison.
 

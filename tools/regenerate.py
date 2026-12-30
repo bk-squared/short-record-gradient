@@ -260,6 +260,11 @@ def transform(content, spec):
         content = re.sub(rb'"(?:[^"\\]|\\.)*"', relocate, content)
     if 'drop_columns' in spec:
         content = drop_csv_columns(content, spec['drop_columns'])
+    if 'keep_boards' in spec:
+        lines = content.splitlines(keepends=True)
+        index = next(csv.reader([lines[0].decode()])).index('board')
+        content = lines[0] + b''.join(line for line in lines[1:]
+                                     if next(csv.reader([line.decode()]))[index] in spec['keep_boards'])
     if 'rename_columns' in spec:
         header, separator, remainder = content.partition(b'\n')
         ending = b'\r' if header.endswith(b'\r') else b''
@@ -418,6 +423,11 @@ def derived(n11_content=None):
                         '--output', str(destination)], check=True, stdout=subprocess.PIPE, cwd=ROOT)
         out['twopole_model/synthesis_designs.csv'] = destination.read_bytes()
     with tempfile.TemporaryDirectory() as directory:
+        destination = Path(directory) / 'errors.csv'
+        subprocess.run([sys.executable, str(ROOT/'sim/coupled_resonator_filters/filter_table.py'),
+                        '--output', str(destination)], check=True, stdout=subprocess.PIPE, cwd=ROOT)
+        out['coupled_resonator_filters/errors.csv'] = destination.read_bytes()
+    with tempfile.TemporaryDirectory() as directory:
         inputs = Path(directory) / 'd1'
         shutil.copytree(DATA/'d1_inputs', inputs)
         subprocess.run([sys.executable, str(ROOT/'sim/cavity_rfx/d1_summarize.py'),
@@ -426,7 +436,7 @@ def derived(n11_content=None):
     return out
 
 
-RECOMPUTED = ('twopole_model/synthesis_designs.csv', 'd1_tm110_gradients.csv', 'energy_stop_cavity_extra.csv',
+RECOMPUTED = ('twopole_model/synthesis_designs.csv', 'coupled_resonator_filters/errors.csv', 'd1_tm110_gradients.csv', 'energy_stop_cavity_extra.csv',
               'two_pole_circ_scan.csv', 'two_pole_circ_optimum.csv')
 RECOMPUTED_TOLERANCE = 1e-6
 

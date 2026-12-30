@@ -1,6 +1,6 @@
 # Cavity without port loading
 
-This auxiliary calculation separates dielectric loss and wire-port loading in the mesh comparison of Section VIII-C.
+This auxiliary calculation separates dielectric loss and wire-port loading in the mesh comparison of Section VIII-B.
 `noport_run.py` acquires the field response, reads the realized loss coefficients, and identifies its pole.
 The parent [mesh instructions](../README.md) describe the geometry and comparison.
 Use float32 rfx `fdcbad7` for acquisition and CPU float64 rfx `b56d5abaa7` for identification, with JAX 0.10.2,
@@ -61,7 +61,7 @@ remain outside this direct sequence.
 
 Use the [solver setup](../../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### VIII-C, no-port control
+### VIII-B, no-port control
 
 Inspect coefficients on three meshes, then acquire and identify the two supported no-port records at 0.5 and 0.25 mm.
 

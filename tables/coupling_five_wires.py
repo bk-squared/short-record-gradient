@@ -1,4 +1,4 @@
-"""Print the port-coupling table whose ranges Section VI quotes; it is not printed in the paper."""
+"""Print the selected times of study 17. Section VI-D uses the denser grids of study 38."""
 import sys
 from _checks import Checks, rows
 

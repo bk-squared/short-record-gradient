@@ -33,7 +33,7 @@ def main():
         ('resolved ratio', resolved, ('0.981', '1.014')),
         ('stop time', [float(r['alpha_T']) for r in combined], ('0.98', '14.95')),
         ('patch ratio Eq. (3)', low, ('1.587', '1.691')),
-        ('patch ratio Eq. (6)', delayed, ('1.040', '1.052')),
+        ('patch ratio Eq. (8)', delayed, ('1.040', '1.052')),
     ]:
         for side, value, target in zip(('min', 'max'), (min(values), max(values)), targets):
             print('Fig. 6 ' + label + ' ' + side + ': ' + c.cell(label + side, value, target))

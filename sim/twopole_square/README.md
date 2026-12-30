@@ -6,7 +6,11 @@ Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each
 
 ### Fig. R1, starts and step sizes
 
-The square start gate runs first. The comparator uses the two supplied iteration tables. Eight paths run to iteration 80 and the four continued paths to 120. Fig. R1 uses the iteration-80 endpoint evaluations of the last ten design means.
+The comparator uses the two supplied iteration tables. All eight additional paths run to iteration 80.
+Four continue to iteration 120 (`a1_half`, `b_over`, `b_under` and `b_half`). For these four paths Fig. R1
+uses the continued trajectories and the endpoints in `runs/ends120/ends.csv`. The other four endpoints
+come from `runs/ends80/ends.csv`. Each endpoint evaluates the mean of the last ten designs, including the
+final iteration. The comparator supplies the two original endpoints.
 
 ```sh
 python tools/run_study.py --list 12

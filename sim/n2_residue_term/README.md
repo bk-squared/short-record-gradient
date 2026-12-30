@@ -1,6 +1,6 @@
 # Excitation timing and the residue contribution
 
-Section IV-B corrects the late start of a resonant response using the pulse-envelope peak. Sections II and III also use the openEMS tutorial minimum and its record cutoff.
+Section IV-B tests the excitation delay of Eq. (8) using the pulse-envelope peak. Section III-A gives the patch minimum in the openEMS tutorial.
 
 Use rfx `7ae9716`/JAX 0.10.2/NumPy 2.4.6 for the patch; openEMS 0.37.0/CSXCAD 0.7.0 for the tutorial patch; and separate CPU float64 rfx `b56d5abaa7` for identification. The Meep reduced rows use Meep 1.34.0 and NumPy 1.26.4. See [the environments](../../environments/README.md).
 
@@ -97,7 +97,7 @@ python sim/n2_residue_term/n2_analyse.py runs/residue
 
 The small original tutorial reference is under `inputs/round14_results/comparator/`.
 The analysis first checks both acquisition comparators and refuses downstream calculations on a failure.
-This is a source-complete direct chain by inspection; native solver execution has not been performed here.
+Study 23 ran both solvers and the reductions from a clean clone on 2026-12-14.
 
 ## Run from a clean clone
 
@@ -116,4 +116,4 @@ This stage uses NumPy, SciPy and the plotting environment on CPU, rfx 7ae9716 on
 
 Order of operations follows `prepare.py` → `n2_rfx_patch.py` → `n2_openems_patch.py` → `n2_analyse.py` → `n2_stopstep.py` → `n2_route_d.py` → `reduce_study.py`.
 
-The projected files under `runs/reduced/data/` are `n2_residue_term/meep_rows.json`, `n2_residue_term/openems/law_at_dips.csv`, `n2_residue_term/openems/stopstep/stopstep.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 23 --out data` installs these files for the readers.
+The projected files under `runs/reduced/data/` are `n2_residue_term/meep_rows.json`, `n2_residue_term/delay_ratio_rfx.csv`, `n2_residue_term/delay_ratio_openems.csv`, `n2_residue_term/openems/law_at_dips.csv`, `n2_residue_term/openems/stopstep/stopstep.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 23 --out data` installs these files for the readers.

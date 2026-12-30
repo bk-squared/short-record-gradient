@@ -24,11 +24,6 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import e4_scene as es  # noqa: E402  (first: puts the repo root on sys.path)
-import e1_run  # noqa: E402
-import e1_scene  # noqa: E402
-import e2_run  # noqa: E402
-import e4_method as em  # noqa: E402
-from e1_completion import plain_dft  # noqa: E402
 
 DECLARATION = es.DECLARATION
 W0_ACC_REL_BAR = 1e-5
@@ -69,12 +64,18 @@ def _write(out, rec, arrays):
 
 
 def _channels(ts, names, pm):
+    import e4_method as em
+
     return em.method_channels(ts, names, pm["live"], pm["d_par"], pm["mid"], pm["dz_mid"],
                               pm["dual_x"], pm["dual_y"], es.FIELD_PROBE_NAMES)
 
 
 def w0_forward(ts, names, pm, meta, accs, result, dt, freqs):
     """E1's W0 on the forward pass (``e1_run``'s helpers, E1's bars and gate)."""
+    import e1_run
+    import e1_scene
+    from e1_completion import plain_dft
+
     col = {n: i for i, n in enumerate(names)}
     live = pm["live"]
     ms, v_mid = _channels(ts, names, pm)
@@ -149,13 +150,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--q-d", type=float, required=True, choices=es.Q_D_BOARDS)
+    ap.add_argument("--record-tau-d", type=float, default=es.RECORD_TAU_D,
+                    help="record length in dielectric decay times (default %(default)g, use 17 for the added cavities)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--smoke-steps", type=int, default=None)
     ap.add_argument("--fd-check", action="store_true")
     ap.add_argument("--warm-timing", action="store_true")
     args = ap.parse_args(argv)
+    if not np.isfinite(args.record_tau_d) or args.record_tau_d <= 0:
+        ap.error("--record-tau-d must be positive and finite")
     args.out.mkdir(parents=True, exist_ok=True)
 
+    import e1_run
+    import e2_run
     import jax
     import jax.numpy as jnp
     import rfx
@@ -172,7 +179,7 @@ def main(argv=None):
           f"x64={rec['jax_enable_x64']}", flush=True)
 
     t0 = time.time()
-    sim, info = es.build_e4_scene(args.q_d, quiet=True, measure_walls=True)
+    sim, info = es.build_e4_scene(args.q_d, quiet=True, measure_walls=True, record_tau_d=args.record_tau_d)
     rec["scene_build_wall_s"] = time.time() - t0
     es.print_realized(info)
     rec["scene"] = info
@@ -180,14 +187,14 @@ def main(argv=None):
     dt = float(grid.dt)
     freqs = es.sparam_freqs()
     names = [ch["name"] for ch in info["channels"]]
-    n_R = es.record_steps(args.q_d, dt)
+    n_R = info["record_R_steps"]
     smoke = args.smoke_steps is not None
     n_steps = int(args.smoke_steps) if smoke else n_R
     rec.update({"smoke": smoke, "n_steps": n_steps, "record_s": n_steps * dt,
-                "record_rule": {"R_s": es.record_seconds(args.q_d), "tau_d_s": es.tau_d(args.q_d),
-                                "rule": "n = ceil(8 tau_d / dt)", "n_R": n_R}})
+                "record_rule": {"R_s": info["record_R_s"], "tau_d_s": es.tau_d(args.q_d),
+                                "rule": f"n = ceil({args.record_tau_d:g} tau_d / dt)", "n_R": n_R}})
     print(f"{n_steps} steps ({n_steps * dt * 1e9:.3f} ns){' [SMOKE]' if smoke else ''}; "
-          f"R = 8 tau_d = {n_R} steps", flush=True)
+          f"R = {args.record_tau_d:g} tau_d = {n_R} steps", flush=True)
     walls_ok = info["walls"]["all_walls_exact_on_whole_face"] and not info["walls"]["departures_from_declared"]
     if not walls_ok:
         print("!" * 70 + "\nWALLS: a PEC face is not realized where drawn (recorded; the lead judges)\n"
@@ -257,7 +264,7 @@ def main(argv=None):
     arrays = {
         "dt": np.float64(dt), "n_steps": np.int64(n_steps), "smoke": np.bool_(smoke),
         "q_d": np.float64(args.q_d), "tau_d_s": np.float64(es.tau_d(args.q_d)),
-        "record_R_s": np.float64(es.record_seconds(args.q_d)), "n_R": np.int64(n_R),
+        "record_R_s": np.float64(info["record_R_s"]), "n_R": np.int64(n_R),
         "freq_max_hz": np.float64(sim._freq_max), "s_param_freqs": freqs,
         "band_hz": np.asarray(es.BAND_HZ),
         "method_channel_names": np.asarray(es.METHOD_CHANNELS),

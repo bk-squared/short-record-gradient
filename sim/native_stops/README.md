@@ -1,6 +1,6 @@
 # Stopping criteria in the three solvers
 
-Fig. 6 compares 63 stopping times on ten structures. This folder records native stopping rules and reduces their
+Fig. 6 compares 63 stopping times on six structures in three solvers, one at five port couplings. This folder records native stopping rules and reduces their
 sensitivity errors. The independent single-pole rfx acquisition below is the shortest complete rfx chain in this folder.
 Other structures require the additional inputs listed below.
 
@@ -217,6 +217,6 @@ This stage uses rfx fdcbad7 on CPU, rfx b56d5a on CPU, NumPy, SciPy and the plot
 
 Order of operations follows `n1_cases45.py` → `n1_case5_fine.py` → `w_recompute.py` → `n1_combined.py` → `case2_samecount.py` → `n1_case5_ripple.py` → `n1_case5_samecount.py` → `reduce_study.py`.
 
-openEMS writes the field energy to its log, and tests its EndCriteria, at wall-clock intervals of about 4 s, not at fixed time steps. The native stops of case 2 and the energy stops of case 5 therefore fall on other time steps on a faster or slower machine, and their errors move with them; the poles do not (Q and D agree to 1e-5). A rerun on the lab cluster, at 150-164 million cell updates per second against 146 in the recorded run, moved the case-2 stops from alpha*T 2.24-5.09 to 2.45-5.24 and the case-5 stops from 3.82-7.35 to 3.12-7.96. Its error on the cavity stayed within 1.004-1.010 times Eq. (3), and its error on the patch was 1.039-1.057 times Eq. (6), the excitation-delay estimate, against 1.040-1.052 in the recorded run. On such a rerun `tools/regenerate.py --check` reports the case-2 and case-5 rows of `tables/stops_by_record.py` and the patch ratios of `tables/figure_values.py` as MISMATCH; the distributed logs reproduce the printed values.
+openEMS writes the field energy to its log, and tests its EndCriteria, at wall-clock intervals of about 4 s, not at fixed time steps. The native stops of case 2 and the energy stops of case 5 therefore fall on other time steps on a faster or slower machine, and their errors move with them; the poles do not (Q and D agree to 1e-5). A rerun on the lab cluster, at 150-164 million cell updates per second against 146 in the recorded run, moved the case-2 stops from alpha*T 2.24-5.09 to 2.45-5.24 and the case-5 stops from 3.82-7.35 to 3.12-7.96. Its error on the cavity stayed within 1.004-1.010 times Eq. (3), and its error on the patch was 1.039-1.057 times Eq. (8), the excitation-delay estimate, against 1.040-1.052 in the recorded run. On such a rerun `tools/regenerate.py --check` reports the case-2 and case-5 rows of `tables/stops_by_record.py` and the patch ratios of `tables/figure_values.py` as MISMATCH; the distributed logs reproduce the printed values.
 
 The projected files under `runs/reduced/data/` are `table2/combined.csv`, `table2/case2_samecount.json`, `table2/samecount.json`. After a successful run in a disposable clone, `python tools/reduce_study.py 14 --out data` installs these files for the readers.

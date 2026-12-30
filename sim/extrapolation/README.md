@@ -1,9 +1,9 @@
 # Differentiated extrapolation, coupling and robustness
 
 Section VI-C varies the identification settings and adds noise. Section VI-D compares the derivative through the
-matrix pencil with the derivative of a fitted exponential model at five wire depths. The corrected pencil results are
-`data/coupling/n11_cells.csv`, rows with `route=pencil`; the input reduction is `data/sources/n11_numeric.json`.
-`data/round36_pencilad/arm_a.csv` is superseded and is not the result to compare with Section VI-D.
+matrix pencil with the derivative of a fitted exponential model at five wire depths. The pencil markers of Fig. 7 come from
+`data/coupling/n11_cells.csv`, rows with `route=pencil`. The input reduction is `data/sources/n11_numeric.json`.
+[Study 38](../extrapolation_dense/README.md) evaluates additional times for Sections VI-B to VI-D and Table III.
 
 Use JAX and jaxlib 0.10.2, NumPy 2.4.6 and SciPy in [the rfx analysis environment](../../environments/rfx.md).
 Acquisition uses float32 rfx `fdcbad7`; the later pole analysis uses a separate CPU float64 identification build.
@@ -165,9 +165,9 @@ no crossing. `median_T_1percent_ns` combines five seeds per level for each thres
 
 The numerical outputs include `runs/robustness/comparator.json`, `runs/robustness/noise_80_seed0_noise.json`, `runs/robustness/reference_check.json`, `runs/robustness/summary.json`.
 
-A rerun from a clean clone on the lab cluster, on CPU, gave every value of VI-C and reply 1.6 as printed: 32 values match at printed precision, and the three crossings the text gives as absent are absent. Against the distributed `data/extrapolation/settings.csv` (42 arms, 420 lengths) its pole counts, ranks, check acceptances and pole-bar verdicts are equal, and the simulation times are identical. The errors ε_TM110 and ε_band and the check value agree within 4e-5 relative, and the pole errors within 3.4e-9 half-widths in frequency and 4.3e-10 in decay. The per-seed ranks and pole counts of `data/extrapolation/levels.csv` are equal.
+Study 16 was rerun on CPU from a clean clone on 2026-12-17. Against the distributed `data/extrapolation/settings.csv` (42 arms, 420 lengths) its pole counts, ranks, check acceptances and pole-bar verdicts are equal, and the simulation times are identical. The errors ε_TM110 and ε_band and the check value agree within 4e-5 relative, and the pole errors within 3.4e-9 half-widths in frequency and 4.3e-10 in decay. The per-seed ranks and pole counts of `data/extrapolation/levels.csv` are equal.
 
-### VI-D, Table R1 and reply R4
+### VI-D and response letter Tables R1 and R3
 
 Generate nominal and perturbed comparisons on board 2. Use the original predecessor CSVs for the reference gates. Recompute six records and the perturbation series, then select judged cells from the readings. Use the paired pencil derivative for the paper.
 
@@ -184,4 +184,22 @@ Order of operations follows `n11_rn.py` → `n11_fd_check.py` → `n11_study.py`
 
 The projected files under `runs/reduced/data/` are `coupling/n11_cells.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 17 --out data` installs these files for the readers.
 
-A rerun from a clean clone on the lab cluster, on CPU, gave the same 215 cells with the same judged flags. Every value differs from the distributed `data/coupling/n11_cells.csv` only by round-off: the frozen route by at most 5.7e-10 in relative error, the pencil route, whose identification amplifies it, by at most 3.8e-6 (0.13 % of the value, board 1 with probes at 27,578 steps), and e_lin by at most 3.2e-8. On such a rerun `tools/regenerate.py --check` reports `data/coupling/n11_cells.csv` as MISMATCH. With the rerun's file in place, `tables/coupling_five_wires.py` (40 checks) and `tables/table3_cost.py` (20 checks) print the same values, and the six values of `tables/pencil_values.py` move in their fourth digit and match at printed precision. The rerun peaked at 32.2 GiB of host memory.
+A rerun from a clean clone on the lab cluster, on CPU, gave the same 215 cells with the same judged flags. Every value differs from the distributed `data/coupling/n11_cells.csv` only by round-off: the frozen route by at most 5.7e-10 in relative error, the pencil route, whose identification amplifies it, by at most 3.8e-6 (0.13 % of the value, board 1 with probes at 27,578 steps), and e_lin by at most 3.2e-8. On such a rerun `tools/regenerate.py --check` reports `data/coupling/n11_cells.csv` as MISMATCH. With the rerun's file in place, `tables/coupling_five_wires.py` (40 checks) prints the same values, and the six values of `tables/pencil_values.py` move in their fourth digit and match at printed precision. The rerun peaked at 32.2 GiB of host memory.
+
+## Second term of the variable-projection Jacobian
+
+Section VI-D compares the frozen derivative with the derivative obtained by restoring the second term of the Jacobian.
+Study 34 runs `n11_restored_term.py` at the weakest port coupling (0.5 mm wire,
+loaded Q of 5025) with the port voltage and current only, for the six simulation times from 12.5 ns.
+It reads the port samples of the coupling study and the poles and reference that study 17 stored for each time.
+It stops if the first term alone does not give the error stored by study 17 within 0.1 % of its value.
+
+```sh
+python tools/run_study.py --list 34
+python tools/run_study.py 34
+```
+
+With the outputs of study 17 present, add `--only`. This stage uses NumPy and SciPy, on CPU; allow 4 GiB of host memory.
+`data/extrapolation/restored_term.csv` gives, for each time, the relative error of the sensitivity with the first
+term only, with both terms, and with the derivative of the matrix pencil. Study 38 repeats the comparison at
+38 times in `data/extrapolation_dense/restored_term_dense.csv`.

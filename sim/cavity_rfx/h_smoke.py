@@ -70,7 +70,7 @@ def build(variant, qd, precision=None):
     _, pos, extent = variant
     old = es.Q_D_BOARDS, es.PORT_POSITION_M, es.PORT_EXTENT_M, es.sigma_fill
     lossless = math.isinf(qd)
-    build_qd = 300. if lossless else qd
+    build_qd = es.Q_D_BOARDS[0] if lossless else qd
     try:
         es.Q_D_BOARDS = (float(build_qd),)
         es.PORT_POSITION_M = tuple(v * 1e-3 for v in pos)

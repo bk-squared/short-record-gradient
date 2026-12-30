@@ -1,6 +1,6 @@
 # Frequency-domain adjoint and finite differences
 
-Section IV-D and the Appendix compare the frequency-domain adjoint formula with central differences on a 2-D cavity.
+Section IV-D and Appendix A compare the frequency-domain adjoint formula with central differences on a 2-D cavity.
 At five decay times the reported errors are 1.4 % and 4.1 %, respectively; their full-run agreement is better than 1e-4.
 The nominal dielectric Q 1000 calculation is the shortest complete comparison in this folder.
 
@@ -24,6 +24,9 @@ No scheduler variables are read. The script creates the output directory. It fir
 finite-difference step from the pole displacement, checks a longer reference and a smaller step, and then runs the nine
 durations from one to eight decay times. For all lossless and lossy examples use
 `--boards q1000,q3000,L1,L2`; the L2 case can report that no passive pole was found, as the distributed result does.
+
+For the lossy cases the script multiplies the adjoint result by 1 + iσ/ω before comparing it with the finite differences, because Meep 1.34 omits this factor.
+Meep 1.37 and later include it: remove the multiplication if you change the pinned version.
 
 | Argument | Meaning | File or folder expected | Written by | Required revision | Example relative path or value |
 |---|---|---|---|---|---|

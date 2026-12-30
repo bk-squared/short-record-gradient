@@ -1,5 +1,7 @@
 # Single-pole mesh and fitted-maximum studies
 
+The seven comparison times serve as controls for [study 37](../one_pole_dense/README.md), which gives the largest shifts in Sections VII-A and VIII-B.
+
 ## Numeric settings in the supplied inputs
 
 
@@ -20,7 +22,7 @@ An original command can override a default. The commands above state the setting
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### VII-A, VIII-C, Fig. R3 and Table R2
+### VII-A, VIII-B and response letter Fig. R3
 
 Use both design and partial-SVD checkouts from inputs/sources.json. The pilot comparison uses the same saved samples for each route. A window or Q failure can lengthen the pilot. Forward and readout steps use the placement from the six-record comparator, then fit the second placement. The finest mesh adds two points at each of 1, 1.5 and 2 decay times. Keep failed rows visible when comparing Fig. R3. The 0.25 mm mesh also runs both optimizer arms.
 

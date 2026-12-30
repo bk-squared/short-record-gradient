@@ -1,6 +1,6 @@
 # Reference and frequency-band reductions
 
-These modules independently reduce numbers used in Sections III, IV, VI and VIII. They use raw records and identified poles; they do not generate new FDTD scenes.
+These modules use recorded responses and identified poles for independent checks, including the off-resonance comparison in Section IV-C.
 
 Use NumPy and SciPy; B/B1 reductions additionally use JAX 0.10.2 and rfx `f5271ac350` with CPU float64. See [the analysis environment](../../environments/rfx.md).
 
@@ -20,8 +20,8 @@ Run from the repository root. It reads only data/ and writes standard output.
 
 `run_all.py` is the original eleven-module driver with working-report output removed. It writes numerical JSON.
 The committed reduced outputs are `data/numbers_recompute/checks.json` and `b1pf.json`; the latter retains
-all frequency points and both complex responses. The text checker recomputes the full-band magnitude/phase
-comparison from them without a solver.
+all frequency points and both complex responses for a separate full-band magnitude and phase comparison
+without a solver.
 The native checks share `sim/common/diagnose.py`. The record manifest is generated after cavity acquisition.
 
 
@@ -76,7 +76,7 @@ This stage uses rfx fdcbad7 on CPU. Allow 32 GiB of host memory as a planning es
 
 Order of operations follows `d_offres_measure.py`.
 
-The numerical outputs include `runs/round30d_results/per_pair.csv`.
+The numerical outputs include `runs/round30d_results/per_pair.csv` and its reduced copy `numbers_recompute/per_pair.csv` under `runs/reduced/data/`.
 
 ### Corrections 9 and 10
 

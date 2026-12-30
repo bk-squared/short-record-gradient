@@ -1,6 +1,6 @@
 # Cavity sensitivities on refined meshes
 
-Section VIII-C compares TM110 on 0.5,0.25,0.125 mm cells and TM210/TM120 on 0.5,0.25 mm cells.
+Section VIII-B compares TM110 on 0.5,0.25,0.125 mm cells and TM210/TM120 on 0.5,0.25 mm cells.
 Their measured-to-estimated error ranges are 0.998–1.004 and 0.997–1.006, respectively.
 The distributed summaries are `data/n9_three_mesh/fig_n9_three_mesh_tm110.json` and
 `fig_n9_step3_two_mesh.json`. The smallest higher-mode mesh is not part of the reported comparison.
@@ -78,7 +78,7 @@ An original command can override a default. The commands above state the setting
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### Fig. R2 and VIII-C
+### Fig. R2 and VIII-B
 
 Compare the stored board first. Use the separate rfx b56d5a identification worker. Each new mesh uses two independent records and the two channel-floor files in its noise folder. The finest spacing uses scale four. The plotted TM110 comparison uses the three analysis files.
 
@@ -93,7 +93,7 @@ Order of operations follows `n9_analyse.py` → `n9_run.py` → `fig_three_mesh.
 
 The projected files under `runs/reduced/data/` are `n9_three_mesh/fig_n9_three_mesh_tm110.json`. After a successful run in a disposable clone, `python tools/reduce_study.py 20 --out data` installs these files for the readers.
 
-### VIII-C, TM210 and TM120
+### VIII-B, TM210 and TM120
 
 Freeze the higher-mode floors, validate the four-channel route and compare the two coarser meshes before acquiring the extra finest-mesh probe. Keep the noise-limited response outside the judged comparison.
 

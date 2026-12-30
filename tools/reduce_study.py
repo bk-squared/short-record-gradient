@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import runpy
 from pathlib import Path
 
 
@@ -13,7 +14,12 @@ def endpoints(paths):
     """Compare last-ten design means with the paired long-duration arm."""
     with Path(paths[0]).open(newline="") as stream:
         values = {row["arm"]: row for row in csv.DictReader(stream)}
-    for arm, value in read(paths[1])["arms"].items():
+    with Path(paths[1]).open(newline="") as stream:
+        continued = {row["arm"]: row for row in csv.DictReader(stream)}
+    if set(continued) != {"a1_half", "b_over", "b_under", "b_half"}:
+        raise ValueError("Missing or unexpected iteration-120 endpoint")
+    values.update(continued)
+    for arm, value in read(paths[2])["arms"].items():
         values["submitted_" + arm] = value
     for name, row in values.items():
         left, right = name.split("_", 1)
@@ -28,6 +34,9 @@ def endpoints(paths):
 
 def tabulate(paths):
     for path in paths:
+        if Path(path).suffix == ".json":
+            yield from read(path)["rows"]
+            continue
         with Path(path).open(newline="") as stream:
             yield from csv.DictReader(stream)
 
@@ -39,6 +48,11 @@ def project(target, paths, out):
     if target == "coupling/n11_cells.csv":
         from regenerate import n11_numeric, n11_cells
         dest.write_bytes(n11_cells(n11_numeric(Path(paths[0]).parent)))
+    elif target.startswith("one_pole_dense/curve_"):
+        reduce_curve = runpy.run_path("sim/one_pole_dense/reduce.py")["reduce_curve"]
+        reduce_curve(Path(paths[0]), dest)
+    elif target.startswith("one_pole_dense/"):
+        dest.write_bytes(Path(paths[0]).read_bytes())
     elif dest.suffix == ".csv":
         with (Path("data") / target).open(newline="") as stream:
             columns = next(csv.reader(stream))

@@ -34,8 +34,8 @@ BOX_DRAWN_M = (24.0 * MM, 23.0 * MM, 10.0 * MM)
 DX_M = 0.5 * MM
 EPS_R_FILL = 2.2
 F_LOSS_HZ = 9.5e9                    # tan(delta) = 1/Q_d is set at this frequency
-Q_D_BOARDS = (300.0, 1000.0, 3000.0)
-RECORD_TAU_D = 8.0                   # R = 8 tau_d
+Q_D_BOARDS = (1000.0, 3000.0)
+RECORD_TAU_D = 8.0
 PORT_POSITION_M = (6.0 * MM, 7.5 * MM, 0.0)
 PORT_EXTENT_M = 1.5 * MM
 PORT_IMPEDANCE_OHM = 50.0
@@ -79,14 +79,13 @@ def tau_d(q_d):
     return float(q_d) / (math.pi * F_LOSS_HZ)
 
 
-def record_seconds(q_d):
-    """Simulation input or post-processing routine."""
-    return RECORD_TAU_D * tau_d(q_d)
+def record_seconds(q_d, record_tau_d=RECORD_TAU_D):
+    return record_tau_d * tau_d(q_d)
 
 
-def record_steps(q_d, dt):
+def record_steps(q_d, dt, record_tau_d=RECORD_TAU_D):
     """``ceil(R / dt)`` samples (steps 0 .. n-1 cover ``[0, R)``)."""
-    return int(math.ceil(record_seconds(q_d) / float(dt) - 1e-9))
+    return int(math.ceil(record_seconds(q_d, record_tau_d) / float(dt) - 1e-9))
 
 
 def sparam_freqs():
@@ -252,7 +251,7 @@ def fill_realized(sim, grid):
     }
 
 
-def build_e4_scene(q_d, *, quiet=True, measure_walls=True, precision="float32"):
+def build_e4_scene(q_d, *, quiet=True, measure_walls=True, precision="float32", record_tau_d=RECORD_TAU_D):
     """Build the E4 board for ``Q_d``. Returns ``(sim, info)``.
 
     ``info`` holds every realized fact the run and the analysis record: the
@@ -321,8 +320,8 @@ def build_e4_scene(q_d, *, quiet=True, measure_walls=True, precision="float32"):
 
     info = {
         "declaration": DECLARATION,
-        "q_d": q_d, "tau_d_s": tau_d(q_d), "record_R_s": record_seconds(q_d),
-        "record_R_steps": record_steps(q_d, dt),
+        "q_d": q_d, "tau_d_s": tau_d(q_d), "record_R_s": record_seconds(q_d, record_tau_d),
+        "record_R_steps": record_steps(q_d, dt, record_tau_d),
         "fill": {"eps_r": EPS_R_FILL, "tan_delta": 1.0 / q_d, "at_hz": F_LOSS_HZ,
                  "sigma_declared_S_per_m": sig, "eps0": eps0(), "realized": fill_info},
         "freq_max_hz": float(sim._freq_max),
@@ -350,7 +349,8 @@ def build_e4_scene(q_d, *, quiet=True, measure_walls=True, precision="float32"):
     if measure_walls:
         # measured on an identical, separately built board: the measurement patches
         # jax.lax.scan and steps its sim twice, and the returned sim stays untouched
-        twin, _twin_info = build_e4_scene(q_d, quiet=True, measure_walls=False, precision=precision)
+        twin, _twin_info = build_e4_scene(q_d, quiet=True, measure_walls=False, precision=precision,
+                                          record_tau_d=record_tau_d)
         walls = measure_realized_walls(twin)
         walls["measured_on"] = "an identical board built by the same call (not the returned sim)"
         info["walls"] = walls
@@ -369,7 +369,7 @@ def build_e4_scene(q_d, *, quiet=True, measure_walls=True, precision="float32"):
 
 def print_realized(info):
     g = info["grid"]
-    print(f"E4 board Q_d = {info['q_d']:g}: tau_d = {info['tau_d_s'] * 1e9:.3f} ns, R = 8 tau_d = "
+    print(f"E4 board Q_d = {info['q_d']:g}: tau_d = {info['tau_d_s'] * 1e9:.3f} ns, R = "
           f"{info['record_R_s'] * 1e9:.2f} ns = {info['record_R_steps']} steps")
     print(f"grid {g['type']} nodes {g['shape_nodes']} = {g['n_cells']:,} cells, pads {g['pads']}, "
           f"dt = {g['dt_s']:.6e} s, dz in [{g['dz_min_m'] * 1e3:.4f}, {g['dz_max_m'] * 1e3:.4f}] mm, "
@@ -407,7 +407,7 @@ def print_realized(info):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(description="Build the E4 board and print what it realizes.")
-    ap.add_argument("--q-d", type=float, default=300.0)
+    ap.add_argument("--q-d", type=float, default=Q_D_BOARDS[0], choices=Q_D_BOARDS)
     a = ap.parse_args()
     _sim, _info = build_e4_scene(a.q_d, quiet=True)
     print_realized(_info)

@@ -1,7 +1,7 @@
 # Cavity and patch in openEMS
 
-This folder produces the openEMS finite-difference curves of Fig. 4 and Table I and the response-extrapolation
-comparison of Section VI-E. The cavity mode has Q about 582. The patch uses the Simple Patch Antenna tutorial geometry.
+This folder produces the openEMS finite-difference curves of Fig. 4 and Table I and an additional
+comparison of response extrapolation. The cavity mode has Q about 582. The patch uses the Simple Patch Antenna tutorial geometry.
 
 Use openEMS 0.37.0, CSXCAD 0.7.0 and their Python bindings, NumPy, SciPy and Matplotlib;
 see [the environment specification](../../environments/openems.md). The tutorial source checkout must be at `2000574e`.
@@ -117,3 +117,19 @@ This stage uses openEMS 0.37.0 and CSXCAD 0.7.0 on CPU, NumPy, SciPy and the plo
 Order of operations follows `o2_openems.py` → `reduce_study.py`.
 
 The projected files under `runs/reduced/data/` are `openems_law.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 5 --out data` installs these files for the readers.
+
+## Extrapolation of the cavity's port signals
+
+Study 35 measures how closely late-time extrapolation recovers S11 of this cavity from the port voltage and current
+alone. `port_extrapolation.py` reads the nominal record of study 5, identifies the poles on the second half of each
+shortened record, adds the late part and compares S11 with that of the full record at the 251 frequencies from 5.5 to 10.5 GHz.
+It uses 161 simulation times from 0.2 to 1 decay time. The error does not fall steadily with time: it is 0.003 dB at 0.2
+decay times and 0.049 dB at 0.26.
+
+```sh
+python tools/run_study.py --list 35
+python tools/run_study.py 35
+```
+
+This stage uses the identification checkout of `environments/rfx.md` on CPU. With the outputs of study 5 present, add `--only`.
+`data/extrapolation/openems_port.csv` gives the largest error in magnitude and phase for each time.

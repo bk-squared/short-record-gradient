@@ -44,7 +44,7 @@ def main():
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     all_summary=[];all_tc=[];all_rungs=[];audits=[]
-    for q in (300,1000,3000):
+    for q in (1000,3000):
         start=time.monotonic()
         ref=np.load(a.references/f'q{q}'/'reference.npz')
         info=json.loads((a.references/f'q{q}'/'reference.json').read_text())

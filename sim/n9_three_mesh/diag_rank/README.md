@@ -1,6 +1,6 @@
 # Higher-mode rank and noise analysis
 
-These scripts support the limitation on the smallest higher-mode mesh in Section VIII-C.
+These scripts support the limitation on the smallest higher-mode mesh in Section VIII-B.
 `diag_rank.py` measures identification rank and memory; `real_noise.py` changes the signal/noise comparison;
 `centre2_cause.py` compares the higher-mode analysis. The parent [mesh instructions](../README.md) describe the
 acquisition, public solver revisions and missing original intermediate analyses.

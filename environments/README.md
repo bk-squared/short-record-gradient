@@ -10,6 +10,8 @@
 | Meep, including its adjoint interface | [meep.yml](meep.yml) | Python 3.11, Meep 1.34.0, NumPy 1.26.4 and SciPy 1.11.4 from the original installation command; other package versions not recorded |
 | openEMS | [openems.md](openems.md) | Solver and CSXCAD versions and tutorial checkout; Python dependency versions not recorded |
 
+The driver version of the GPU was not recorded in the runs of the paper.
+
 For plotting, install with `python -m pip install -r environments/plotting.txt`.
 For Meep, use `micromamba create -f environments/meep.yml` and activate `short-record-meep`.
 Meep's adjoint interface is `meep.adjoint`; it is supplied with Meep and uses Autograd.

@@ -109,7 +109,9 @@ The projected files under `runs/reduced/data/` are `H_board1_h_tables.json`, `H_
 
 ### Fig. 4 and Table I, higher modes
 
-Run E4 for dielectric Q of 300, 1000 and 3000. The frozen complex poles in e4_poles.json select the same higher modes for both directions. The reference witness determines which rungs count.
+Study 2 reads the references from study 1 for the two cavities of Table I (H1 and H2).
+It also simulates the two cavities of Section IV-A in which TM210 lies beside a slower TM120.
+These use a 1.5 mm wire and dielectric Q of 1000 and 3000. The Meep cavity is a separate study.
 
 ```sh
 python tools/run_study.py --list 2
@@ -118,11 +120,35 @@ python tools/run_study.py 2
 
 This stage uses rfx fdcbad7 on GPU, rfx fdcbad7 on CPU, NumPy, SciPy and the plotting environment on CPU. Plan for a CUDA GPU with 48 GiB of device memory. Allow 32 GiB of host memory as a planning estimate. Actual peaks vary with record length. Prerequisites run first in their own environments (1). The first command displays the expanded sequence without starting a solver.
 
-Order of operations follows `e4_run.py` → `g1_other_modes.py` → `reduce_study.py`.
+The commands below show the acquisition and analysis after study 1. Run the first two in the GPU
+environment and the next two on CPU. For each cavity, `--record-tau-d` sets the record length in
+units of the dielectric decay time Q_d / (π × 9.5 GHz). Its default is 8. Study 2 uses 17.
 
-The projected files under `runs/reduced/data/` are `cavity_other_modes.csv`. After a successful run in a disposable clone, `python tools/reduce_study.py 2 --out data` installs these files for the readers.
+```sh
+python sim/cavity_rfx/e4_run.py --q-d 1000 --record-tau-d 17 --out runs/e4/q1000
+python sim/cavity_rfx/e4_run.py --q-d 3000 --record-tau-d 17 --out runs/e4/q3000
+python sim/cavity_rfx/repole.py --source runs/e4 --out runs/e4/e4_poles.json
+python sim/cavity_rfx/g1_other_modes.py --poles runs/e4/e4_poles.json --out runs/round7_results
+```
 
-### Table III, cavity and other structures
+`repole.py` identifies TM110, TM210 and TM120 from the port voltage and current of each
+`e4_record.npz` over 2–150, 6–220 and 10–120 ns. Each window ends by 90% of the record length.
+The script requires the decay rates from the three windows to agree with the first to within
+0.25%. It writes the first window's complex poles as real and imaginary pairs keyed by dielectric Q.
+`g1_other_modes.py` uses the same poles for both parameters. It compares the sensitivity after 12
+decay times of the slowest mode with that at the end of the record and requires at least 16 decay
+times for its counted results.
+
+Fig. 4 and Table I read only H1 and H2 from `cavity_other_modes.csv`. The E4-Q1000 and E4-Q3000
+rows are the added cavities, and `e4_poles.json` holds their poles. Compare a rerun by the `ratio` column at the same
+time, mode and parameter, to within 0.001. Two runs from clean copies on 2026-12-30, on the same
+machine, gave identical values in all 144 rows; another GPU model was not tried. After a successful run in a disposable clone,
+`python tools/reduce_study.py 2 --out data` installs the table.
+Keep both records for [study 36](../error_every_step/README.md). Its comparison at every time step
+uses the original reference lengths of 499104 and 1128257 samples, respectively, corresponding
+to 15.6 and 14.0 decay times of TM110. These are prefixes of the longer records used here.
+
+### Fig. 7, cavity extrapolation
 
 Replay the two-channel and five-channel fits from H records with the shared diagnosis code. A fresh run records its own device status. The historical exception at 71547 steps is in data/H_board1_h_tables.json and applies only to a replay of that acquisition.
 

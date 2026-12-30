@@ -1,12 +1,5 @@
 [
   {
-    "path": "data/cavity_other_modes.csv",
-    "drop_columns": [
-      "verdict"
-    ],
-    "sanitize_metadata": true
-  },
-  {
     "path": "data/meep_law_round5.csv",
     "drop_columns": [
       "verdict"

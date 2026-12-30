@@ -1,10 +1,10 @@
 # Earlier derivative through the matrix pencil
 
 This implementation is superseded. Its eigenvalue-array ordering gave six incorrect derivative cells.
-The corrected Section VI-D comparison is described in [extrapolation](../extrapolation/README.md) and stored in
+The corrected comparison in Fig. 7 is described in [extrapolation](../extrapolation/README.md) and stored in
 `data/coupling/n11_cells.csv` with `route=pencil`. `data/round36_pencilad/arm_a.csv` is retained as an earlier comparison
 because the newer scripts import functions from this folder.
-The cells that the ordering error spoils depend on the order in which the linear-algebra library returns the eigenvalues, so a rerun on another machine can spoil different cells. A rerun on 2026-12-15 on a lab cluster CPU node reproduced 14 of the 18 `relative_error_a` cells of `data/round36_pencilad/arm_a.csv` within a relative difference of 2e-4, and every `relative_error_m` and finite-difference cell within 1e-6. Four cells came out wrong where the distributed file has them right, or the reverse: 5 ns P+F (142 % against 101 %), 25 ns P+F (177 % against 0.23 %), and 52.6 ns P and P+F (142 % against 0.35 % and 0.32 %). No value in the paper or the letter is taken from this folder. The pencil row of letter Table R1 and the 1.6 % of Section VI-D come from the corrected cells in `data/coupling/n11_cells.csv`, which study 17 writes.
+The cells that the ordering error spoils depend on the order in which the linear-algebra library returns the eigenvalues, so a rerun on another machine can spoil different cells. A rerun on 2026-12-15 on a lab cluster CPU node reproduced 14 of the 18 `relative_error_a` cells of `data/round36_pencilad/arm_a.csv` within a relative difference of 2e-4, and every `relative_error_m` and finite-difference cell within 1e-6. Four cells came out wrong where the distributed file has them right, or the reverse: 5 ns P+F (142 % against 101 %), 25 ns P+F (177 % against 0.23 %), and 52.6 ns P and P+F (142 % against 0.35 % and 0.32 %). No value in the paper or the letter is taken from this folder. Study 17 writes the pencil cells of Fig. 7 and response letter Table R1 in `data/coupling/n11_cells.csv`. [Study 38](../extrapolation_dense/README.md) evaluates the additional times of Section VI-D.
 
 The intended sequence first runs [the earlier perturbed-response calculation](../round35_extrapfd/README.md),
 then loads its raw input descriptions and diagnosis module, forms a nominal reduced pencil and takes a JVP.

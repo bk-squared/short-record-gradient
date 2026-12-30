@@ -109,7 +109,7 @@ def build_figure(paths, table):
         COLORS, ('start over-coupled', 'start under-coupled', 'step limit ×0.5', 'step limit ×2'))]
     handles += [Line2D([], [], color='k', ls='--', marker='s', ms=3, label='submitted'),
                 Line2D([], [], color='0.4', ls='', marker='o', ms=3.5,
-                       label='end (mean of last 10 designs)'),
+                       label='mean of last 10 (80 or 120)'),
                 Line2D([], [], color='k', ls='', marker='*', mfc='none', ms=9, label='closed-form optimum')]
     fig.legend(handles=handles, loc='lower center', ncol=4, fontsize=7, frameon=False,
                columnspacing=1, handlelength=1.5, bbox_to_anchor=(.5, .015))
@@ -130,7 +130,11 @@ def main():
         for k in ("end_centre_halfwidths", "end_delta_over_alpha", "shift_minus_1p238"):
             if row[k]:
                 row[k] = float(row[k])
-        paths[row["arm"]] = read_csv(root / (row["arm"] + ".csv"))
+        name = row["arm"]
+        paths[name] = read_csv(root / (name + ".csv"))
+        last = 120 if name in ("a1_half", "b_over", "b_under", "b_half") else 80
+        if int(paths[name][-1]["iteration"]) != last:
+            raise ValueError(f"{name} must end at iteration {last}")
     fig = build_figure(paths, table)
 
     for suffix in ("png", "pdf"):

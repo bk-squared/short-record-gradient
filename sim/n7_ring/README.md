@@ -1,10 +1,10 @@
 # Ring resonator field sensitivity
 
-Section VIII-D tests a point-field sensitivity in a Meep ring example. It is not a through-port S-parameter
+Appendix B tests a point-field sensitivity in a Meep ring example. It is not a through-port S-parameter
 measurement. The narrowband mode quoted in the text has Q 1682 and agreement within 1.4 % over one to five decay times.
 The distributed `data/n7_ring/curves.csv` includes all three tutorial modes, including Q 1682.
 For that mode, Q = pi frequency T / alphaT and the largest error-to-estimate departure at one to five decay times
-is 1.3334 %, which prints as 1.3 %. `tables/text_values.py` recomputes both from the measured columns.
+is 1.3334 %, within the stated bound of 1.4 %. `tables/text_values.py` recomputes both from the measured columns.
 The composite response in `data/n7_ring/composite/` is a separate geometry.
 
 Use Meep 1.34.0 and NumPy 1.26.4 in [the Meep environment](../../environments/meep.yml).
@@ -85,7 +85,7 @@ Use the pinned public identification source in the CPU environment. A revision s
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### VIII-D, ring tutorial
+### Appendix B, ring tutorial
 
 Use separate Meep and identification interpreters. The tutorial checks three modes before recording the nominal and signed fields.
 

@@ -4,7 +4,7 @@
 
 Use the [solver setup](../../REPRODUCE.md) and run from the companion root. Each entry below includes its prerequisites. To run several entries, pass all their IDs to one invocation so they share the acquisitions.
 
-### III-C and Table R3
+### III-C, finite-difference steps
 
 Generate the h/2 traces at Qd of 300 and 1000, h/3 at the highest Q and doubled steps for the tutorial ring. Read both existing openEMS step pairs. Inspect the status of all six rows. No extra correction or external precision certificate is assumed.
 

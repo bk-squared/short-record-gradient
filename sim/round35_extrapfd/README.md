@@ -3,7 +3,7 @@
 This is a superseded implementation used only as an imported dependency and comparison by
 [the corrected extrapolation study](../extrapolation/README.md). It is not the primary Section VI-D result.
 The retained numerical files are `data/round35_extrapfd/arm_m_check.csv` and `arm_x.csv`.
-Use the corrected `data/coupling/n11_cells.csv` for the paper's pencil derivative.
+See `data/coupling/n11_cells.csv` for Fig. 7 and [study 38](../extrapolation_dense/README.md) for Section VI-D.
 
 The intended calculation identifies poles independently on responses perturbed along the recorded tangent,
 then differentiates the completed response by central differences at h=1e-2 through 1e-6.

@@ -35,6 +35,8 @@ def run():
         path = FIG / filename
         paths.append(path)
         for row in csv_rows(path):
+            if filename == 'cavity_other_modes.csv' and row['board'] not in ('H1', 'H2'):
+                continue
             if not truth(row['counts']):
                 continue
             if filename == 'openems_law.csv' and 'patch' in row['structure'] and float(row['T_s']) < 2.86489511e-9:

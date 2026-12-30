@@ -41,14 +41,14 @@ reference spectrum, duration multiples 1,1.5,2,3,4,5,6,7,8, a 12/16 decay-time r
 and patch completion at 0.25,0.5,1,2 decay times. The patch frequency offsets are -3,-1,0,1,3 half-widths;
 the notch offsets are -1,0,1. Conductivity is held fixed when the permittivity is differentiated.
 
-The reverse-AD comparison quoted in Section III-C has no retained small output in this distribution;
-these commands reproduce forward AD, not that separate comparison.
+[Study 38](../extrapolation_dense/README.md) uses the reference from this run to check the patch row of Table III
+at more simulation times. [Study 39](../patch_methods/README.md) compares the three differentiation methods
+of Section IV-D using the reverse-mode data below and the patch records from study 23.
 
 ## Reverse-mode AD comparison
 
 The five completed original reverse-mode comparisons are in `data/patch_reverse_ad.csv`.
-The text checker reconstructs the complex gradients and their relative difference rather than trusting the saved
-`relative_difference` column. The largest difference is 7.60455e-6 over one to four decay times.
+The complex gradients allow the comparison with forward-mode AD at each of these times.
 The source `x16_reverse.py` and `x16_common.py` are supplied. In the original CPU JAX 0.10.2 environment:
 
 ```sh

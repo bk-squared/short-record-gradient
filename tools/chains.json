@@ -88,22 +88,14 @@
     {
       "id": "2",
       "folder": "cavity_rfx",
-      "item": "Fig. 4 and Table I, higher modes",
+      "item": "Fig. 4 and Table I, higher modes, and added cavities for IV-A",
       "requires": [
         "1"
       ],
       "steps": [
         {
           "environment": "cavity-gpu",
-          "command": "python sim/cavity_rfx/e4_run.py --q-d 300 --out runs/e4/q300",
-          "inputs": [],
-          "outputs": [
-            "runs/e4/q300/e4_record.npz"
-          ]
-        },
-        {
-          "environment": "cavity-gpu",
-          "command": "python sim/cavity_rfx/e4_run.py --q-d 1000 --out runs/e4/q1000",
+          "command": "python sim/cavity_rfx/e4_run.py --q-d 1000 --record-tau-d 17 --out runs/e4/q1000",
           "inputs": [],
           "outputs": [
             "runs/e4/q1000/e4_record.npz"
@@ -111,15 +103,26 @@
         },
         {
           "environment": "cavity-gpu",
-          "command": "python sim/cavity_rfx/e4_run.py --q-d 3000 --out runs/e4/q3000",
+          "command": "python sim/cavity_rfx/e4_run.py --q-d 3000 --record-tau-d 17 --out runs/e4/q3000",
           "inputs": [],
           "outputs": [
             "runs/e4/q3000/e4_record.npz"
           ]
         },
         {
+          "environment": "analysis",
+          "command": "python sim/cavity_rfx/repole.py --source runs/e4 --out runs/e4/e4_poles.json",
+          "inputs": [
+            "runs/e4/q1000/e4_record.npz",
+            "runs/e4/q3000/e4_record.npz"
+          ],
+          "outputs": [
+            "runs/e4/e4_poles.json"
+          ]
+        },
+        {
           "environment": "cavity",
-          "command": "python sim/cavity_rfx/g1_other_modes.py --out runs/round7_results",
+          "command": "python sim/cavity_rfx/g1_other_modes.py --out runs/round7_results --poles runs/e4/e4_poles.json",
           "inputs": [
             "runs/cavity/board_1/plan.json",
             "runs/cavity/board_1/reference.npz",
@@ -131,10 +134,9 @@
             "runs/cavity/board_2/bins_hz.txt",
             "runs/cavity/board_2/h_tables.json",
             "runs/cavity/board_2/floor.json",
-            "runs/e4/q300/e4_record.npz",
             "runs/e4/q1000/e4_record.npz",
             "runs/e4/q3000/e4_record.npz",
-            "sim/cavity_rfx/e4_poles.json"
+            "runs/e4/e4_poles.json"
           ],
           "outputs": [
             "runs/round7_results/cavity_other_modes.csv",
@@ -228,7 +230,8 @@
             "runs/meep-new/completion.csv",
             "runs/meep-new/law.csv",
             "runs/meep-new/reference.json",
-            "runs/meep-new/reference_h3e-05.npz"
+            "runs/meep-new/reference_h3e-05.npz",
+            "runs/meep-new/completion_references.json"
           ]
         },
         {
@@ -241,7 +244,8 @@
             "runs/meep-stage1/tutorial.json"
           ],
           "outputs": [
-            "runs/meep-old/completion.csv"
+            "runs/meep-old/completion.csv",
+            "runs/meep-old/completion_references.json"
           ]
         },
         {
@@ -375,6 +379,17 @@
           "outputs": [
             "runs/round30d_results/per_pair.csv"
           ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python tools/reduce_study.py 6",
+          "inputs": [
+            "runs/round30d_results/per_pair.csv",
+            "data/numbers_recompute/per_pair.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/numbers_recompute/per_pair.csv"
+          ]
         }
       ]
     },
@@ -395,7 +410,10 @@
             "runs/patch/law.csv",
             "runs/patch/completion.csv",
             "runs/patch/completed_1.json",
-            "runs/patch/completed_2.json"
+            "runs/patch/completed_2.json",
+            "runs/patch/reference.npz",
+            "runs/patch/completed_1.npz",
+            "runs/patch/completed_2.npz"
           ]
         },
         {
@@ -528,7 +546,7 @@
     {
       "id": "10",
       "folder": "single_pole",
-      "item": "VII-A, VIII-C, Fig. R3 and Table R2",
+      "item": "VII-A, VIII-B and response letter Fig. R3",
       "requires": [],
       "steps": [
         {
@@ -1573,16 +1591,17 @@
           "command": "python tools/reduce_study.py 12",
           "inputs": [
             "runs/ends80/ends.csv",
+            "runs/ends120/ends.csv",
             "runs/starts/comparator/comparator.json",
             "runs/square/arm_A1/arm_A1.csv",
             "runs/starts/a1_under/arm_A1.csv",
             "runs/starts/a1_over/arm_A1.csv",
-            "runs/starts/a1_half/arm_A1.csv",
+            "runs/continued/a1_half/arm_A1.csv",
             "runs/starts/a1_double/arm_A1.csv",
             "runs/square/arm_B/arm_B.csv",
-            "runs/starts/b_under/arm_B.csv",
-            "runs/starts/b_over/arm_B.csv",
-            "runs/starts/b_half/arm_B.csv",
+            "runs/continued/b_under/arm_B.csv",
+            "runs/continued/b_over/arm_B.csv",
+            "runs/continued/b_half/arm_B.csv",
             "runs/starts/b_double/arm_B.csv",
             "data/letter/r1/ends.csv",
             "data/letter/r1/submitted_A1.csv",
@@ -1800,7 +1819,8 @@
             "runs/residue/rfx/reference.npz",
             "runs/residue/rfx/plus.npz",
             "runs/residue/rfx/minus.npz",
-            "runs/residue/rfx/law.csv"
+            "runs/residue/rfx/law.csv",
+            "runs/residue/rfx/reference.json"
           ]
         },
         {
@@ -1927,12 +1947,16 @@
             "runs/residue/openems/law_at_dips.csv",
             "runs/residue/openems/stopstep/stopstep.csv",
             "data/n2_residue_term/openems/law_at_dips.csv",
-            "data/n2_residue_term/openems/stopstep/stopstep.csv"
+            "data/n2_residue_term/openems/stopstep/stopstep.csv",
+            "runs/residue/rfx/analysis.json",
+            "runs/residue/openems/analysis.json"
           ],
           "outputs": [
             "runs/reduced/data/n2_residue_term/meep_rows.json",
             "runs/reduced/data/n2_residue_term/openems/law_at_dips.csv",
-            "runs/reduced/data/n2_residue_term/openems/stopstep/stopstep.csv"
+            "runs/reduced/data/n2_residue_term/openems/stopstep/stopstep.csv",
+            "runs/reduced/data/n2_residue_term/delay_ratio_rfx.csv",
+            "runs/reduced/data/n2_residue_term/delay_ratio_openems.csv"
           ]
         }
       ]
@@ -2921,7 +2945,29 @@
             "sim/extrapolation/n3_storage.py"
           ],
           "outputs": [
-            "runs/robustness/settings.json"
+            "runs/robustness/settings.json",
+            "runs/robustness/pencil_0.2_rung_27578.json",
+            "runs/robustness/pencil_0.2_rung_55156.json",
+            "runs/robustness/pencil_0.25_rung_27578.json",
+            "runs/robustness/pencil_0.25_rung_55156.json",
+            "runs/robustness/pencil_0.4_rung_27578.json",
+            "runs/robustness/pencil_0.4_rung_55156.json",
+            "runs/robustness/pencil_0.5_rung_27578.json",
+            "runs/robustness/pencil_0.5_rung_55156.json",
+            "runs/robustness/sv_rel_0.0001_rung_27578.json",
+            "runs/robustness/sv_rel_0.0001_rung_55156.json",
+            "runs/robustness/sv_rel_1e-05_rung_27578.json",
+            "runs/robustness/sv_rel_1e-05_rung_55156.json",
+            "runs/robustness/sv_rel_1e-07_rung_27578.json",
+            "runs/robustness/sv_rel_1e-07_rung_55156.json",
+            "runs/robustness/sv_rel_1e-08_rung_27578.json",
+            "runs/robustness/sv_rel_1e-08_rung_55156.json",
+            "runs/robustness/window_0.25_rung_27578.json",
+            "runs/robustness/window_0.25_rung_55156.json",
+            "runs/robustness/window_0.4_rung_27578.json",
+            "runs/robustness/window_0.4_rung_55156.json",
+            "runs/robustness/window_0.6_rung_27578.json",
+            "runs/robustness/window_0.6_rung_55156.json"
           ]
         },
         {
@@ -2990,7 +3036,7 @@
     {
       "id": "17",
       "folder": "extrapolation",
-      "item": "VI-D, Table R1 and reply R4",
+      "item": "VI-D and response letter Tables R1 and R3",
       "requires": [
         "16",
         "depths"
@@ -3443,7 +3489,7 @@
     {
       "id": "18",
       "folder": "cavity_rfx",
-      "item": "Table III, cavity and other structures",
+      "item": "Fig. 7, cavity extrapolation",
       "requires": [
         "1",
         "3",
@@ -3898,7 +3944,7 @@
     {
       "id": "20",
       "folder": "n9_three_mesh",
-      "item": "Fig. R2 and VIII-C",
+      "item": "Fig. R2 and VIII-B",
       "requires": [
         "1"
       ],
@@ -4092,7 +4138,7 @@
     {
       "id": "higher",
       "folder": "n9_three_mesh",
-      "item": "VIII-C, TM210 and TM120",
+      "item": "VIII-B, TM210 and TM120",
       "requires": [
         "20",
         "2"
@@ -4256,7 +4302,7 @@
     {
       "id": "21",
       "folder": "n13_ad_differences",
-      "item": "Fig. R4 and IV-D",
+      "item": "Response letter Fig. R4, cavity",
       "requires": [
         "depths"
       ],
@@ -4780,7 +4826,7 @@
     {
       "id": "ring",
       "folder": "n7_ring",
-      "item": "VIII-D, ring tutorial",
+      "item": "Appendix B, ring tutorial",
       "requires": [],
       "steps": [
         {
@@ -4864,7 +4910,7 @@
     {
       "id": "22",
       "folder": "n13_differences",
-      "item": "III-C and Table R3",
+      "item": "III-C, finite-difference steps",
       "requires": [
         "24",
         "ring",
@@ -6262,7 +6308,7 @@
     {
       "id": "32",
       "folder": "n9_three_mesh/noport",
-      "item": "VIII-C, no-port control",
+      "item": "VIII-B, no-port control",
       "requires": [],
       "steps": [
         {
@@ -6317,6 +6363,843 @@
           ],
           "outputs": [
             "runs/no-port-analysis-0.25/summary.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "folder": "coupled_resonator_filters",
+      "item": "V-C, coupled-resonator filters",
+      "requires": [],
+      "steps": [
+        {
+          "environment": "analysis",
+          "command": "python sim/coupled_resonator_filters/filter_table.py --output runs/coupled_resonator_filters.csv",
+          "inputs": [],
+          "outputs": [
+            "runs/coupled_resonator_filters.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python tools/reduce_study.py 33",
+          "inputs": [
+            "runs/coupled_resonator_filters.csv",
+            "data/coupled_resonator_filters/errors.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/coupled_resonator_filters/errors.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "folder": "extrapolation",
+      "item": "VI-D, restored second term",
+      "requires": [
+        "17"
+      ],
+      "steps": [
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation/n11_restored_term.py --record runs/depths/d0.5 --cells runs/n11/d0.5 --output runs/restored_term.csv",
+          "inputs": [
+            "runs/depths/d0.5/reference.npz",
+            "runs/n11/d0.5/summary.json"
+          ],
+          "outputs": [
+            "runs/restored_term.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python tools/reduce_study.py 34",
+          "inputs": [
+            "runs/restored_term.csv",
+            "data/extrapolation/restored_term.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/extrapolation/restored_term.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "folder": "openems",
+      "item": "Additional openEMS port comparison",
+      "requires": [
+        "5"
+      ],
+      "steps": [
+        {
+          "environment": "identification",
+          "command": "python sim/openems/port_extrapolation.py --record runs/openems-cavity/nominal/port_record.npz --reference runs/openems-cavity/reference.json --output runs/openems_port.csv",
+          "inputs": [
+            "runs/openems-cavity/nominal/port_record.npz",
+            "runs/openems-cavity/reference.json"
+          ],
+          "outputs": [
+            "runs/openems_port.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python tools/reduce_study.py 35",
+          "inputs": [
+            "runs/openems_port.csv",
+            "data/extrapolation/openems_port.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/extrapolation/openems_port.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "folder": "error_every_step",
+      "item": "IV-A, sensitivity error at every time step",
+      "requires": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "steps": [
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/kept.py 1 --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/cavity/board_1/plan.json",
+            "runs/cavity/board_1/reference.npz",
+            "data/table1/cavity_tm110_floor.json",
+            "data/H_board1_h_tables.json",
+            "data/cavity_other_modes.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/row_rfx_Q2607_TM110.json",
+            "runs/reduced/data/error_every_step/curves/curve_rfx_Q2607_TM110.csv",
+            "runs/reduced/data/error_every_step/row_rfx_Q2607_TM210.json",
+            "runs/reduced/data/error_every_step/curves/curve_rfx_Q2607_TM210.csv",
+            "runs/reduced/data/error_every_step/row_rfx_Q2607_TM120.json",
+            "runs/reduced/data/error_every_step/curves/curve_rfx_Q2607_TM120.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/kept.py 2 --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz",
+            "data/table1/cavity_tm110_floor.json",
+            "data/H_board2_h_tables.json",
+            "data/cavity_other_modes.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/row_rfx_Q5025_TM110.json",
+            "runs/reduced/data/error_every_step/curves/curve_rfx_Q5025_TM110.csv",
+            "runs/reduced/data/error_every_step/row_rfx_Q5025_TM210.json",
+            "runs/reduced/data/error_every_step/curves/curve_rfx_Q5025_TM210.csv",
+            "runs/reduced/data/error_every_step/row_rfx_Q5025_TM120.json",
+            "runs/reduced/data/error_every_step/curves/curve_rfx_Q5025_TM120.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/kept.py meep --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/meep-new/reference_h3e-05.npz",
+            "data/meep_law_round6_q3000.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/row_meep_Qd3000_TM.json",
+            "runs/reduced/data/error_every_step/curves/curve_meep_Qd3000_TM.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/meep1000.py --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/meep-stage4/q1000_reference_modes.npz",
+            "data/meep_law_round5.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/row_meep_Qd1000_TM.json",
+            "runs/reduced/data/error_every_step/curves/curve_meep_Qd1000_TM.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/kept.py openems --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/openems-cavity/reference.json",
+            "runs/openems-cavity/h_plus/port_record.npz",
+            "runs/openems-cavity/h_minus/port_record.npz",
+            "data/openems_law.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/row_openems_QL582_TM110.json",
+            "runs/reduced/data/error_every_step/curves/curve_openems_QL582_TM110.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/beside.py 1000 --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/e4/q1000/e4_record.npz",
+            "sim/cavity_rfx/repole.py"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/row_own_poles_Qd1000_TM110.json",
+            "runs/reduced/data/error_every_step/curves/curve_own_poles_Qd1000_TM110.csv",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd1000_TM210.json",
+            "runs/reduced/data/error_every_step/curves/curve_own_poles_Qd1000_TM210.csv",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd1000_TM120.json",
+            "runs/reduced/data/error_every_step/curves/curve_own_poles_Qd1000_TM120.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/neighbour.py 1000 --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/e4/q1000/e4_record.npz",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd1000_TM110.json",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd1000_TM210.json",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd1000_TM120.json"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/neighbour_1000_TM110.json",
+            "runs/reduced/data/error_every_step/curves/neighbour_1000_TM110.csv",
+            "runs/reduced/data/error_every_step/neighbour_1000_TM210.json",
+            "runs/reduced/data/error_every_step/curves/neighbour_1000_TM210.csv",
+            "runs/reduced/data/error_every_step/neighbour_1000_TM120.json",
+            "runs/reduced/data/error_every_step/curves/neighbour_1000_TM120.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/beside.py 3000 --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/e4/q3000/e4_record.npz",
+            "sim/cavity_rfx/repole.py"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/row_own_poles_Qd3000_TM110.json",
+            "runs/reduced/data/error_every_step/curves/curve_own_poles_Qd3000_TM110.csv",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd3000_TM210.json",
+            "runs/reduced/data/error_every_step/curves/curve_own_poles_Qd3000_TM210.csv",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd3000_TM120.json",
+            "runs/reduced/data/error_every_step/curves/curve_own_poles_Qd3000_TM120.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/error_every_step/neighbour.py 3000 --runs runs --out runs/reduced/data/error_every_step",
+          "inputs": [
+            "runs/e4/q3000/e4_record.npz",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd3000_TM110.json",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd3000_TM210.json",
+            "runs/reduced/data/error_every_step/row_own_poles_Qd3000_TM120.json"
+          ],
+          "outputs": [
+            "runs/reduced/data/error_every_step/neighbour_3000_TM110.json",
+            "runs/reduced/data/error_every_step/curves/neighbour_3000_TM110.csv",
+            "runs/reduced/data/error_every_step/neighbour_3000_TM210.json",
+            "runs/reduced/data/error_every_step/curves/neighbour_3000_TM210.csv",
+            "runs/reduced/data/error_every_step/neighbour_3000_TM120.json",
+            "runs/reduced/data/error_every_step/curves/neighbour_3000_TM120.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "folder": "one_pole_dense",
+      "item": "VII-A and VIII-B, single-pole optimum on three meshes",
+      "requires": [
+        "10"
+      ],
+      "steps": [
+        {
+          "environment": "design-gpu",
+          "command": "python sim/one_pole_dense/sweep.py 0p5",
+          "inputs": [
+            "runs/single/0p5/initial/placement_0p5.json",
+            "sim/single_pole/inputs/arms.json"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/0p5_s2_00.npz",
+            "runs/one_pole_dense/0p5_s2_01.npz",
+            "runs/one_pole_dense/0p5_s2_02.npz",
+            "runs/one_pole_dense/0p5_s2_03.npz",
+            "runs/one_pole_dense/0p5_s2_04.npz",
+            "runs/one_pole_dense/0p5_s2_05.npz",
+            "runs/one_pole_dense/0p5_s2_06.npz",
+            "runs/one_pole_dense/0p5_s2_07.npz",
+            "runs/one_pole_dense/0p5_s2_08.npz"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/one_pole_dense/judge.py 0p5",
+          "inputs": [
+            "runs/one_pole_dense/0p5_s2_00.npz",
+            "runs/one_pole_dense/0p5_s2_01.npz",
+            "runs/one_pole_dense/0p5_s2_02.npz",
+            "runs/one_pole_dense/0p5_s2_03.npz",
+            "runs/one_pole_dense/0p5_s2_04.npz",
+            "runs/one_pole_dense/0p5_s2_05.npz",
+            "runs/one_pole_dense/0p5_s2_06.npz",
+            "runs/one_pole_dense/0p5_s2_07.npz",
+            "runs/one_pole_dense/0p5_s2_08.npz",
+            "data/letter/r3/0p5/readout.csv",
+            "data/letter/r3/0p5/fit.csv"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/judge_0p5.json",
+            "runs/one_pole_dense/curve_0p5.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/one_pole_dense/cause.py 0p5",
+          "inputs": [
+            "runs/one_pole_dense/0p5_s2_00.npz",
+            "runs/one_pole_dense/0p5_s2_01.npz",
+            "runs/one_pole_dense/0p5_s2_02.npz",
+            "runs/one_pole_dense/0p5_s2_03.npz",
+            "runs/one_pole_dense/0p5_s2_04.npz",
+            "runs/one_pole_dense/0p5_s2_05.npz",
+            "runs/one_pole_dense/0p5_s2_06.npz",
+            "runs/one_pole_dense/0p5_s2_07.npz",
+            "runs/one_pole_dense/0p5_s2_08.npz",
+            "data/letter/r3/0p5/readout.csv"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/cause_0p5.json"
+          ]
+        },
+        {
+          "environment": "design-gpu",
+          "command": "python sim/one_pole_dense/sweep.py 0p25",
+          "inputs": [
+            "runs/single/0p25/initial/placement_0p25.json",
+            "sim/single_pole/inputs/arms.json"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/0p25_s2_00.npz",
+            "runs/one_pole_dense/0p25_s2_01.npz",
+            "runs/one_pole_dense/0p25_s2_02.npz",
+            "runs/one_pole_dense/0p25_s2_03.npz",
+            "runs/one_pole_dense/0p25_s2_04.npz",
+            "runs/one_pole_dense/0p25_s2_05.npz",
+            "runs/one_pole_dense/0p25_s2_06.npz",
+            "runs/one_pole_dense/0p25_s2_07.npz",
+            "runs/one_pole_dense/0p25_s2_08.npz"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/one_pole_dense/judge.py 0p25",
+          "inputs": [
+            "runs/one_pole_dense/0p25_s2_00.npz",
+            "runs/one_pole_dense/0p25_s2_01.npz",
+            "runs/one_pole_dense/0p25_s2_02.npz",
+            "runs/one_pole_dense/0p25_s2_03.npz",
+            "runs/one_pole_dense/0p25_s2_04.npz",
+            "runs/one_pole_dense/0p25_s2_05.npz",
+            "runs/one_pole_dense/0p25_s2_06.npz",
+            "runs/one_pole_dense/0p25_s2_07.npz",
+            "runs/one_pole_dense/0p25_s2_08.npz",
+            "data/letter/r3/0p25/readout.csv",
+            "data/letter/r3/0p25/fit.csv"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/judge_0p25.json",
+            "runs/one_pole_dense/curve_0p25.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/one_pole_dense/cause.py 0p25",
+          "inputs": [
+            "runs/one_pole_dense/0p25_s2_00.npz",
+            "runs/one_pole_dense/0p25_s2_01.npz",
+            "runs/one_pole_dense/0p25_s2_02.npz",
+            "runs/one_pole_dense/0p25_s2_03.npz",
+            "runs/one_pole_dense/0p25_s2_04.npz",
+            "runs/one_pole_dense/0p25_s2_05.npz",
+            "runs/one_pole_dense/0p25_s2_06.npz",
+            "runs/one_pole_dense/0p25_s2_07.npz",
+            "runs/one_pole_dense/0p25_s2_08.npz",
+            "data/letter/r3/0p25/readout.csv"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/cause_0p25.json"
+          ]
+        },
+        {
+          "environment": "design-gpu",
+          "command": "python sim/one_pole_dense/sweep.py 0p167",
+          "inputs": [
+            "runs/single/0p167/initial/placement_0p167.json",
+            "sim/single_pole/inputs/arms.json"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/0p167_s2_00.npz",
+            "runs/one_pole_dense/0p167_s2_01.npz",
+            "runs/one_pole_dense/0p167_s2_02.npz",
+            "runs/one_pole_dense/0p167_s2_03.npz",
+            "runs/one_pole_dense/0p167_s2_04.npz",
+            "runs/one_pole_dense/0p167_s2_05.npz",
+            "runs/one_pole_dense/0p167_s2_06.npz",
+            "runs/one_pole_dense/0p167_s2_07.npz",
+            "runs/one_pole_dense/0p167_s2_08.npz"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/one_pole_dense/judge.py 0p167",
+          "inputs": [
+            "runs/one_pole_dense/0p167_s2_00.npz",
+            "runs/one_pole_dense/0p167_s2_01.npz",
+            "runs/one_pole_dense/0p167_s2_02.npz",
+            "runs/one_pole_dense/0p167_s2_03.npz",
+            "runs/one_pole_dense/0p167_s2_04.npz",
+            "runs/one_pole_dense/0p167_s2_05.npz",
+            "runs/one_pole_dense/0p167_s2_06.npz",
+            "runs/one_pole_dense/0p167_s2_07.npz",
+            "runs/one_pole_dense/0p167_s2_08.npz",
+            "data/letter/r3/0p167/readout.csv",
+            "data/letter/r3/0p167/fit.csv"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/judge_0p167.json",
+            "runs/one_pole_dense/curve_0p167.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/one_pole_dense/cause.py 0p167",
+          "inputs": [
+            "runs/one_pole_dense/0p167_s2_00.npz",
+            "runs/one_pole_dense/0p167_s2_01.npz",
+            "runs/one_pole_dense/0p167_s2_02.npz",
+            "runs/one_pole_dense/0p167_s2_03.npz",
+            "runs/one_pole_dense/0p167_s2_04.npz",
+            "runs/one_pole_dense/0p167_s2_05.npz",
+            "runs/one_pole_dense/0p167_s2_06.npz",
+            "runs/one_pole_dense/0p167_s2_07.npz",
+            "runs/one_pole_dense/0p167_s2_08.npz",
+            "data/letter/r3/0p167/readout.csv"
+          ],
+          "outputs": [
+            "runs/one_pole_dense/cause_0p167.json"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python tools/reduce_study.py 37",
+          "inputs": [
+            "runs/one_pole_dense/judge_0p5.json",
+            "runs/one_pole_dense/curve_0p5.csv",
+            "runs/one_pole_dense/cause_0p5.json",
+            "runs/one_pole_dense/judge_0p25.json",
+            "runs/one_pole_dense/curve_0p25.csv",
+            "runs/one_pole_dense/cause_0p25.json",
+            "runs/one_pole_dense/judge_0p167.json",
+            "runs/one_pole_dense/curve_0p167.csv",
+            "runs/one_pole_dense/cause_0p167.json",
+            "sim/one_pole_dense/reduce.py"
+          ],
+          "outputs": [
+            "runs/reduced/data/one_pole_dense/judge_0p5.json",
+            "runs/reduced/data/one_pole_dense/curve_0p5.csv",
+            "runs/reduced/data/one_pole_dense/cause_0p5.json",
+            "runs/reduced/data/one_pole_dense/judge_0p25.json",
+            "runs/reduced/data/one_pole_dense/curve_0p25.csv",
+            "runs/reduced/data/one_pole_dense/cause_0p25.json",
+            "runs/reduced/data/one_pole_dense/judge_0p167.json",
+            "runs/reduced/data/one_pole_dense/curve_0p167.csv",
+            "runs/reduced/data/one_pole_dense/cause_0p167.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "folder": "extrapolation_dense",
+      "item": "VI-B to VI-E and Table III",
+      "requires": [
+        "34",
+        "3",
+        "7"
+      ],
+      "steps": [
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/scan.py cavity_q2607",
+          "inputs": [
+            "runs/cavity/board_1/plan.json",
+            "runs/cavity/board_1/reference.npz",
+            "runs/cavity/board_1/bins_hz.txt"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cavity_q2607/complete"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation_dense/scan.py cavity_q2607 --collect",
+          "inputs": [
+            "runs/extrapolation_dense/cavity_q2607/complete"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cavity_q2607.csv"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/scan.py cavity_q5025",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz",
+            "runs/cavity/board_2/bins_hz.txt"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cavity_q5025/complete"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation_dense/scan.py cavity_q5025 --collect",
+          "inputs": [
+            "runs/extrapolation_dense/cavity_q5025/complete"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cavity_q5025.csv"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/scan.py cavity_fine",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz",
+            "runs/cavity/board_2/bins_hz.txt",
+            "runs/cavity/board_1/plan.json",
+            "runs/cavity/board_1/reference.npz",
+            "runs/cavity/board_1/bins_hz.txt"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cavity_fine/complete"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation_dense/scan.py cavity_fine --collect",
+          "inputs": [
+            "runs/extrapolation_dense/cavity_fine/complete"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cavity_fine.csv"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/scan.py settings_dense",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz",
+            "runs/cavity/board_2/bins_hz.txt"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/settings_dense/complete"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation_dense/scan.py settings_dense --collect",
+          "inputs": [
+            "runs/extrapolation_dense/settings_dense/complete"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/settings_dense.csv"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/scan.py cells",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz",
+            "runs/cavity/board_2/bins_hz.txt",
+            "runs/depths/d0.5/reference.npz",
+            "runs/depths/d0.5/reference.json",
+            "runs/depths/d0.5/ident.json",
+            "runs/depths/d0.5/build.json",
+            "runs/depths/d1.0/reference.npz",
+            "runs/depths/d1.0/reference.json",
+            "runs/depths/d1.0/ident.json",
+            "runs/depths/d1.0/build.json",
+            "runs/depths/d1.5/reference.npz",
+            "runs/depths/d1.5/reference.json",
+            "runs/depths/d1.5/ident.json",
+            "runs/depths/d1.5/build.json",
+            "runs/depths/d2.0/reference.npz",
+            "runs/depths/d2.0/reference.json",
+            "runs/depths/d2.0/ident.json",
+            "runs/depths/d2.0/build.json",
+            "runs/depths/d2.5/reference.npz",
+            "runs/depths/d2.5/reference.json",
+            "runs/depths/d2.5/ident.json",
+            "runs/depths/d2.5/build.json"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cells/complete"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation_dense/scan.py cells --collect",
+          "inputs": [
+            "runs/extrapolation_dense/cells/complete"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cells.csv"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/scan.py cells_fine",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz",
+            "runs/cavity/board_2/bins_hz.txt",
+            "runs/depths/d0.5/reference.npz",
+            "runs/depths/d0.5/reference.json",
+            "runs/depths/d0.5/ident.json",
+            "runs/depths/d0.5/build.json"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cells_fine/complete"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation_dense/scan.py cells_fine --collect",
+          "inputs": [
+            "runs/extrapolation_dense/cells_fine/complete"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/cells_fine.csv"
+          ]
+        },
+        {
+          "environment": "patch-gpu",
+          "command": "python sim/extrapolation_dense/scan.py patch",
+          "inputs": [
+            "runs/patch/reference.npz",
+            "runs/patch/completed_1.npz",
+            "runs/patch/completed_2.npz"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/patch/complete"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation_dense/scan.py patch --collect",
+          "inputs": [
+            "runs/extrapolation_dense/patch/complete"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/patch.csv"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation/n11_restored_term.py --record runs/depths/d0.5 --cells runs/extrapolation_dense/cells/d0.5 --output runs/extrapolation_dense/restored_term_dense.csv",
+          "inputs": [
+            "runs/depths/d0.5/reference.npz",
+            "runs/extrapolation_dense/cells/complete"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/restored_term_dense.csv"
+          ]
+        },
+        {
+          "environment": "meep",
+          "command": "python sim/extrapolation_dense/meep_times.py --output runs/extrapolation_dense/meep.csv",
+          "inputs": [
+            "runs/meep-stage4/q300_reference_modes.npz",
+            "runs/meep-stage4/q1000_reference_modes.npz",
+            "runs/meep-stage5/q3000_reference_traces.npz",
+            "runs/meep-new/completion.csv",
+            "runs/meep-new/reference_h3e-05.npz",
+            "runs/meep-new/completion_references.json",
+            "runs/meep-old/completion.csv",
+            "runs/meep-old/completion_references.json"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/meep.csv"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/noise.py --record runs/cavity/board_2 --out runs/extrapolation_dense/ --shard 0",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/b_noise_0.json"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/noise.py --record runs/cavity/board_2 --out runs/extrapolation_dense/ --shard 1",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/b_noise_1.json"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/noise.py --record runs/cavity/board_2 --out runs/extrapolation_dense/ --shard 2",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/b_noise_2.json"
+          ]
+        },
+        {
+          "environment": "extrapolation",
+          "command": "python sim/extrapolation_dense/noise.py --record runs/cavity/board_2 --out runs/extrapolation_dense/ --shard 3",
+          "inputs": [
+            "runs/cavity/board_2/plan.json",
+            "runs/cavity/board_2/reference.npz"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/b_noise_3.json"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python sim/extrapolation_dense/controls.py",
+          "inputs": [
+            "runs/reduced/data/coupling/n11_cells.csv",
+            "runs/restored_term.csv",
+            "runs/extrapolation_dense/cells.csv",
+            "runs/extrapolation_dense/restored_term_dense.csv",
+            "runs/extrapolation_dense/settings_dense.csv",
+            "runs/extrapolation_dense/patch/complete",
+            "runs/robustness/pencil_0.2_rung_27578.json",
+            "runs/robustness/pencil_0.2_rung_55156.json",
+            "runs/robustness/pencil_0.25_rung_27578.json",
+            "runs/robustness/pencil_0.25_rung_55156.json",
+            "runs/robustness/pencil_0.4_rung_27578.json",
+            "runs/robustness/pencil_0.4_rung_55156.json",
+            "runs/robustness/pencil_0.5_rung_27578.json",
+            "runs/robustness/pencil_0.5_rung_55156.json",
+            "runs/robustness/sv_rel_0.0001_rung_27578.json",
+            "runs/robustness/sv_rel_0.0001_rung_55156.json",
+            "runs/robustness/sv_rel_1e-05_rung_27578.json",
+            "runs/robustness/sv_rel_1e-05_rung_55156.json",
+            "runs/robustness/sv_rel_1e-07_rung_27578.json",
+            "runs/robustness/sv_rel_1e-07_rung_55156.json",
+            "runs/robustness/sv_rel_1e-08_rung_27578.json",
+            "runs/robustness/sv_rel_1e-08_rung_55156.json",
+            "runs/robustness/window_0.25_rung_27578.json",
+            "runs/robustness/window_0.25_rung_55156.json",
+            "runs/robustness/window_0.4_rung_27578.json",
+            "runs/robustness/window_0.4_rung_55156.json",
+            "runs/robustness/window_0.6_rung_27578.json",
+            "runs/robustness/window_0.6_rung_55156.json",
+            "data/extrapolation/settings.csv",
+            "runs/extrapolation_dense/b_noise_0.json",
+            "runs/extrapolation_dense/b_noise_1.json",
+            "runs/extrapolation_dense/b_noise_2.json",
+            "runs/extrapolation_dense/b_noise_3.json"
+          ],
+          "outputs": [
+            "runs/extrapolation_dense/controls.json"
+          ]
+        },
+        {
+          "environment": "analysis",
+          "command": "python tools/reduce_study.py 38",
+          "inputs": [
+            "runs/extrapolation_dense/b_noise_0.json",
+            "runs/extrapolation_dense/b_noise_1.json",
+            "runs/extrapolation_dense/b_noise_2.json",
+            "runs/extrapolation_dense/b_noise_3.json",
+            "runs/extrapolation_dense/cavity_fine.csv",
+            "runs/extrapolation_dense/cavity_q2607.csv",
+            "runs/extrapolation_dense/cavity_q5025.csv",
+            "runs/extrapolation_dense/cells.csv",
+            "runs/extrapolation_dense/cells_fine.csv",
+            "runs/extrapolation_dense/meep.csv",
+            "runs/extrapolation_dense/patch.csv",
+            "runs/extrapolation_dense/restored_term_dense.csv",
+            "runs/extrapolation_dense/settings_dense.csv",
+            "data/extrapolation_dense/cavity_fine.csv",
+            "data/extrapolation_dense/cavity_q2607.csv",
+            "data/extrapolation_dense/cavity_q5025.csv",
+            "data/extrapolation_dense/cells.csv",
+            "data/extrapolation_dense/cells_fine.csv",
+            "data/extrapolation_dense/meep.csv",
+            "data/extrapolation_dense/patch.csv",
+            "data/extrapolation_dense/restored_term_dense.csv",
+            "data/extrapolation_dense/settings_dense.csv"
+          ],
+          "outputs": [
+            "runs/reduced/data/extrapolation_dense/b_noise_0.json",
+            "runs/reduced/data/extrapolation_dense/b_noise_1.json",
+            "runs/reduced/data/extrapolation_dense/b_noise_2.json",
+            "runs/reduced/data/extrapolation_dense/b_noise_3.json",
+            "runs/reduced/data/extrapolation_dense/cavity_fine.csv",
+            "runs/reduced/data/extrapolation_dense/cavity_q2607.csv",
+            "runs/reduced/data/extrapolation_dense/cavity_q5025.csv",
+            "runs/reduced/data/extrapolation_dense/cells.csv",
+            "runs/reduced/data/extrapolation_dense/cells_fine.csv",
+            "runs/reduced/data/extrapolation_dense/meep.csv",
+            "runs/reduced/data/extrapolation_dense/patch.csv",
+            "runs/reduced/data/extrapolation_dense/restored_term_dense.csv",
+            "runs/reduced/data/extrapolation_dense/settings_dense.csv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "folder": "patch_methods",
+      "item": "IV-D, three differentiation methods on the patch",
+      "requires": [
+        "23"
+      ],
+      "steps": [
+        {
+          "environment": "identification",
+          "command": "python sim/patch_methods/d_compact.py --record runs/residue/rfx --reverse data/patch_reverse_ad.csv --output runs/patch_methods/d_compact.json",
+          "inputs": [
+            "runs/residue/rfx/reference.json",
+            "runs/residue/rfx/analysis.json",
+            "runs/residue/rfx/reference.npz",
+            "runs/residue/rfx/plus.npz",
+            "runs/residue/rfx/minus.npz",
+            "data/patch_reverse_ad.csv"
+          ],
+          "outputs": [
+            "runs/patch_methods/d_compact.json"
           ]
         }
       ]
@@ -6654,6 +7537,7 @@
     "12": {
       "letter/r1/ends.csv": [
         "runs/ends80/ends.csv",
+        "runs/ends120/ends.csv",
         "runs/starts/comparator/comparator.json"
       ],
       "letter/r1/submitted_A1.csv": [
@@ -6666,7 +7550,7 @@
         "runs/starts/a1_over/arm_A1.csv"
       ],
       "letter/r1/a1_half.csv": [
-        "runs/starts/a1_half/arm_A1.csv"
+        "runs/continued/a1_half/arm_A1.csv"
       ],
       "letter/r1/a1_double.csv": [
         "runs/starts/a1_double/arm_A1.csv"
@@ -6675,13 +7559,13 @@
         "runs/square/arm_B/arm_B.csv"
       ],
       "letter/r1/b_under.csv": [
-        "runs/starts/b_under/arm_B.csv"
+        "runs/continued/b_under/arm_B.csv"
       ],
       "letter/r1/b_over.csv": [
-        "runs/starts/b_over/arm_B.csv"
+        "runs/continued/b_over/arm_B.csv"
       ],
       "letter/r1/b_half.csv": [
-        "runs/starts/b_half/arm_B.csv"
+        "runs/continued/b_half/arm_B.csv"
       ],
       "letter/r1/b_double.csv": [
         "runs/starts/b_double/arm_B.csv"
@@ -6794,6 +7678,12 @@
       ],
       "n2_residue_term/openems/stopstep/stopstep.csv": [
         "runs/residue/openems/stopstep/stopstep.csv"
+      ],
+      "n2_residue_term/delay_ratio_rfx.csv": [
+        "runs/residue/rfx/analysis.json"
+      ],
+      "n2_residue_term/delay_ratio_openems.csv": [
+        "runs/residue/openems/analysis.json"
       ]
     },
     "20": {
@@ -6809,6 +7699,96 @@
     "30": {
       "twopole_model/synthesis_designs.csv": [
         "runs/synthesis_designs.csv"
+      ]
+    },
+    "33": {
+      "coupled_resonator_filters/errors.csv": [
+        "runs/coupled_resonator_filters.csv"
+      ]
+    },
+    "34": {
+      "extrapolation/restored_term.csv": [
+        "runs/restored_term.csv"
+      ]
+    },
+    "6": {
+      "numbers_recompute/per_pair.csv": [
+        "runs/round30d_results/per_pair.csv"
+      ]
+    },
+    "35": {
+      "extrapolation/openems_port.csv": [
+        "runs/openems_port.csv"
+      ]
+    },
+    "37": {
+      "one_pole_dense/judge_0p5.json": [
+        "runs/one_pole_dense/judge_0p5.json"
+      ],
+      "one_pole_dense/curve_0p5.csv": [
+        "runs/one_pole_dense/curve_0p5.csv"
+      ],
+      "one_pole_dense/cause_0p5.json": [
+        "runs/one_pole_dense/cause_0p5.json"
+      ],
+      "one_pole_dense/judge_0p25.json": [
+        "runs/one_pole_dense/judge_0p25.json"
+      ],
+      "one_pole_dense/curve_0p25.csv": [
+        "runs/one_pole_dense/curve_0p25.csv"
+      ],
+      "one_pole_dense/cause_0p25.json": [
+        "runs/one_pole_dense/cause_0p25.json"
+      ],
+      "one_pole_dense/judge_0p167.json": [
+        "runs/one_pole_dense/judge_0p167.json"
+      ],
+      "one_pole_dense/curve_0p167.csv": [
+        "runs/one_pole_dense/curve_0p167.csv"
+      ],
+      "one_pole_dense/cause_0p167.json": [
+        "runs/one_pole_dense/cause_0p167.json"
+      ]
+    },
+    "38": {
+      "extrapolation_dense/b_noise_0.json": [
+        "runs/extrapolation_dense/b_noise_0.json"
+      ],
+      "extrapolation_dense/b_noise_1.json": [
+        "runs/extrapolation_dense/b_noise_1.json"
+      ],
+      "extrapolation_dense/b_noise_2.json": [
+        "runs/extrapolation_dense/b_noise_2.json"
+      ],
+      "extrapolation_dense/b_noise_3.json": [
+        "runs/extrapolation_dense/b_noise_3.json"
+      ],
+      "extrapolation_dense/cavity_fine.csv": [
+        "runs/extrapolation_dense/cavity_fine.csv"
+      ],
+      "extrapolation_dense/cavity_q2607.csv": [
+        "runs/extrapolation_dense/cavity_q2607.csv"
+      ],
+      "extrapolation_dense/cavity_q5025.csv": [
+        "runs/extrapolation_dense/cavity_q5025.csv"
+      ],
+      "extrapolation_dense/cells.csv": [
+        "runs/extrapolation_dense/cells.csv"
+      ],
+      "extrapolation_dense/cells_fine.csv": [
+        "runs/extrapolation_dense/cells_fine.csv"
+      ],
+      "extrapolation_dense/meep.csv": [
+        "runs/extrapolation_dense/meep.csv"
+      ],
+      "extrapolation_dense/patch.csv": [
+        "runs/extrapolation_dense/patch.csv"
+      ],
+      "extrapolation_dense/restored_term_dense.csv": [
+        "runs/extrapolation_dense/restored_term_dense.csv"
+      ],
+      "extrapolation_dense/settings_dense.csv": [
+        "runs/extrapolation_dense/settings_dense.csv"
       ]
     }
   }

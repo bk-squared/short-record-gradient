@@ -49,7 +49,7 @@ def main():
     ax[0].semilogy(x, (1 + x) * np.exp(-x), "k-", lw=1.0, zorder=1)
     ax[0].semilogy(x, np.exp(-x), "--", color=RESPONSE_COLOR, lw=0.9, zorder=1)
     ax[0].axhline(0.01, color="0.8", lw=0.6, zorder=0)
-    ax[0].text(15.8, 0.0125, "1 %", ha="right", va="bottom", fontsize=7, color="0.4")
+    ax[0].text(15.8, 0.0125, "1%", ha="right", va="bottom", fontsize=7, color="0.4")
     ax[0].text(9.3, 3.2e-3, "estimate (3)", fontsize=7, rotation=-34, ha="center")
     ax[0].text(5.6, 3.0e-4, r"$\epsilon_{S,\mathrm{r}}=e^{-\alpha T}$", fontsize=7, color=RESPONSE_COLOR, rotation=-37, ha="center")
     for p in pts:
@@ -66,7 +66,7 @@ def main():
     ax[1].set_ylim(0.85, 1.85); ax[1].set_yticks([1.0, 1.25, 1.5, 1.75])
     ax[1].set_ylabel(r"$\epsilon_g$ / estimate"); ax[1].set_xlabel(r"Stopping time $\alpha T$")
     ax[1].text(7.9, 1.62, r"patch, $Q\approx20$", fontsize=7, ha="left", va="center")
-    ax[1].text(7.9, 1.13, r"patch, against estimate (6)", fontsize=7, ha="left", va="center", color="0.25")
+    ax[1].text(7.9, 1.13, r"patch, against estimate (8)", fontsize=7, ha="left", va="center", color="0.25")
     first = ax[0].legend(handles=color_handles([(COL[k], KIND[k]) for k in ("signal", "energy", "dft")]), loc="lower left",
                          fontsize=LEGEND_FS)
     ax[0].add_artist(first)

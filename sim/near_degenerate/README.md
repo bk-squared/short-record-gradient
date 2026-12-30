@@ -9,8 +9,8 @@ well-separated control C0 gave a factor of 1.16.
 The acquisition, pole identification, completion, ladder and decision rules
 are the original calculations. The local command sequence, input checksums
 and JSON-to-CSV projection are new. The two distributed CSVs are reference
-tables. No time traces are needed from outside the repository. A clean-clone
-solver rerun has not been performed.
+tables. No time traces are needed from outside the repository. Study 29 reran the
+rfx and openEMS acquisitions from a clean clone on 2026-12-16.
 
 ## Run from the companion root
 
